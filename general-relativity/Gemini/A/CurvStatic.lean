@@ -1,0 +1,129 @@
+import Gemini.A.Curv
+
+/-!
+# Gemini · A · CurvStatic: static spherical diagonal metrics diag(−c²p, q, s, s sin²θ)
+
+Mathematics only (P-MATH-COORD). The metrics `Coord.staticNl` (C2 §5, CS §9.2), `Coord.staticAB`
+(AC §5.1) and `GRClosure.staticAB'` (W6 §4) are of this form, with p, q, s functions of the
+coordinate y₁. Certified: no `sorry`, no axiom.
+-/
+
+open Real Filter Topology Set
+
+set_option linter.unusedVariables false
+
+namespace GUT.Curv
+open Coord
+
+noncomputable def stA (c : ℝ) : Fin 4 → ℝ → ℝ := fun i _ => ![-(c ^ 2), 1, 1, 1] i
+noncomputable def stB (p q s : ℝ → ℝ) : Fin 4 → ℝ → ℝ := fun i t => ![p t, q t, s t, s t] i
+noncomputable def stC : Fin 4 → ℝ → ℝ := fun i θ => ![1, 1, 1, Real.sin θ ^ 2] i
+noncomputable def st0 : Fin 4 → ℝ → ℝ := fun _ _ => 0
+noncomputable def stC1 : Fin 4 → ℝ → ℝ := fun i θ => ![0, 0, 0, 2 * Real.sin θ * Real.cos θ] i
+noncomputable def stC2 : Fin 4 → ℝ → ℝ :=
+  fun i θ => ![0, 0, 0, 2 * (Real.cos θ ^ 2 - Real.sin θ ^ 2)] i
+
+/-- The region y₁ ∈ V, 0 < θ < π. -/
+def stU (V : Set ℝ) : Set X4 := {y | y 1 ∈ V ∧ 0 < y 2 ∧ y 2 < π}
+
+theorem stU_open {V : Set ℝ} (hV : IsOpen V) : IsOpen (stU V) := by
+  have h1 : Continuous fun y : X4 => y 1 := continuous_apply 1
+  have h2 : Continuous fun y : X4 => y 2 := continuous_apply 2
+  have e : stU V = (fun y : X4 => y 1) ⁻¹' V ∩ ({y : X4 | 0 < y 2} ∩ {y : X4 | y 2 < π}) := by
+    ext y; simp [stU]
+  rw [e]
+  exact (hV.preimage h1).inter ((isOpen_lt continuous_const h2).inter (isOpen_lt h2 continuous_const))
+
+theorem hasDerivAt_sin_sq (t : ℝ) :
+    HasDerivAt (fun θ : ℝ => Real.sin θ ^ 2) (2 * Real.sin t * Real.cos t) t := by
+  have h := (Real.hasDerivAt_sin t).mul (Real.hasDerivAt_sin t)
+  have e : (fun θ : ℝ => Real.sin θ ^ 2) = fun θ => Real.sin θ * Real.sin θ := by funext θ; ring
+  rw [e]; convert h using 1; ring
+
+theorem hasDerivAt_sin_cos2 (t : ℝ) :
+    HasDerivAt (fun θ : ℝ => 2 * Real.sin θ * Real.cos θ) (2 * (Real.cos t ^ 2 - Real.sin t ^ 2)) t := by
+  have h := ((Real.hasDerivAt_sin t).mul (Real.hasDerivAt_cos t)).const_mul (2 : ℝ)
+  have e : (fun θ : ℝ => 2 * Real.sin θ * Real.cos θ) = fun θ => 2 * (Real.sin θ * Real.cos θ) := by
+    funext θ; ring
+  rw [e]; convert h using 1; ring
+
+/-- The Riemann tensor of diag(−c²p, q, s, s sin²θ) at x, in closed form. -/
+theorem Riem_static (c : ℝ) (hc : c ≠ 0) (p q s p1 q1 s1 p2 q2 s2 : ℝ → ℝ) (V : Set ℝ) (hV : IsOpen V)
+    (hne : ∀ t ∈ V, p t ≠ 0 ∧ q t ≠ 0 ∧ s t ≠ 0)
+    (hp : ∀ t ∈ V, HasDerivAt p (p1 t) t) (hq : ∀ t ∈ V, HasDerivAt q (q1 t) t)
+    (hs : ∀ t ∈ V, HasDerivAt s (s1 t) t)
+    (x : X4) (hx : x ∈ stU V)
+    (hp1 : HasDerivAt p1 (p2 (x 1)) (x 1)) (hq1 : HasDerivAt q1 (q2 (x 1)) (x 1))
+    (hs1 : HasDerivAt s1 (s2 (x 1)) (x 1)) (ρ σ μ ν : Fin 4) :
+    Riem (gD (dP (stA c) (stB p q s) stC)) x ρ σ μ ν =
+      RiemF (dP (stA c) (stB p q s) stC) (DP (stA c) (stB p q s) stC st0 (stB p1 q1 s1) stC1)
+        (DDP (stA c) (stB p q s) stC st0 (stB p1 q1 s1) stC1 st0 (stB p2 q2 s2) stC2 x) x ρ σ μ ν := by
+  apply Riem_prod _ _ _ _ _ _ _ _ _ (stU V) (stU_open hV) x hx
+  · rintro y ⟨hy1, hy2, hy3⟩ i
+    obtain ⟨h1, h2, h3⟩ := hne (y 1) hy1
+    have hsn : Real.sin (y 2) ≠ 0 := (Real.sin_pos_of_pos_of_lt_pi hy2 hy3).ne'
+    fin_cases i
+    · show -(c ^ 2) * p (y 1) * 1 ≠ 0
+      simp [hc, h1]
+    · show 1 * q (y 1) * 1 ≠ 0
+      simp [h2]
+    · show 1 * s (y 1) * 1 ≠ 0
+      simp [h3]
+    · show 1 * s (y 1) * Real.sin (y 2) ^ 2 ≠ 0
+      simp [h3, hsn]
+  · intro y _ i; fin_cases i <;> exact hasDerivAt_const _ _
+  · rintro y ⟨hy1, -, -⟩ i
+    fin_cases i
+    · exact hp _ hy1
+    · exact hq _ hy1
+    · exact hs _ hy1
+    · exact hs _ hy1
+  · intro y _ i
+    fin_cases i
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_sin_sq (y 2)
+  · intro i; exact hasDerivAt_const _ _
+  · intro i
+    fin_cases i
+    · exact hp1
+    · exact hq1
+    · exact hs1
+    · exact hs1
+  · intro i
+    fin_cases i
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_sin_cos2 (x 2)
+
+/-- Christoffel symbols of the static family at x. -/
+theorem Γ_static (c : ℝ) (p q s p1 q1 s1 : ℝ → ℝ) (x : X4)
+    (hne : ∀ i, dP (stA c) (stB p q s) stC x i ≠ 0)
+    (hp : HasDerivAt p (p1 (x 1)) (x 1)) (hq : HasDerivAt q (q1 (x 1)) (x 1))
+    (hs : HasDerivAt s (s1 (x 1)) (x 1)) (a m n : Fin 4) :
+    Γ (gD (dP (stA c) (stB p q s) stC)) x a m n =
+      Gd (dP (stA c) (stB p q s) stC) (DP (stA c) (stB p q s) stC st0 (stB p1 q1 s1) stC1) x a m n := by
+  apply Γ_prod _ _ _ _ _ _ x hne
+  · intro i; exact hasDerivAt_const _ _
+  · intro i; fin_cases i
+    · exact hp
+    · exact hq
+    · exact hs
+    · exact hs
+  · intro i; fin_cases i
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_sin_sq (x 2)
+
+end GUT.Curv
+
+/-! ### Axiom audit (generated by reports/scripts/add_print_axioms.py; do not edit) -/
+#print axioms GUT.Curv.stU_open
+#print axioms GUT.Curv.hasDerivAt_sin_sq
+#print axioms GUT.Curv.hasDerivAt_sin_cos2
+#print axioms GUT.Curv.Riem_static
+#print axioms GUT.Curv.Γ_static
+-- end of axiom audit

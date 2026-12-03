@@ -1,0 +1,32 @@
+-- The root module of the Gemini-physics-GUT Lean package: every module of agent A's and agent B's shares.
+-- Assembled by the session, 29 November 2026, after both agents finished. Modules whose names end in Targets are not certified.
+import Gemini.Basic
+import Gemini.A.Agreement
+import Gemini.A.Curv
+import Gemini.A.CurvExterior
+import Gemini.A.CurvStatic
+import Gemini.A.Defs
+import Gemini.A.GRClosure
+import Gemini.A.GRCurv
+import Gemini.A.GRCurv2
+import Gemini.A.GRCurvFLRW
+import Gemini.A.Lemmas
+import Gemini.A.Numbers
+import Gemini.A.Relay
+import Gemini.A.RelayLead
+import Gemini.A.SameT
+import Gemini.A.Targets
+import Gemini.A.WaveCore
+import Gemini.A.WorkIntegral
+import Gemini.A.WorkIntegralCurv
+import Gemini.A.WorkIntegralKretschmann
+import Gemini.A.WorkIntegralNum
+import Gemini.A.WorkIntegralStatic
+import Gemini.B.BornExponent
+import Gemini.B.Coverage
+import Gemini.B.Data
+import Gemini.B.JointMetric
+import Gemini.B.OverlapCurved
+import Gemini.B.OverlapCurvedTargets
+import Gemini.B.Reconstruction
+import Gemini.B.Targets

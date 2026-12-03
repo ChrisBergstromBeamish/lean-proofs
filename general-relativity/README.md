@@ -1,0 +1,73 @@
+# General Relativity: the Lean proofs
+
+**First release:** version 1.0.0, 29 November 2026, in the repository [general-relativity-lean-proofs](https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs), DOI [10.5281/zenodo.24670938](https://doi.org/10.5281/zenodo.24670938) (all versions: [10.5281/zenodo.24670937](https://doi.org/10.5281/zenodo.24670937)). Every file of that release is in this folder, unchanged. Proofs written since then are added here as each is checked.
+
+This folder holds the Lean 4 verification of the general-relativity work of *Physics: Particle Reconstruction and General Relativity*. Its documents are published on the site, [chrisbergstrombeamish.github.io/general-relativity](https://chrisbergstrombeamish.github.io/general-relativity/). This folder holds their mathematics, checked by Lean's kernel:
+
+- two proofs that statements general relativity rests on are false;
+- the field equations derived from the conservation calculation, and where they part from general relativity's;
+- the Lean blocks of the main manuscript *Wave-Function Foundations of Forces, Singularity-Free Gravity, and Spacetime Curvature*, with a short summary of the manuscript and of each of its six appendices.
+
+| Part | Lean | Document | Theorems |
+|---|---|---|---|
+| PROOF-1: conservation does not imply Einstein's equations | `Proofs/ConservationDoesNotImplyEinstein.lean` | [document](reports/proofs/PROOF_conservation_does_not_imply_einstein.md) | 36 |
+| PROOF-2: the hidden static constant | `Proofs/HiddenStaticConstant/`: Basic, WorkedFall, StaticConstant, FunctionPutBack, Schwarzschild, AgreementIsNotConfirmation, Damage | [statement](reports/proofs/PROOF-2_statement_contract.md) and one document per piece in [reports/proofs](reports/proofs) | 64 |
+| PROOF-3: the amount of energy, the update and the power n | `Proofs/HiddenStaticConstant/`: InverseSquare, CountFromConservation, CountPower | one document per piece in [reports/proofs](reports/proofs) | 38 |
+| FIELD-1: the field equations | `Proofs/FieldEquations/`: OneBody, CurvatureForm, SeveralBodies, Moving, BeyondL | one document per piece in [reports/proofs](reports/proofs) | 112 |
+| The main manuscript's blocks, part A | `Gemini/A/` | [report](reports/GEM-2A_report.md) | 323 |
+| The main manuscript's blocks, part B | `Gemini/B/` | [report](reports/GEM-2B_report.md) | 194 |
+| The main manuscript, short form | | [manuscript](manuscript/Main-Manuscript.md) | |
+| Appendices A to F, short form | | [appendices](appendices) | |
+
+The two reports list, claim by claim, what is proved, what is blocked and by which missing definition or computation, and what is not a mathematical claim.
+
+## What the proofs show
+
+**1. "Einstein's field equations follow from the conservation laws alone" is false** (PROOF-1). The zero divergence of the source, ∇·T = 0, together with the Bianchi identity, ∇·G = 0, does not give G = κT, for any constant κ, and with a cosmological term for any Λ. Lean exhibits the counterexample: the source T = 0 and the expanding metric diag(−1, t⁴, t⁴, t⁴), whose Einstein tensor has zero divergence and G₀₀ = 12/t², G₁₁ = G₂₂ = G₃₃ = −8t². Einstein's field equations therefore rest on further premises, which are general relativity's.
+
+**2. The hidden static constant does not keep the amount of energy constant** (PROOF-2 and PROOF-3). The statement is that one number for the amount of energy of the source, fixed far away and the same for every observer, with one metric and one static clock for every observer, is conserved. It is the static constant of Einstein's derivation and of Schwarzschild's solution. Lean proves:
+- a reading frozen at one frame's value breaks the conservation of a falling body's energy, in every fall between two different clock rates; in the worked fall it comes to 0.5585 where conservation keeps 0.70711;
+- Schwarzschild's continuation inside L does not keep the amount of energy, and the law with the amount each frame reads keeps it on both sides of L;
+- on the update premise, the amount each frame reads updated at every step, the power is n = 1; the conservation laws alone do not force n = 1.
+
+**3. Agreement is not confirmation.** For one body at rest outside L both derivations give the same clock, ruler and curvature, because there Schwarzschild's solution already carries the function of the frame (PROOF-2, AgreementIsNotConfirmation).
+
+**4. The field equations, and where they part** (FIELD-1). For one body the clock is F = 1 − L/r with the ruler dℓ = dr/f, and R_μν = 0 comes out as a result. For any arrangement of bodies, F = 1 − Σ L_a/|x − x_a| and ∇²F = 0 off the bodies. Lean proves where this parts from general relativity:
+- for two bodies the clock is 1 − q₁ − q₂, against the product of the two rates (1 − q₁)(1 − q₂): a difference of exactly q₁q₂;
+- forces taken at the same moment cancel exactly, so momentum is kept, while a force that waited for light breaks the conservation of momentum;
+- across L the law gives a finite proper time and an outward acceleration inside;
+- inside a round body general relativity's interior equation sets the ruler from one density for every frame;
+- general relativity's R₀₀ = 0 holds only for n = 1.
+
+Each document names the premises its results rest on, with a label: OBSERVED (a raw observation), HINT (the author's premise), IMPORT (taken from standard physics), UNTRACED (not yet traced to its source). The update premise is the author's (HINT); the far-away form of Newton's law is OBSERVED; special relativity at one place is IMPORT. General relativity's equations appear only on the comparison side, never as a premise or a check.
+
+## What Lean checks, and what it does not
+
+Lean checks the mathematics. It does not by itself establish empirical truth, and it does not check the translation of prose into mathematics: each document gives its statements, their premises and their labels, so that a reader can check that translation.
+
+## Check it yourself
+
+Every certified theorem rests only on Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no added axiom. The toolchain and mathlib are pinned (`lean-toolchain`, `lake-manifest.json`). GitHub rebuilds the whole library from a clean machine on every change (`.github/workflows/general-relativity.yml`, at the root of the repository). To rebuild it on your own machine:
+
+```sh
+cd general-relativity
+lake exe cache get
+lake build Gemini Proofs
+```
+
+You can ask an AI agent to check these Lean derivations. Point it to this folder, to a part's document and to its Lean module. The full mathematics and physics are in the Lean files. The full appendices will be written once our AI usage resets.
+
+## Physics proofs
+
+Each Lean proof has a physics proof: the same derivation, written the way a physicist would write it. They are in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), under [general-relativity](https://github.com/ChrisBergstromBeamish/physics-proofs/tree/main/general-relativity), in the same folders and under the same names as the Lean files. A physics proof is NOT load bearing: the Lean proof carries the result. Some proof names use an older word for the amount of energy; they are renamed in a later release.
+
+## The layout
+
+- `Proofs/`: PROOF-1, PROOF-2, PROOF-3 and FIELD-1. Each of its folders has a README that links every Lean file to its physics proofs.
+- `Gemini/`: the main manuscript's blocks, parts A and B. `Gemini/A/Numbers.lean` is generated by `reports/scripts/gen_numbers.py`, one lemma per printed number. The `Targets` modules are not certified: each states a blocked claim as a goal (`def <Name>_goal : Prop`), with the exact missing step, and proves nothing.
+- `reports/`: the build notes (`BUILD.md`), the two block reports and the proof documents (`reports/proofs/`).
+- `manuscript/` and `appendices/`: the short forms of the main manuscript and of each appendix.
+
+The companion repository [particle-reconstruction-lean-proofs](https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs) holds the Lean verification of the seven internal spaces.
+
+Licence: Apache 2.0. Author: Chris Bergstrom.
