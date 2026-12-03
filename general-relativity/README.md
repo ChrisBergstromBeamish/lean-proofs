@@ -21,6 +21,25 @@ This folder holds the Lean 4 verification of the general-relativity work of *Phy
 
 The two reports list, claim by claim, what is proved, what is blocked and by which missing definition or computation, and what is not a mathematical claim.
 
+## Added on 3 December 2026
+
+Sixteen Lean files written since version 1.0.0, with 301 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. Their documents follow.
+
+| Part | Lean | Theorems | Independent review |
+|---|---|---|---|
+| General relativity's definition of conservation is incorrect | `Proofs/GRConservation.lean` | 79 | done, no statement changed |
+| The test passes where the amount of energy is too small, constant and too large | `Proofs/GRConservationLong.lean` | 22 | done, no statement changed |
+| The closed-surface test: a clock that no move of the body gives | `Proofs/GRConservationQuadrupole.lean` | 42 | to come |
+| The corrected derivation: the variable in the place of the constant | `Proofs/EinsteinCorrected.lean` | 5 | done, no statement changed |
+| The corrected derivation in eight steps | `Proofs/Spine.lean` | 19 | not recorded here |
+| Inside L no ruler of any kind keeps the amount of energy | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 2 | to come |
+| Two clocks agree exactly when the integral of f · dr between them is zero | `Proofs/FieldEquations/SameClock.lean` | 2 | to come |
+| The amount of energy of two bodies | `Proofs/FieldEquations/TwoBodyCount.lean` | 13 | checked once |
+| The size of a frame of reference | `Proofs/Frames/`: FrameSize, FrameSizeND, GlobalForms | 13 | not recorded here |
+| Special relativity at one place, from frame independence and the conservation laws | `Proofs/SR/`: FromConservation, LightInertia | 53 | not recorded here |
+| The odds of the collapse in curved space | `Proofs/Odds/`: CurvedOdds, OddsForm | 45 | not recorded here |
+| Read speeds and the clock rate, at one place | `Proofs/CausalBoundary/SpeedCeiling.lean` | 6 | not recorded here |
+
 ## What the proofs show
 
 **1. "Einstein's field equations follow from the conservation laws alone" is false** (PROOF-1). The zero divergence of the source, ∇·T = 0, together with the Bianchi identity, ∇·G = 0, does not give G = κT, for any constant κ, and with a cosmological term for any Λ. Lean exhibits the counterexample: the source T = 0 and the expanding metric diag(−1, t⁴, t⁴, t⁴), whose Einstein tensor has zero divergence and G₀₀ = 12/t², G₁₁ = G₂₂ = G₃₃ = −8t². Einstein's field equations therefore rest on further premises, which are general relativity's.
