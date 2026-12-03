@@ -723,8 +723,8 @@ places `xₐ`, every body `bb` and every `ε ≠ 0`, with `c ≠ 0`, the quadrup
    at these places as each observer reads them, the clock rate tending to 1 at infinite
    distance) along the ray from the body `bb` along the first axis;
 4. has an added term that is `k (v · (y − x_bb))/|y − x_bb|³` at every place off `x_bb` for no
-   `v` and no real `k`; that is the form of the first-order change of a one-body clock under a
-   move of the body (`hasDerivAt_moved_body`), so the term is such a change under no move;
+   `v` and no real `k`; that is the form of the derivative of a body's clock along a move of
+   the body (`hasDerivAt_moved_body`), so the term is that derivative along no move;
 5. while the f · dr clock meets the hypotheses of 3 on the same ray, for some `T` and `gHold`;
 6. and has `Δ_h √F_q = 0` on the rulers `heldRulers`, on every open set off the bodies on which
    `F_q > 0` and the gradient of `F_q` is not zero.

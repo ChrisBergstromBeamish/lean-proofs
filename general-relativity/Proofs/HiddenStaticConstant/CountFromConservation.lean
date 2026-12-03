@@ -75,13 +75,13 @@ theorem exp_neg_le_quadratic (x : ℝ) (hx : 0 ≤ x) : Real.exp (-x) ≤ 1 - x 
   simp at this
   linarith
 
-/-- The strongest form of the failure. A count held at the reading of the frame where the clock
-runs at `f₁`, `M/f₁`, and not updated, is read in the frame where the clock runs at `f₂`. There it
-counts `f₂ (M/f₁)` in A's units, and it falls short of the count `M` by exactly `M (1 − e^{−I})`,
-with `I = ln(f₁/f₂)` the integral of f · dr between the two frames. The shortfall is zero only if
-`f₁ = f₂`, that is, for no change of frame with a nonzero f · dr. For `f₂ ≤ f₁` (a step inward) it
-lies between `M I − M I²/2` and `M I`: its first nonvanishing order is `M I`. With the update the
-reading is `M/f₂`, and it counts `M` exactly. -/
+/-- The strongest form of the failure. A count held at the reading of the observer where the
+clock runs at `f₁`, `M/f₁`, and not updated, is read by the observer where the clock runs at `f₂`.
+There it counts `f₂ (M/f₁)` in A's units, and it falls short of the count `M` by exactly
+`M (1 − e^{−I})`, with `I = ln(f₁/f₂)` the integral of f · dr between the places of these
+observers. The shortfall is zero only if `f₁ = f₂`, that is, for no step with a nonzero f · dr.
+For `f₂ ≤ f₁` (a step inward) it lies between `M I − M I²/2` and `M I`, exact bounds. With the
+update the reading is `M/f₂`, and it counts `M` exactly. -/
 theorem not_updated_count_fails (S : Setting) (f₁ f₂ : ℝ) (h₁ : 0 < f₁) (h₂ : 0 < f₂) :
     S.M - f₂ * (S.M / f₁) = S.M * (1 - Real.exp (-Real.log (f₁ / f₂))) ∧
     (S.M - f₂ * (S.M / f₁) = 0 ↔ f₁ = f₂) ∧

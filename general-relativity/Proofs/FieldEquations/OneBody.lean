@@ -385,12 +385,12 @@ theorem same_work_same_ratio (m₁ m₂ k : ℝ → ℝ) (a b : ℝ)
   have q₂ : 0 < m₂ b / m₂ a := div_pos (hp₂ b Set.right_mem_uIcc) (hp₂ a Set.left_mem_uIcc)
   rw [← Real.exp_log q₁, ← Real.exp_log q₂, e₁, e₂]
 
-/-- **OB-4.** Step 3, at one event (CS-A19): a body let go at rest far away has the count
-`e = γ f = 1` (premise 3), so it passes the frame held at `r` at `γ = 1/f`, with
-`v² = c²(1 − f²)`; a push in empty space with the same f · dr gives the same `γ` (OB-3); special
-relativity at one place between the two passing frames, the falling one keeping A's ruler
-(premise 4), gives the held frame's radial ruler `dℓ/dr = B = γ`. So `B = 1/f`: `dℓ = dr/f`,
-and `N B = 1` with `N = f`. -/
+/-- **OB-4.** Step 3, at each event (CS-A19): a body let go at rest at infinite distance has
+the count `e = γ f = 1` (premise 3), so it passes the observer on a platform at `r` at `γ = 1/f`,
+with `v² = c²(1 − f²)`; a push in empty space with the same f · dr gives the same `γ` (OB-3);
+special relativity where the falling observer passes the observer on a platform, the falling
+observer keeping A's ruler (premise 4), gives the platform's radial ruler `dℓ/dr = B = γ`.
+So `B = 1/f`: `dℓ = dr/f`, and `N B = 1` with `N = f`. -/
 theorem ruler_from_two_integrals (c : ℝ) (hc : 0 < c) (f γ v B : ℝ → ℝ) (r₀ : ℝ)
     (hf : ∀ r, r₀ < r → 0 < f r)
     (hcount : ∀ r, r₀ < r → γ r * f r = 1)

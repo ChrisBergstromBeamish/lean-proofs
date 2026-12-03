@@ -29,6 +29,9 @@ Seventeen Lean files written since version 1.0.0 of the first release, with 312 
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
+| General relativity's test passes for every metric (three continuous derivatives, symmetric, invertible, any open set) | `Proofs/BianchiGeneral.lean` | 86 | done (REV-7): GENERAL |
+| Conservation for any arrangement and every moment; one fixed number gives no force; the core of the amount of energy | `Proofs/ConservationGeneral.lean` | 15 | done (REV-7): GENERAL |
+| The clock rate at any place from the integral of f · dr, along any path, in any arrangement | `Proofs/AnyClock.lean` | 4 | done (REV-7): GENERAL |
 | General relativity's definition of conservation is incorrect | `Proofs/GRConservation.lean` | 79 | done, no statement changed |
 | The test passes where the amount of energy is too small, constant and too large | `Proofs/GRConservationLong.lean` | 22 | done, no statement changed |
 | The closed-surface test: a clock that no move of the body gives, and the clock of no finite arrangement | `Proofs/GRConservationQuadrupole.lean` | 47 | done, no statement changed |
@@ -96,4 +99,8 @@ Licence: Apache 2.0. Author: Chris Bergstrom.
 
 ## Requirements, in this folder
 
-Every Lean file here states its results for the whole class its claim is about. An audit of every result against the requirements is under way; results it finds particular are flagged in the README of their folder. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../REQUIREMENTS.md).
+Every Lean file here states its results for the whole class its claim is about. An audit of every result against the requirements is under way; results it finds particular are flagged in the README of their folder.
+
+THE NUMBER TEST (the author, 3 December 2026): "We CANNOT use a number. If we are using a number, then the work is not in the general sense." A statement or a step that uses a number is not general: one body, two bodies, one clock, one place, a power n = 1, a value such as r = 12L/7, the measured values of a chosen object. Write N bodies, N places, N clocks, every n, every r. One is allowed where it represents N point masses as one point mass (the author, 3 December 2026); a conversion to one observer's units stays as written. What passes the number test, and what never does (the author, 3 December 2026). It passes: a conversion to one observer's units; one point mass that represents N point masses; a number the mathematics produces (the 2 in L = 2G𝓜/C², an exponent, a factor ½); the number of continuous derivatives a statement needs; one time coordinate and three distance coordinates, a specific case the author allows ("we can have only one time coordinate and three distance coordinates"; Dimensions_Sketch.html shows the results for any number of distance coordinates); a number inside a transitive argument, "if and only iff it is required for the transitive argument", with the transitive argument made explicit and obvious; a specific case "if, and only if it shows that a specific use case that is commonly referenced in textbooks is invalid and names the general case that must be solved instead AND points to the general case"; labels (section numbers, dates, line numbers, names such as O1 and G3). It never passes: an approximation. "First order" and "second order" imply approximations; they are replaced by the general calculation, and flagged as probably an unnecessary argument about a specific case.
+
+The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../REQUIREMENTS.md).

@@ -54,8 +54,8 @@ theorem clock_ratio_eq_fdr_integral (f g : ℝ → ℝ) (c a b : ℝ)
   rw [e]
   exact h
 
-/-- With the same three hypotheses: the clocks at two places run at the same rate exactly when the
-integral of f · dr along the path between them is zero. -/
+/-- With the same three hypotheses: the clocks at `a` and `b` run at the same rate exactly when
+the integral of f · dr along the path between them is zero. -/
 theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
     (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
     (hpos : ∀ s ∈ Set.uIcc a b, 0 < f s)

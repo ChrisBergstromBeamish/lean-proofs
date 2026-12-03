@@ -524,7 +524,7 @@ noncomputable def grSource (κ : ℝ) (g : X4 → Matrix (Fin 4) (Fin 4) ℝ) :
 
 /-- General relativity's definition of conservation on a set `s`, for the metric `g` and a
 source `T`: `T` is read from `g` by Einstein's equations, `G_μν = κ T_μν`, and its covariant
-divergence is zero, `∇_μ T^μν = 0` (PROOF-1's `covDiv`). One metric `g` for every observer;
+divergence is zero, `∇_μ T^μν = 0` (PROOF-1's `covDiv`). The same metric `g` for every observer;
 gravity's own energy has no entry in `T`. Comparison side (IMPORT): stated, never assumed. -/
 def GRConserves (κ : ℝ) (g T : X4 → Matrix (Fin 4) (Fin 4) ℝ) (s : Set X4) : Prop :=
   (∀ x ∈ s, ∀ μ ν, einstein g x μ ν = κ * KnownFalse.lower g T x μ ν) ∧
@@ -1332,8 +1332,8 @@ theorem gradSum_eq_lawSum {ι : Type*} [Fintype ι] (c G : ℝ) (Mₐ : ι → �
   ring
 
 /-- SB-4's hypotheses for the clock rate `f`, at every place of the ray from `p` beyond `T`:
-premise 3's clock step (`hstep`), each frame's law with the counts it reads, `n = 1` (`hlaw`),
-and the clock at A's rate far away (`hfar`). -/
+premise 3's clock step (`hstep`), each observer's law with the amounts of energy it reads, `𝓜/f`
+(`hlaw`), and the clock rate tending to A's at infinite distance (`hfar`). -/
 def CountLawOnRay {ι : Type*} [Fintype ι] (c G : ℝ) (Mₐ : ι → ℝ) (X : ι → E3) (f : E3 → ℝ)
     (gHold : E3 → E3 →L[ℝ] ℝ) (p : E3) (T : ℝ) : Prop :=
   (∀ t, T < t → HasFDerivAt f ((1 / c ^ 2) • gHold (ray p t)) (ray p t)) ∧
