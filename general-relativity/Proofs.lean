@@ -35,3 +35,9 @@ import Proofs.AnyClock
 import Proofs.BianchiGeneral
 import Proofs.ConservationGeneral
 import Proofs.General.DoesNotImply
+import Proofs.General.CausalBoundary
+import Proofs.General.Curvature
+import Proofs.General.Scale
+import Proofs.General.Source
+import Proofs.General.Clock
+import Proofs.General.Members
