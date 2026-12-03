@@ -11,11 +11,11 @@ Each Lean file here has a file of physics proofs with the same name, in the same
 | [StaticConstant.lean](StaticConstant.lean) | The clock that the constant gives | to be written |
 | [FunctionPutBack.lean](FunctionPutBack.lean) | The clock that the variable gives | to be written |
 | [Schwarzschild.lean](Schwarzschild.lean) | Schwarzschild's form inside L | to be written |
-| [SchwarzschildRulers.lean](SchwarzschildRulers.lean) | Inside L no ruler of any kind keeps the amount of energy of two bodies, between any two places | to be written |
-| [AgreementIsNotConfirmation.lean](AgreementIsNotConfirmation.lean) | Outside one body Schwarzschild's solution carries the variable, not the constant | to be written |
+| [SchwarzschildRulers.lean](SchwarzschildRulers.lean) | Inside L no ruler of any kind keeps the amount of energy of two bodies, between any two places | [SchwarzschildRulers.md](https://github.com/ChrisBergstromBeamish/physics-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/SchwarzschildRulers.md): 2 proofs |
+| [AgreementIsNotConfirmation.lean](AgreementIsNotConfirmation.lean) | Outside one body Schwarzschild's solution carries the variable, not the constant | [AgreementIsNotConfirmation.md](https://github.com/ChrisBergstromBeamish/physics-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.md): 2 proofs |
 | [Damage.lean](Damage.lean) | Where the constant does its damage | to be written |
 | [InverseSquare.lean](InverseSquare.lean) | The inverse square | to be written |
-| [CountFromConservation.lean](CountFromConservation.lean) | The constant keeps the amount of energy constant only where no force acts | [CountFromConservation.md](https://github.com/ChrisBergstromBeamish/physics-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.md): the first one, `static_count_closes_only_without_gravity` |
+| [CountFromConservation.lean](CountFromConservation.lean) | The constant keeps the amount of energy constant only where no force acts | [CountFromConservation.md](https://github.com/ChrisBergstromBeamish/physics-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.md): 3 proofs |
 | [CountPower.lean](CountPower.lean) | Conservation requires the variable with the power 1 | to be written |
 
 Some proof names use an older word for the amount of energy. They are renamed in a later release.
