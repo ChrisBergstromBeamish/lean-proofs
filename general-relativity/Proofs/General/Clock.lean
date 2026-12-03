@@ -40,6 +40,10 @@ derivation); every statement holds for every probe, and no probe is chosen.
 * `clock_paths_from_conservation`: so the integral of f · dr between two places at a moment is the
   same along every path; it is zero around every closed loop; and along a chain of observers the
   clock rates multiply (the transitive argument, written out).
+* `clock_response_symmetric` (RC-1, added by LEAN-6C): where the clock is the derivative of the
+  complete amount with respect to the arrangement (`f(x) = ∂M/∂m_x`, RULERS_FROM_CYCLES Step 1),
+  its responses are symmetric: the response of the clock at `x` to a rest amount added at `y` is
+  the response of the clock at `y` to one added at `x`, for every arrangement.
 
 Two routes of the library are called, not proved again: `clock_ratio_eq_fdr_integral`
 (`FieldEquations/SameClock.lean`) for the integral along a path, through
@@ -339,6 +343,40 @@ theorem clock_paths_from_conservation (S : Setting) (f : ℝ × E3 → ℝ)
         (fun k hk' => hend k (Nat.lt_succ_of_lt hk'))
       rw [hstep, ih', Finset.prod_range_succ, mul_assoc]
 
+/-! ## 6. The response of the clocks is symmetric (RC-1) -/
+
+/-- **RC-1. The clock is the derivative of the complete amount, and its responses are symmetric**
+(RULERS_FROM_CYCLES, Step 1 and section 6; added by LEAN-6C, 3 December 2026).
+
+For every real normed space `V` of arrangements (rest amounts at places, any number of them, any
+distribution; a vector of `V` is a change of the arrangement, such as a rest amount added at a
+place), every complete amount `M : V → ℝ` of the closed system as a function of the arrangement
+with a continuous second derivative at the arrangement `a` (`hM`: mathematics), and every `f`
+that is the derivative of `M` on a neighbourhood of `a` (`hf`: A3.2 as the hypothesis that it is
+the clock, `f(x) = ∂M/∂m_x`: a rest amount added at `x` enters the complete amount at `f(x)` times
+its rest amount; DERIVED for every arrangement by the closed cycle of RULERS_FROM_CYCLES Step 1 from
+A3.1 and A3.2): the derivative of `f` at `a` is symmetric,
+
+  `Df(a)(u)(w) = Df(a)(w)(u)` for all changes `u`, `w`.
+
+With `u` a rest amount added at `y` and `w` one added at `x`: the response of the clock at `x` to
+an element added at `y` equals the response of the clock at `y` to an element added at `x`,
+`∂f(x)/∂m_y = ∂f(y)/∂m_x`; the response kernel is the second derivative of the complete amount.
+R4's C1 (a round shell, the probe inside it) is an instance. No rod is used. Labels: `hM`,
+mathematics; `hf`, A3.2 (DEFINITION) with Step 1's cycle (A3.1, DEFINITION); the symmetry of second
+derivatives: mathematics (Mathlib, `ContDiffAt.isSymmSndFDerivAt`). Class: every space of
+arrangements, every complete amount with a continuous second derivative, every arrangement, every
+two changes; no body, number of bodies, place or region named by `L` is in a hypothesis (there is
+no difference between inside and outside `L`). -/
+theorem clock_response_symmetric {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (M : V → ℝ) (a : V) (hM : ContDiffAt ℝ 2 M a) (f : V → V →L[ℝ] ℝ)
+    (hf : f =ᶠ[𝓝 a] fderiv ℝ M) :
+    ∀ u w : V, fderiv ℝ f a u w = fderiv ℝ f a w u := by
+  have hsym := hM.isSymmSndFDerivAt (by simp)
+  intro u w
+  rw [hf.fderiv_eq]
+  exact hsym u w
+
 end Proofs.General.Clock
 
 /-! ## 6. The axioms of every theorem -/
@@ -349,3 +387,4 @@ end Proofs.General.Clock
 #print axioms Proofs.General.Clock.fdr_integral_eq_log_ratio
 #print axioms Proofs.General.Clock.clockStep_from_conservation
 #print axioms Proofs.General.Clock.clock_paths_from_conservation
+#print axioms Proofs.General.Clock.clock_response_symmetric

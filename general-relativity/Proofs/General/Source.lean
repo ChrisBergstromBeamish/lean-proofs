@@ -4,7 +4,8 @@ import Mathlib
 # L6.2-a · General/Source: the complete amount, each entry added in once, for any division
 
 Module `Proofs.General.Source` (LEAN-6A, Document 6, item L6.2-a of the audit AUDIT-6-A, section
-2.2, 3 December 2026). Imports Mathlib only.
+2.2, 3 December 2026; the form for an arbitrary distribution added by LEAN-6C on 3 December 2026,
+the review REV-9's R9-16). Imports Mathlib only.
 
 Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`. Its last
 section prints the axioms of every theorem.
@@ -26,6 +27,12 @@ entry among the pieces that add up to one for every entry (each entry added in o
 * the assignment of each entry to exactly one piece is the instance with shares `1` and `0` (the
   form of `Finset.sum_fiberwise`).
 
+`complete_amount_measure` (REV-9, R9-16), the same claim for an arbitrary distribution: for every
+signed measure `E` on any measurable space of entries (point amounts, densities, every potential
+energy, and mixtures of them; negative values allowed) and every countable division of the entries
+into measurable pieces that do not overlap and cover them, the amounts of the pieces `E(Aᵢ)/C²` add
+up to the complete amount `E(everything)/C²`; so any two such divisions give the same total.
+
 ## The class it covers
 
 Every finite set of entries, every value of every entry, every division into any finite set of
@@ -34,13 +41,22 @@ instance with one share equal to `1`), and every `C`. No body, number of bodies,
 form of energy is named. The pieces are any parts: for the documents, the insides of closed
 surfaces that divide a region.
 
+`complete_amount_measure`: every measurable space of entries (it need not be the space of places),
+every signed measure on it, every countable division into measurable pieces, and every `C`. A
+distribution with a continuum of entries is in this class; the finite form `complete_amount` with
+every entry in a piece of its own is the case of entries with point weights, and it stays.
+
 ## Premises, with their labels
 
 * `completeAmount`, `pieceAmount`: DEFINITION (axiom A3, item 1: the complete amount, every form of
   energy entered in A's units, `𝓜 = E/C²`).
 * `hσ`, `hσ'`: each entry added in once (its shares add up to one): DEFINITION (axiom A3, item 1:
   every entry once).
-* Mathlib (mathematics): finite sums.
+* For `complete_amount_measure`: the complete amount of a continuum of entries is a signed measure
+  `E` (every part added in once: DEFINITION, axiom A3 item 1 for a continuum); the pieces are
+  measurable, do not overlap and cover the entries (`hA`, `hd`, `hU`): the division, mathematics.
+* Mathlib (mathematics): finite sums; countable additivity of a signed measure
+  (`hasSum_of_disjoint_iUnion`).
 
 General relativity: no statement of it is a premise, and none is used.
 
@@ -108,9 +124,47 @@ theorem complete_amount {ι κ : Type*} [DecidableEq κ] (C : ℝ) (s : Finset �
   rw [Finset.sum_ite_eq]
   simp [hπ e he]
 
+open MeasureTheory in
+/-- **L6.2-a for an arbitrary distribution (REV-9, R9-16). The complete amount as a signed
+measure: every countable division into pieces, each part added in once; the total does not depend
+on the division.**
+
+For every measurable space `α` of entries (any type; it need not be the space of places), every
+signed measure `E` on it (the complete amount of the entries in A's units of energy: point amounts,
+densities, every potential energy and mixtures of them, negative values allowed; DEFINITION, axiom
+A3 item 1 for a continuum: every part added in once), every `C`, and every countable division `A`
+of the entries into measurable pieces that do not overlap and cover them (`hA`, `hd`, `hU`:
+mathematics):
+
+* the amounts of the pieces, `E(Aᵢ)/C²`, add up to the complete amount `E(everything)/C²`;
+* for every other countable division `B` of the same kind, the totals are the same:
+  `Σᵢ E(Aᵢ)/C² = Σⱼ E(Bⱼ)/C²`.
+
+It places nothing: no entry is given a place, and the division is any division. Class: every
+distribution of energy given as a signed measure, every countable division, every `C`; no body,
+number of bodies, place, region or form of energy is named. -/
+theorem complete_amount_measure {α : Type*} [MeasurableSpace α] (C : ℝ) (E : SignedMeasure α)
+    {ι : Type*} [Countable ι] (A : ι → Set α) (hA : ∀ i, MeasurableSet (A i))
+    (hd : Pairwise (Function.onFun Disjoint A)) (hU : ⋃ i, A i = Set.univ) :
+    HasSum (fun i => E (A i) / C ^ 2) (E Set.univ / C ^ 2) ∧
+      ∀ {κ : Type*} [Countable κ] (B : κ → Set α), (∀ j, MeasurableSet (B j)) →
+        Pairwise (Function.onFun Disjoint B) → ⋃ j, B j = Set.univ →
+        ∑' i, E (A i) / C ^ 2 = ∑' j, E (B j) / C ^ 2 := by
+  have hAsum : HasSum (fun i => E (A i) / C ^ 2) (E Set.univ / C ^ 2) := by
+    have h := E.hasSum_of_disjoint_iUnion hA hd
+    rw [hU] at h
+    exact h.div_const _
+  refine ⟨hAsum, fun B hB hdB hUB => ?_⟩
+  have hBsum : HasSum (fun j => E (B j) / C ^ 2) (E Set.univ / C ^ 2) := by
+    have h := E.hasSum_of_disjoint_iUnion hB hdB
+    rw [hUB] at h
+    exact h.div_const _
+  exact hAsum.tsum_eq.trans hBsum.tsum_eq.symm
+
 end Proofs.General.Source
 
 /-! ## The axioms of every theorem -/
 
 #print axioms Proofs.General.Source.pieces_add_up
 #print axioms Proofs.General.Source.complete_amount
+#print axioms Proofs.General.Source.complete_amount_measure

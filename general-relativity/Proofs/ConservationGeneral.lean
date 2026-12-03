@@ -34,8 +34,8 @@ and the two results that carry the documents are restated in that form:
   it is `0` there as well; `static_conserved_law_gives_no_acceleration`: with any law of gravity
   `Λ`, the law then gives no acceleration with the amount `𝓜` at any moment and place of `D`.
 
-Section 3b gives the core of the amount of energy for any arrangement and every moment: with the
-clock step, `f·g = (C²/2)·∇ₓ(f²)` (`force_far_units_eq_grad_sq`). The radial instances first
+Section 3b gives the gradient identity for any arrangement and every moment: with the clock step,
+`f·g = (C²/2)·∇ₓ(f²)` (`force_far_units_eq_grad_sq`). The radial instances first
 written as section 4 (one round, still arrangement) are not general and are not in the library
 (the author, msg_1199); section 4 now holds only the facts of the grid that section 5 uses.
 
@@ -69,8 +69,12 @@ restatement of the first result asks
 * `ConservedOn`: DEFINITION. Axiom A3, item 3, with the conversion `f · E` into A's units that
   `toA` (Basic.lean, D3) writes; only its domain is widened, from `r > r₀` to any `D`.
 * `amountRead S f p = 𝓜 / f p`: DEFINITION (Basic.lean, D4, at every moment and place).
-* `ClockStepOn`: HINT. Premise 3's clock step on the grid's ruler along the force, `∇ₓf = g/C²`,
-  as SeveralBodies.lean writes it at one moment, here at every moment and only on `D`.
+* `ClockStepOn`: DERIVED from A3.1 and A3.2 (`clockStep_from_conservation`,
+  `Proofs\General\Clock.lean`), with `g` read as `f` times the work reading `w` converted into A's
+  units (`g = f·w`). Premise 3's clock step, `∇ₓf = g/C²`, as SeveralBodies.lean writes it at one
+  moment, here at every moment and only on `D`. Reading `g` as the accelerometer reading laid on
+  the grid's ruler along the force needs `h⁻¹(n, n) = f²`, which is not derived (that reading stays
+  premise 3, HINT); no statement here needs it.
 * `ClockStepSpaceTime`: the same clock step, with `f` differentiable in the moment and the place
   together; no premise of this module fixes its derivative in time, which is carried as a free
   function `τ`.
@@ -117,10 +121,13 @@ def ConservedOn (S : Setting) (f m : ℝ × E3 → ℝ) (D : Set (ℝ × E3)) : 
 (Basic.lean, D4, at every moment and place). -/
 noncomputable def amountRead (S : Setting) (f : ℝ × E3 → ℝ) (p : ℝ × E3) : ℝ := S.M / f p
 
-/-- **The clock step for any arrangement, at every moment** (premise 3 on the grid's ruler along
-the force, HINT): at every moment and place `p = (T, x)` of `D`, the clock rate at the moment `T`,
-as a function of the place, has the gradient `g p / C²`, where `g p` is the acceleration that
-holds an observer on a platform at `p`. -/
+/-- **The clock step for any arrangement, at every moment**: at every moment and place
+`p = (T, x)` of `D`, the clock rate at the moment `T`, as a function of the place, has the gradient
+`g p / C²`, where `g p` is the acceleration that holds an observer on a platform at `p`. DERIVED
+from A3.1 and A3.2 (`clockStep_from_conservation`, `Proofs\General\Clock.lean`) with `g` read as
+`f` times the work reading `w` converted into A's units (`g = f·w`); reading `g` as the
+accelerometer reading laid on the grid's ruler along the force (premise 3, HINT) needs
+`h⁻¹(n, n) = f²`, which is not derived. A definition; the label is of its use as a hypothesis. -/
 def ClockStepOn (S : Setting) (f : ℝ × E3 → ℝ) (g : ℝ × E3 → E3 →L[ℝ] ℝ)
     (D : Set (ℝ × E3)) : Prop :=
   ∀ p ∈ D, HasFDerivAt (fun y : E3 => f (p.1, y)) ((1 / S.c ^ 2) • g p) p.2
@@ -263,12 +270,16 @@ theorem static_conserved_law_gives_no_acceleration (S : Setting) (f : ℝ × E3 
   rw [← hlaw p hp]
   exact (static_conserved_only_without_gravity S f g D hD hstep hcons p hp).2
 
-/-! ## 3b. The amount of energy for any arrangement: the core -/
+/-! ## 3b. The gradient identity `f·g = (C²/2)·∇ₓ(f²)`, for any arrangement -/
 
-/-- **The core of the amount of energy for any arrangement and every moment** (the review REV-7,
-scratch (3)). With the clock step `∇ₓf = g/C²` at every moment and place of any set `D`: the
-acceleration that holds the observer on a platform, in A's units, `f·g`, is `(C²/2)·∇ₓ(f²)`. No
-body, no centre, no law of gravity and no sign of `f` is assumed. -/
+/-- **The gradient identity `f·g = (C²/2)·∇ₓ(f²)`, for any arrangement and every moment** (the
+review REV-7, scratch (3)). With the clock step `∇ₓf = g/C²` at every moment and place of any set
+`D` (`ClockStepOn`: DERIVED from A3.1 and A3.2 with `g = f·w`, `clockStep_from_conservation`,
+`Proofs\General\Clock.lean`): at every moment and place `p` of `D`, the square of the clock rate at
+that moment, as a function of the place, has the gradient `(2/C²)·f·g`; that is,
+`f·g = (C²/2)·∇ₓ(f²)`. Read with `g` the acceleration that holds the observer on a platform, `f·g`
+is that acceleration in A's units (a reading, not part of the statement). No body, no centre, no
+law of gravity and no sign of `f` is assumed. -/
 theorem force_far_units_eq_grad_sq (S : Setting) (f : ℝ × E3 → ℝ) (g : ℝ × E3 → E3 →L[ℝ] ℝ)
     (D : Set (ℝ × E3)) (hstep : ClockStepOn S f g D) :
     ∀ p ∈ D, HasFDerivAt (fun y => f (p.1, y) ^ 2) ((2 / S.c ^ 2) • (f p • g p)) p.2 := by

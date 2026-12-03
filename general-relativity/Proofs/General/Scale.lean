@@ -7,10 +7,13 @@ import Proofs.General.CausalBoundary
 
 Module `Proofs.General.Scale` (LEAN-6A, Document 6, items B2 and B3 of the audit AUDIT-6-B, section
 3, and the bridge between two places that the coordinator added on the author's request of
-3 December 2026, msg_1229). Imports Mathlib, `Proofs.FieldEquations.SameClock`
-(`clock_ratio_eq_fdr_integral`, SameClock:41, and `same_clock_iff_fdr_integral_zero`, SameClock:59;
-through it `Proofs.FieldEquations.OneBody`, whose `ruler_from_two_integrals`, OB-4, is called) and
-`Proofs.General.CausalBoundary` (CB-L1's `lengthOf_between`). No existing file is changed.
+3 December 2026, msg_1229; extended by LEAN-6C on 3 December 2026 with the corrections of the
+review REV-9 and the joined rods of RULERS_FROM_CYCLES). Imports Mathlib,
+`Proofs.FieldEquations.SameClock` (`clock_ratio_eq_fdr_integral`, SameClock:47, and
+`same_clock_iff_fdr_integral_zero`, SameClock:65) and `Proofs.General.CausalBoundary` (CB-L1's
+`lengthOf_between`). Part (iii) of the bridge, now for every starting energy factor, is carried by
+B3 and B2 alone; OB-4 (`ruler_from_two_integrals`, OneBody.lean) is its instance at `P = A` and is
+no longer called.
 
 Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`. Its last
 section prints the axioms of every theorem.
@@ -27,17 +30,39 @@ The author (3 December 2026): "Every lean proof must prove that it is general."
   (the rulers across it); the time `T = t + w` is the time of the split exactly when
   `∇w = v/(C²F)`, and then `|∇w|² = (1 − F)/(C²F²)`. `det h = 1/F` in coordinates
   (`faller_rulers_det`, any number of distance coordinates).
-* **B3, `free_amount_constant`.** For every clock rate of an arrangement that does not change in
-  time, with the clock step on a path and the work step on it (a labelled UNTRACED hypothesis),
-  the free body's `e = γ f` is the same at every point of the path.
+* **B3, `free_amount_constant`.** For every clock rate that does not change in time (a function of
+  the place alone), with the clock step on a path and the work step on it, the free body's
+  `e = γ f` is the same at every point of the path. With the clock step, the work step is
+  `d(γ f) = 0` along the path, and B3 integrates it. The work step is DERIVED from A3.1 and A3.2
+  for an arrangement every part of which is still (T1, `free_amount_constant_from_conservation`,
+  `Proofs\General\Motion.lean`).
 * **The bridge, `bridge_between_two_places`** (the author, msg_1229 and msg_657, quoted in its
   docstring). Between any places `P` and `Q` joined by a path with a positive clock rate, with the
   one factor `Γ = f_P/f_Q = exp(−W/C²)`: (i) the clock rates are in the ratio `1/Γ`; (ii) the
-  amounts of energy read are in the ratio `Γ`; (iii) for an observer in free motion let go at rest
-  at `P`, its energy factor at `Q` is `Γ`, the square of its speed is `C²(1 − Γ⁻²)`, and the rulers of the split at
-  `Q` have the factor `Γ` along the relative motion and none across it; (iv) `Γ(P, R) =
-  Γ(P, Q)·Γ(Q, R)`; (v) clocks, amounts and rulers are unchanged exactly when `W = 0`. It proves
-  nothing new: it calls SameClock:41 and :59, CB-L1, B2, B3 and OB-4.
+  amounts of energy read are in the ratio `Γ`; (iv) `Γ(P, R) = Γ(P, Q)·Γ(Q, R)`; (v) clocks and
+  amounts are unchanged exactly when `W = 0`; (iii) for an observer in free motion with any energy
+  factor `γ_P` at `P`, its energy factor at `Q` is `γ_Q = γ_P·Γ`, the square of its speed there is
+  `C²(1 − (γ_P Γ)⁻²)`, the rulers of the split at `Q` have the factor `γ_P Γ` along the relative
+  motion and none across it, and they are unchanged exactly when the observer is at rest at `Q`.
+  It calls SameClock:47 and :65, CB-L1, B2 and B3, and adds the tie between them.
+* **`bridge_between_two_places_at_rest`**: the bridge for the observer let go at rest at `P`, the
+  instance `γ_P = 1` (`P`'s own units): `γ_Q = Γ`, `|v_Q|² = C²(1 − Γ⁻²)`, the factor `Γ` along the
+  motion and none across it, and the rulers are unchanged exactly when `W = 0`. Its hypotheses can
+  all hold only where `W ≤ 0` (a conjunct of it).
+* **The joined rods, `joined_rods_from_bridge`** (RULERS_FROM_CYCLES, section 2). For every clock
+  rate `f > 0`, every reference value `f_P > 0` and every field of velocities of observers in free
+  motion whose carried rods are one flat grid, whose speed is the bridge's, `|v|² = C²(1 − Γ⁻²)`
+  with `Γ = f_P/f`, and which has a time shared with the observers on platforms (`∇w = v/(C²F)`,
+  the condition of B2, written out as a hypothesis): the rods of the observers on platforms are
+  `h = 1 + (Γ² − 1) n n`, `n` the direction of the motion (`Γ` along the motion, unchanged across
+  it), by B2. For the family along the force the shared time exists exactly where `|∇F_P|` is the
+  same along every clock surface (LAW_DERIVATION, D0-R): round arrangements meet it; for an
+  arbitrary distribution it is a further relation on the clock rates.
+* **RC-2, `joined_rods_scale_free`** (RULERS_FROM_CYCLES, sections 3 and 6, steps 4 and 5). The
+  joined rods are the same when every clock and the reference value are multiplied by one factor
+  `N > 0`; and the map `β² Γ² n n + β (1 − n n)` of them is of the joined form for some factor in
+  the same grid exactly when `β = 1`, wherever a direction across `n` exists (every space of two or
+  more distance coordinates: `exists_across`).
 
 S1 at a place (the ruler `1/f` from the two integrals of f · dr) is already proved:
 `ruler_from_two_integrals_derived` and `ob4_hypotheses_from_conservation` (SR/FromConservation.lean);
@@ -45,29 +70,52 @@ no new proof of it is written here (G2).
 
 ## The class
 
-Every real normed (B3) or inner-product (B2, the bridge) space of places: the three distance
-coordinates of the documents are one instance, the specific case the author allows. Every velocity
-field (B2); every clock rate of an arrangement that does not change in time, every acceleration
-that holds an observer on a platform, every path (B3, the bridge). No body, centre, number of
-bodies, chosen clock, power or region named by `L` is in a hypothesis; there is no difference
-between inside and outside `L`.
+Every real normed (B3) or inner-product (B2, the bridge, the joined rods) space of places: the
+three distance coordinates of the documents are one instance, the specific case the author allows.
+Every velocity field (B2, the joined rods); every clock rate that does not change in time (a
+function of the place alone), every acceleration that holds an observer on a platform, every path
+(B3, the bridge). The statements ask only that the clock rate is a function of the place; the work
+step that B3 and part (iii) of the bridge carry is derived for an arrangement every part of which
+is still: every entry other than the free body's keeps its value in A's units at the order of its
+rest amount (premise P6 of the clock-step derivation; "at every moment": STUB-AT-ONCE). A clock
+rate that does not change in time while parts of the arrangement move (a body that turns, a steady
+current of energy) is not enough for that derivation (REV-9, section 6). No body, centre, number
+of bodies, chosen clock, power or region named by `L` is in a hypothesis;
+there is no difference between inside and outside `L`.
 
 ## Premises, with their labels
 
-* `fallerF`, `fallerH`, `fdrIntegral`, `bridgeFactor`: DEFINITION. `Setting`: DEFINITION.
+* `fallerF`, `fallerH`, `fdrIntegral`, `bridgeFactor`, `joinedRods`, `betaRods`: DEFINITION.
+  `Setting`: DEFINITION.
 * B2: mathematics. Its reading: the left side is a step read by observers in free motion that keep
   A's clock and flat grid (premise 4: HINT, "F12, FOLLOWS (PROSE ONLY)"), with special relativity at
   the place (IMPORT CS-P11, reduced by SR-L19 to its anchors); the right side gives the observer on
-  a platform the clock rate `√F` and the rulers `h`.
-* B3 and the bridge: the clock step `∇f = g/C²` (premise 3): HINT. **The work step** (`hwork`): the
-  force does work on the free body's amount as it is at that moment, `d ln γ = −g·dℓ/C²`: UNTRACED
-  (BASIC_PREMISE_AND_BRIDGE v0.9, A.3 and A.11; AUDIT-6-B, section 2.1, step a), carried as an
-  explicit hypothesis until it is derived. Conservation `f · m = 𝓜`: DEFINITION (axiom A3, item 3).
-  The release at rest at `P`, `γ(a) = 1`: DEFINITION. The energy factor of the speed at `Q`,
-  `γ²(1 − |v|²/C²) = 1`: DERIVED in SR-1 (`ob4_hypotheses_from_conservation`) on SR-1's anchors; a
-  hypothesis here. The reading of the bridge's rulers as `Q`'s ruler against the ruler carried from
-  `P`: premise 4 read for `P` (HINT) and special relativity at `Q` (IMPORT CS-P11, reduced by SR-L19).
-* Mathlib (mathematics): calculus, inner products, the matrix determinant lemma.
+  a platform the clock rate `√F` and the rulers `h`. The joined rods read B2 the same way, for the
+  family whose speed is the bridge's.
+* B3 and the bridge: the clock step `∇f = g/C²` (premise 3): DERIVED from A3.1 and A3.2
+  (CLOCKSTEP_DERIVATION, CS-H; `clockStep_from_conservation`, `Proofs\General\Clock.lean`), with
+  `g = f·w`, `w` the work per unit rest amount that the observer on the platform reads; no ruler
+  enters (for any real normed space of places, at a moment and place:
+  `balance_iff_clockStep_anySpace`, the same file). **The work step** (`hwork`),
+  `d ln γ = −g·dℓ/C²` along the path: DERIVED from A3.1 and
+  A3.2 (BRIDGE_PROOF D1, D2; T1 `free_amount_constant_from_conservation`,
+  `Proofs\General\Motion.lean`), with the clock step, for an arrangement every part of which is
+  still: every entry other than the free body's keeps its value in A's units at the order of its
+  rest amount (premise P6 of the clock-step derivation; "at every moment": STUB-AT-ONCE). It stays
+  a hypothesis of the statements here (Motion.lean imports this module;
+  `free_amount_constant_derived` and `bridge_between_two_places_derived` there call these
+  statements with it discharged). With the
+  clock step it is `d(γ f) = 0` along the path (REV-9, scratch C4: the balance of the free body's
+  entry and `hwork` are equivalent). Conservation `f · m = 𝓜`: DEFINITION (axiom A3, item 3). The
+  energy factor `γ(a)` at `P`: DEFINITION of the factor; the release at rest, `γ(a) = 1`:
+  DEFINITION (`P`'s own units). The energy factor of the speed at `Q`, `γ²(1 − |v|²/C²) = 1`:
+  DERIVED in SR-1 (`ob4_hypotheses_from_conservation`) on SR-1's anchors; a hypothesis here. The
+  reading of the bridge's rulers: either `Q`'s ruler against the ruler carried from `P` (premise 4
+  read for `P`: HINT; special relativity at `Q`: IMPORT CS-P11, reduced by SR-L19), or the carrier's
+  own rods (own units SA-4: DEFINITION; BRIDGE_PROOF T4), which needs no premise 4. The statements
+  are the same under either reading; which reading the documents use is the controller's choice.
+* Mathlib (mathematics): calculus, inner products, the matrix determinant lemma, orthogonal
+  complements.
 
 General relativity: no statement of it is a premise, and none is used or compared.
 
@@ -76,10 +124,14 @@ General relativity: no statement of it is a premise, and none is used or compare
 * The rulers at every place of an arrangement of N bodies (B4, `rulers_every_place`): which
   observers in free motion keep A's rulers at a place is not yet understood (AUDIT-6-B, the ALARM
   of section 2.1). B2 holds for every velocity field; it does not say that one family with A's flat
-  grid exists for every arrangement.
-* B3 and part (iii) of the bridge for an arrangement that changes in time (STUB-AT-ONCE); for such
-  an arrangement, (i), (ii) and (iv) at each moment are CB-L1 (`length_between_observers`).
-* The work step from axiom A3: it is a labelled hypothesis here.
+  grid exists for every arrangement. The joined rods hold for every such family once the reference
+  value `f_P` is named; which reference's free observers carry one flat grid at a place is not yet
+  understood where no order of building exists (RULERS_FROM_CYCLES, section 7, item 1).
+* B3 and part (iii) of the bridge for an arrangement whose parts move (STUB-AT-ONCE); for an
+  arrangement that changes in time, (i), (ii) and (iv) at each moment are CB-L1
+  (`length_between_observers`).
+* The work step from axiom A3 inside this module: it is a hypothesis here and is derived in
+  `Proofs\General\Motion.lean` (T1), which imports this module.
 -/
 
 open Filter Topology
@@ -243,25 +295,32 @@ theorem product_constant (φ γ k : ℝ → ℝ) (a b : ℝ)
   simp only [intervalIntegral.integral_zero] at hi
   linarith
 
-/-- **B3. A free body's amount of energy in A's units, `e = γ f`, is constant along its path in
-an arrangement that does not change in time.**
+/-- **B3. A free body's amount of energy in A's units, `e = γ f`, is constant along its path
+where the clock rate does not change in time.**
 
 For every real normed space `E` of places, every `C`, every clock rate `f` of the place alone (the
-arrangement does not change in time), every acceleration `g` that holds an observer on a platform,
+clock rate does not change in time), every acceleration `g` that holds an observer on a platform,
 and every path `x` with velocity `x′` on `[a, b]` (any parameter, for instance the time the
 observers in free motion share):
 
-* `hstep`: the clock step `∇f = g/C²` at the places of the path: HINT (premise 3;
-  `ClockStepOn`, ConservationGeneral.lean:124);
+* `hstep`: the clock step `∇f = g/C²` at the places of the path: DERIVED from A3.1 and A3.2
+  (CLOCKSTEP_DERIVATION, CS-H; `clockStep_from_conservation`, `Proofs\General\Clock.lean`), with
+  `g = f·w`, `w` the work per unit rest amount that the observer on the platform reads; no ruler
+  enters (`ClockStepOn`, ConservationGeneral.lean:131);
 * `hf`: the clock rate is not zero on the path: mathematics;
 * `hwork`, **the work step**: the energy factor `γ` of the free body, as the observer on a platform
-  at its place reads it, changes along the path by the work of the force on the amount as it is at
-  that moment, `d ln γ = −g·dℓ/C²` with the step `g·dℓ = g(dx)/f` of the clock step:
-  UNTRACED (BASIC_PREMISE_AND_BRIDGE v0.9, A.3 and A.11; AUDIT-6-B, section 2.1, step a). It is
-  carried here as an explicit hypothesis until it is derived.
+  at its place reads it, changes along the path by `d ln γ = −g·dℓ/C²` with the step
+  `g·dℓ = g(dx)/f` of the clock step: DERIVED from A3.1 and A3.2 (BRIDGE_PROOF D1, D2; T1
+  `free_amount_constant_from_conservation`, `Proofs\General\Motion.lean`), with the clock step, for
+  an arrangement every part of which is still: every entry other than the free body's keeps its
+  value in A's units at the order of its rest amount (premise P6 of the clock-step derivation; "at
+  every moment": STUB-AT-ONCE). `free_amount_constant_derived` (Motion.lean) is this theorem with
+  `hwork` discharged by T1.
 
-Then `γ f` is the same at every point of the path: `γ(s) f(x(s)) = γ(a) f(x(a))`. Class: every
-still clock, every path, every arrangement (none is named), any number of distance coordinates. -/
+Then `γ f` is the same at every point of the path: `γ(s) f(x(s)) = γ(a) f(x(a))`. With the clock
+step, `hwork` is `d(γ f) = 0` along the path; B3 integrates it (REV-9, scratch C4: the balance of
+the free body's entry and `hwork` are equivalent). Class: every clock rate of the place alone, every
+path, every arrangement (none is named), any number of distance coordinates. -/
 theorem free_amount_constant {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : ℝ)
     (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E) (γ : ℝ → ℝ) (a b : ℝ)
     (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
@@ -311,39 +370,57 @@ The author (26 November 2026, msg_657): "The bridge is f dot dr and the energy r
 one frame of reference to another."
 
 For every real inner-product space `E` of places, every setting `S`, every clock rate `f` and amount
-`m` of an arrangement that does not change in time, every acceleration `g` that holds an observer
-on a platform, and every path `x` from the place `P = x a` to the place `Q = x b` with the clock
-step on it (`hstep`, premise 3: HINT), a positive clock rate (`hpos`) and a continuous integrand
-(`hk`) (mathematics), and conservation at `P` and `Q`, `f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION,
-axiom A3 item 3); with `W/C² = ∫ g·dℓ/C²` the integral of f · dr from `P` to `Q` per unit of `C²`
-(`fdrIntegral`) and the one factor `Γ = f_P/f_Q`:
+`m` of the place alone (the clock rate does not change in time), every acceleration `g` that holds
+an observer on a platform, and every path `x` from the place `P = x a` to the place `Q = x b` with
+the clock step on it (`hstep`: DERIVED from A3.1 and A3.2, CLOCKSTEP_DERIVATION, CS-H;
+`clockStep_from_conservation`, `Proofs\General\Clock.lean`; with `g = f·w`, `w` the work per unit
+rest amount that the observer on the platform reads; no ruler enters), a positive clock rate
+(`hpos`) and a continuous integrand (`hk`) (mathematics), and conservation at `P` and `Q`,
+`f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION, axiom A3 item 3); with `W/C² = ∫ g·dℓ/C²` the integral of
+f · dr from `P` to `Q` per unit of `C²` (`fdrIntegral`) and the one factor `Γ = f_P/f_Q`:
 
-* `Γ = exp(−W/C²)` (the sign derived from `clock_ratio_eq_fdr_integral`, SameClock:41:
+* `Γ = exp(−W/C²)` (the sign derived from `clock_ratio_eq_fdr_integral`, SameClock:47:
   `ln(f_Q/f_P) = W/C²`);
 * (i) the clock rates are in the ratio `f_Q/f_P = 1/Γ`;
 * (ii) the amounts of energy read, `m = 𝓜/f`, are in the ratio `m_Q/m_P = Γ` (CB-L1's
   `lengthOf_between`);
 * (iv) `Γ(P, R) = Γ(P, Q) · Γ(Q, R)` for every place `R`;
 * (v) the clocks are unchanged exactly when `W = 0`, and so are the amounts;
-* (iii) for every observer in free motion let go at rest at `P` (`γ(a) = 1`: DEFINITION of the
-  release) and moving along the path, on which **the work step** holds (`hwork`: UNTRACED; B3's
-  labelled hypothesis, BASIC_PREMISE_AND_BRIDGE v0.9 A.3 and A.11), and whose energy factor at `Q`
-  is that of its speed `|v_Q|` there (`γ(b)²(1 − |v_Q|²/C²) = 1`; DERIVED in SR-1 as `hγv`,
+* (iii) for every observer in free motion with any energy factor `γ_P = γ(a)` at `P` (DEFINITION
+  of the factor: the energy that the observer on the platform reads, per unit of its rest energy),
+  moving along the path, on which **the work step** holds (`hwork`: DERIVED from A3.1 and A3.2,
+  BRIDGE_PROOF D1, D2; T1 `free_amount_constant_from_conservation`, `Proofs\General\Motion.lean`;
+  with the clock step, for an arrangement every part of which is still: every entry other than the
+  free body's keeps its value in A's units at the order of its rest amount, premise P6 of the
+  clock-step derivation; "at every moment": STUB-AT-ONCE), and whose energy factor at `Q` is that
+  of its speed `|v_Q|` there (`γ(b)²(1 − |v_Q|²/C²) = 1`; DERIVED in SR-1 as `hγv`,
   `ob4_hypotheses_from_conservation`, on SR-1's anchors; a hypothesis here): its energy factor at
-  `Q` is `γ_Q = Γ` (B3, `free_amount_constant`, and OB-4, `ruler_from_two_integrals`, with `P`'s
-  clock as the unit); its speed is `|v_Q|² = C²(1 − Γ⁻²)`; the rulers of the split at `Q` (B2,
-  `faller_split_place`) have the factor `Γ` along the relative motion, `h v_Q = Γ² v_Q`, and are
-  unchanged across it; and the rulers are unchanged exactly when `W = 0` (`v_Q = 0`, and then
-  `h = 1`).
+  `Q` is `γ_Q = γ_P · Γ` (B3, `free_amount_constant`); its speed is
+  `|v_Q|² = C²(1 − (γ_P Γ)⁻²)`; the rulers of the split at `Q` (B2, `faller_split_place`) have the
+  factor `γ_P Γ` along the relative motion, `h v_Q = (γ_P Γ)² v_Q`, and are unchanged across it; the
+  observer is at rest at `Q` exactly when `(γ_P Γ)² = 1`; and the rulers are unchanged exactly when
+  it is at rest at `Q`. This part has members where `W > 0` too (every start with `γ_P ≥ 1/Γ`;
+  REV-9, scratch C3; that membership is not a statement of this module).
 
-The reading of (iii): `h` compares the ruler of the observer on a platform at `Q` with the ruler
-that the observer in free motion carries from `P` (premise 4 read for `P`: HINT, "F12, FOLLOWS
-(PROSE ONLY)"; special relativity at `Q`: IMPORT CS-P11, reduced by SR-L19 to its anchors).
+The release at rest at `P` is the instance `γ_P = 1` (`P`'s own units):
+`bridge_between_two_places_at_rest`, with `γ_Q = Γ`, `|v_Q|² = C²(1 − Γ⁻²)`, and the rulers
+unchanged exactly when `W = 0`. Its hypotheses can all hold only where `W ≤ 0`: let go at rest at
+`P`, on a path where the work step holds, the observer reaches only places whose clock rate is not
+higher than `P`'s; for `W > 0` it has no member, and the form above covers those paths.
 
-Class: every space of places, every clock rate and amount of an arrangement that does not change in
-time (none is named), every path with a positive clock rate, every place `R`. For an arrangement
-that changes in time, (i), (ii) and (iv) at each moment are CB-L1 (`length_between_observers`);
-(iii) at every moment waits on B3 at every moment (STUB-AT-ONCE). -/
+The reading of (iii)'s rulers: either `h` compares the ruler of the observer on a platform at `Q`
+with the ruler that the observer in free motion carries from `P` (premise 4 read for `P`: HINT,
+"F12, FOLLOWS (PROSE ONLY)"; special relativity at `Q`: IMPORT CS-P11, reduced by SR-L19 to its
+anchors), or the inner product of `E` at `Q` is the carrier's own rods (own units SA-4: DEFINITION;
+BRIDGE_PROOF T4), which needs no premise 4. The statement is the same under either reading; the
+choice of reading is the controller's.
+
+Class: every space of places, every clock rate and amount of the place alone (none is named), every
+path with a velocity at each point, a positive clock rate and a continuous integrand, every place
+`R`, every starting energy factor. Conjuncts (0), (i), (ii), (iv), (v) need only that the clock rate
+does not change in time; for an arrangement that changes in time they hold at each moment by CB-L1
+(`length_between_observers`). Part (iii) needs the work step, which is derived for an arrangement
+every part of which is still; at every moment it waits on B3 at every moment (STUB-AT-ONCE). -/
 theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
     (x x' : ℝ → E) (a b : ℝ)
     (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
@@ -357,16 +434,16 @@ theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E �
       (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
       (fdrIntegral S.c f g x x' a b = 0 ↔ f (x b) = f (x a)) ∧
       (fdrIntegral S.c f g x x' a b = 0 ↔ m (x b) = m (x a)) ∧
-      ∀ (γ : ℝ → ℝ) (vQ : E), γ a = 1 →
+      ∀ (γ : ℝ → ℝ) (vQ : E),
         (∀ s ∈ Set.uIcc a b,
           HasDerivAt γ (-(γ s * (g (x s) (x' s) / (S.c ^ 2 * f (x s))))) s) →
         γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
-        γ b = bridgeFactor f (x a) (x b) ∧
-          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
-          fallerH S.c vQ vQ = bridgeFactor f (x a) (x b) ^ 2 • vQ ∧
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
           (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
-          (fdrIntegral S.c f g x x' a b = 0 ↔ vQ = 0) ∧
-          (vQ = 0 → ∀ ξ : E, fallerH S.c vQ ξ = ξ) := by
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0) := by
   have hP := hpos a Set.left_mem_uIcc
   have hQ := hpos b Set.right_mem_uIcc
   have hc := S.hc
@@ -405,7 +482,7 @@ theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E �
     exact mul_left_cancel₀ hcoef (e1.symm.trans (hL.trans e2))
   have hii : m (x b) / m (x a) = bridgeFactor f (x a) (x b) := by
     rw [key, mul_div_cancel_left₀ _ hmPne, hΓ]
-  -- (v) for the clocks, SameClock:59
+  -- (v) for the clocks, SameClock:65
   have hvc : I = 0 ↔ f (x b) = f (x a) := by
     rw [eq_comm (a := f (x b))]
     exact (same_clock_iff_fdr_integral_zero (fun s => f (x s)) (fun s => g (x s) (x' s))
@@ -424,61 +501,313 @@ theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E �
   refine ⟨hΓ, hi, hii, fun R => ?_, hvc, hvm, ?_⟩
   · unfold bridgeFactor
     rw [div_mul_div_comm, mul_comm (f (x b)) (f R), mul_div_mul_right _ _ hQ.ne']
-  · intro γ vQ hγ0 hwork hγv
-    -- B3 along the path
+  · intro γ vQ hwork hγv
+    -- B3 along the path: `γ_Q f_Q = γ_P f_P`
     have hB3 := free_amount_constant S.c f g x x' γ a b hx hstep (fun s hs => (hpos s hs).ne')
       hwork b Set.right_mem_uIcc
-    rw [hγ0, one_mul] at hB3
-    have hcount : γ b * (f (x b) / f (x a)) = 1 := by
-      rw [← mul_div_assoc, hB3, div_self hP.ne']
-    -- OB-4 at `Q`, with `P`'s clock as the unit
-    have hOB := ruler_from_two_integrals S.c S.hc (fun _ => f (x b) / f (x a)) (fun _ => γ b)
-      (fun _ => ‖vQ‖) (fun _ => γ b) 0 (fun _ _ => div_pos hQ hP) (fun _ _ => hcount)
-      (fun _ _ => hγv) (fun _ _ => rfl) 1 one_pos
-    obtain ⟨hγQ, hspeed, -, -⟩ := hOB
-    have hγΓ : γ b = bridgeFactor f (x a) (x b) := by
-      rw [hγQ, one_div, hi, inv_inv]
-    have hspeed' : ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) := by
-      rw [hspeed, hi]
+    have hγb : γ b = γ a * bridgeFactor f (x a) (x b) := by
+      unfold bridgeFactor
+      field_simp
+      linarith [hB3]
+    have hc2 : S.c ^ 2 ≠ 0 := pow_ne_zero _ hc.ne'
     -- B2 at `Q`
     have hF : fallerF S.c vQ ≠ 0 := by
       intro h0
       unfold fallerF at h0
       rw [h0, mul_zero] at hγv
       exact zero_ne_one hγv
-    obtain ⟨-, halong, hacross⟩ := faller_split_place hc.ne' vQ hF
-    have hFinv : (fallerF S.c vQ)⁻¹ = bridgeFactor f (x a) (x b) ^ 2 := by
-      rw [← hγΓ]
+    have hFinv : (fallerF S.c vQ)⁻¹ = γ b ^ 2 := by
       unfold fallerF
       exact inv_eq_of_mul_eq_one_left hγv
-    refine ⟨hγΓ, hspeed', by rw [halong, hFinv], hacross, ?_, fun h0 ξ => ?_⟩
-    · rw [hvc]
-      have hvn : vQ = 0 ↔ ‖vQ‖ ^ 2 = 0 := by
-        rw [sq_eq_zero_iff, norm_eq_zero]
-      rw [hvn, hspeed]
-      have hc2 : S.c ^ 2 ≠ 0 := pow_ne_zero _ hc.ne'
-      have hq : 0 < f (x b) / f (x a) := div_pos hQ hP
-      constructor
-      · intro h1
-        rw [h1, div_self hP.ne']
+    obtain ⟨-, halong, hacross⟩ := faller_split_place hc.ne' vQ hF
+    have hspeed : ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) := by
+      rw [← hγb]
+      have hF2 : fallerF S.c vQ = (γ b)⁻¹ ^ 2 := by rw [inv_pow, ← hFinv, inv_inv]
+      unfold fallerF at hF2
+      have e : ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (1 - ‖vQ‖ ^ 2 / S.c ^ 2)) := by
+        field_simp
         ring
+      rw [e, hF2]
+    have hrest : vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1 := by
+      rw [← hγb]
+      constructor
+      · intro h0
+        rw [h0, norm_zero] at hγv
+        simpa using hγv
       · intro h1
-        have h2 : (f (x b) / f (x a)) ^ 2 = 1 := by
-          have := (mul_eq_zero.mp h1).resolve_left hc2
-          linarith
-        have h3 : f (x b) / f (x a) = 1 := by
-          have h4 : (f (x b) / f (x a) - 1) * (f (x b) / f (x a) + 1) = 0 := by
-            linear_combination h2
-          rcases mul_eq_zero.mp h4 with h5 | h5
-          · linarith
-          · linarith
-        rw [div_eq_one_iff_eq hP.ne'] at h3
-        exact h3
-    · rw [h0]
+        have h2 : ‖vQ‖ ^ 2 = 0 := by
+          rw [hspeed, ← hγb, inv_pow, h1, inv_one, sub_self, mul_zero]
+        rwa [sq_eq_zero_iff, norm_eq_zero] at h2
+    refine ⟨hγb, hspeed, by rw [halong, hFinv, hγb], hacross, hrest, ?_⟩
+    constructor
+    · intro hid
+      by_contra hv
+      have e := hid vQ
+      rw [halong, hFinv, hγb] at e
+      have e2 : ((γ a * bridgeFactor f (x a) (x b)) ^ 2 - 1) • vQ = 0 := by
+        rw [sub_smul, e, one_smul, sub_self]
+      have e3 : (γ a * bridgeFactor f (x a) (x b)) ^ 2 - 1 = 0 :=
+        (smul_eq_zero.mp e2).resolve_right hv
+      exact hv (hrest.mpr (by linarith))
+    · intro h0 ξ
+      rw [h0]
       unfold fallerH
       simp
 
+/-- **The bridge for the observer let go at rest at `P`: the instance `γ_P = 1` of
+`bridge_between_two_places`** (`P`'s own units; the release at rest, `γ(a) = 1`: DEFINITION).
+
+The hypotheses and conjuncts (0), (i), (ii), (iv), (v) of the bridge, and (iii) for every observer
+in free motion let go at rest at `P`, on a path where the work step holds (labels as in the
+bridge: DERIVED from A3.1 and A3.2 by T1, `free_amount_constant_from_conservation`, for an
+arrangement every part of which is still), whose energy factor at `Q` is that of its speed there:
+
+* `γ_Q = Γ`; `|v_Q|² = C²(1 − Γ⁻²)`; the rulers of the split at `Q` have the factor `Γ` along the
+  relative motion, `h v_Q = Γ² v_Q`, and are unchanged across it;
+* `W = 0` exactly when `v_Q = 0`;
+* the rulers are unchanged, `h = 1`, exactly when `W = 0` (REV-9, R9-13: both directions);
+* `W ≤ 0`: (iii) at rest has members only where `W ≤ 0`. Let go at rest at `P`, on a path where the
+  work step holds, the observer reaches only places whose clock rate is not higher than `P`'s; for
+  `W > 0` its hypotheses cannot all hold (REV-9, scratch C2). The bridge's form for every starting
+  energy factor covers those paths.
+
+Every conclusion of the bridge's earlier statement (with the release at rest written in it) is a
+conjunct here, or follows from one (`v_Q = 0 → h = 1` from the last two). Class: as the bridge. -/
+theorem bridge_between_two_places_at_rest (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x' : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 < f (x s))
+    (hk : ContinuousOn (fun s => g (x s) (x' s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x' a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x' a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x' a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E), γ a = 1 →
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x' s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = bridgeFactor f (x a) (x b) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (fdrIntegral S.c f g x x' a b = 0 ↔ vQ = 0) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ fdrIntegral S.c f g x x' a b = 0) ∧
+          fdrIntegral S.c f g x x' a b ≤ 0 := by
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ :=
+    bridge_between_two_places S f m g x x' a b hx hstep hpos hk hmP hmQ
+  refine ⟨h0, h1, h2, h3, h4, h5, fun γ vQ hγ0 hwork hγv => ?_⟩
+  obtain ⟨hγb, hspeed, halong, hacross, hrest, hrul⟩ := h6 γ vQ hwork hγv
+  rw [hγ0, one_mul] at hγb hspeed halong hrest
+  have hΓpos : 0 < bridgeFactor f (x a) (x b) := by rw [h0]; exact Real.exp_pos _
+  -- `v_Q = 0` exactly when `W = 0`
+  have hWv : fdrIntegral S.c f g x x' a b = 0 ↔ vQ = 0 := by
+    rw [hrest]
+    constructor
+    · intro hW
+      rw [h0, hW, neg_zero, Real.exp_zero, one_pow]
+    · intro h1'
+      have hΓ1 : bridgeFactor f (x a) (x b) = 1 := by
+        have h4' : (bridgeFactor f (x a) (x b) - 1) * (bridgeFactor f (x a) (x b) + 1) = 0 := by
+          linear_combination h1'
+        rcases mul_eq_zero.mp h4' with h5' | h5'
+        · linarith
+        · linarith
+      rw [h0] at hΓ1
+      have := Real.exp_eq_one_iff _ |>.mp hΓ1
+      linarith
+  -- `W ≤ 0`: the speed squared is not negative, so `Γ ≥ 1`
+  have hWle : fdrIntegral S.c f g x x' a b ≤ 0 := by
+    have hc2 : 0 < S.c ^ 2 := by have := S.hc; positivity
+    have k1 : 0 ≤ S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) := by
+      rw [← hspeed]; positivity
+    have k2 : (bridgeFactor f (x a) (x b))⁻¹ ^ 2 ≤ 1 := by
+      have := (mul_nonneg_iff_of_pos_left hc2).mp k1
+      linarith
+    have k0 : 0 < (bridgeFactor f (x a) (x b))⁻¹ := inv_pos.mpr hΓpos
+    have k3 : (bridgeFactor f (x a) (x b))⁻¹ ≤ 1 := by nlinarith
+    have k4 : 1 ≤ bridgeFactor f (x a) (x b) := by
+      have := mul_le_mul_of_nonneg_left k3 hΓpos.le
+      rwa [mul_inv_cancel₀ hΓpos.ne', mul_one] at this
+    rw [h0] at k4
+    have k5 : Real.exp 0 ≤ Real.exp (-fdrIntegral S.c f g x x' a b) := by
+      rw [Real.exp_zero]; exact k4
+    have := Real.exp_le_exp.mp k5
+    linarith
+  exact ⟨hγb, hspeed, halong, hacross, hWv, hrul.trans hWv.symm, hWle⟩
+
 end Bridge
+
+/-! ## 4. The joined rods: the rods of the observers on platforms, from the bridge with B2 -/
+
+section JoinedRods
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The joined rods with the factor `Γ` along the unit direction `n`:
+`h ξ = ξ + (Γ² − 1)⟪n, ξ⟫ n`, that is `h = 1 + (Γ² − 1) n n`. A definition. -/
+noncomputable def joinedRods (Γ : ℝ) (n ξ : E) : E := ξ + ((Γ ^ 2 - 1) * inner ℝ n ξ) • n
+
+/-- The map `β² h_∥ + β h_⊥` of the joined rods (RULERS_FROM_CYCLES, step 3, the β-family), with
+`h_∥ = Γ² n n` and `h_⊥ = 1 − n n`: `ξ ↦ β²Γ²⟪n, ξ⟫ n + β (ξ − ⟪n, ξ⟫ n)`. A definition. -/
+noncomputable def betaRods (β Γ : ℝ) (n ξ : E) : E :=
+  (β ^ 2 * Γ ^ 2 * inner ℝ n ξ) • n + β • (ξ - inner ℝ n ξ • n)
+
+/-- **The joined rods from the bridge** (RULERS_FROM_CYCLES, section 2; the bridge's speed with
+B2, `faller_split`).
+
+For every real inner-product space `E` of places (its inner product: the one flat grid of the rods
+that the observers in free motion carry; premise 4 for the free observers: HINT, as B2's reading),
+every `C ≠ 0`, every set `U` of places, every clock rate `f` positive on `U`, every reference value
+`f_P > 0` (any observer's clock rate; no reference is chosen), every field `v` of velocities of
+observers in free motion whose speed is the bridge's, `|v|² = C²(1 − Γ⁻²)` with `Γ = f_P/f` at every
+place of `U` (`hv`; the bridge, `bridge_between_two_places_at_rest`: the speed of an observer let go
+at rest where the clock rate is `f_P`), in any direction (not only along the force), and every
+function `w` of the place with
+
+* `hw`, **the time the family shares with the observers on platforms**: `∇w = v/(C²F)` at every
+  place of `U`, written exactly as `faller_split` writes its condition (B2: the time `T = t + w` is
+  the time of the split exactly when this holds). The rods `h` below are the rods of one flat grid
+  only for a family that has such a time; the hypothesis is never dropped.
+
+Then at every place of `U`:
+
+* the clock share of the observer on a platform in the family's time is `F = Γ⁻² > 0`;
+* the split of B2 holds: `−C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ`;
+* `T = t + w` is the shared time of the split, `dT = dt + v·dx/(C²F)`, at every moment and place of
+  `U`, and `|∇w|² = (1 − F)/(C²F²)`;
+* the rods of the observers on platforms are `h = 1 + (Γ² − 1) n n` for `n` the direction of the
+  motion (every unit `n` with `v = |v| n`; where `v = 0`, `Γ = 1` and `h = 1` for every `n`):
+  the factor `Γ` along the motion (`h v = Γ² v`) and none across it (`h u = u` for `u ⟂ v`).
+
+So the joined rods depend only on the clock ratio `f/f_P` and on `n`.
+
+**The condition `hw`, for the family along the force** (LAW_DERIVATION, D0-R, its script law5 (c)):
+with `v` along `∇F_P`, `F_P = f²/f_P²`, the curl of `v/(C²F)` is
+`−(φ/|∇F_P|²) ∇|∇F_P| × ∇F_P`, zero exactly where `∇|∇F_P|` is parallel to `∇F_P`, that is where
+`|∇F_P|` is the same along every clock surface. Round arrangements meet it. For an arbitrary
+distribution it is a further relation on the clock rates, which the conservation laws and the law on
+file do not give (LAW_DERIVATION, D0-R). That equivalence is not stated in this module: its
+"exactly when" needs a function with a given gradient on the set (a Poincaré lemma), which the
+library does not have in that form.
+
+Labels: B2 and the algebra: mathematics; the speed: the bridge (its labels); `hw`: the class (a
+family with a shared time; mathematics as a condition); the reading: premise 4 (HINT) and special
+relativity at the place (IMPORT CS-P11, reduced by SR-L19). Class: every space of places, every
+clock rate, every reference value, every field of velocities with the bridge's speed and a shared
+time, every set of places; no body, centre, number of bodies or region named by `L` is in a
+hypothesis (there is no difference between inside and outside `L`). -/
+theorem joined_rods_from_bridge {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) (w : E → ℝ)
+    (hw : ∀ y ∈ U, HasFDerivAt w ((C ^ 2 * fallerF C (v y))⁻¹ • innerSL ℝ (v y)) y) :
+    ∀ y ∈ U, 0 < fallerF C (v y) ∧ fallerF C (v y) = (fP / f y)⁻¹ ^ 2 ∧
+      (∀ (τ : ℝ) (ξ : E), -(C ^ 2 * τ ^ 2) + ‖ξ - τ • v y‖ ^ 2 =
+        -(C ^ 2 * fallerF C (v y) * (τ + inner ℝ (v y) ξ / (C ^ 2 * fallerF C (v y))) ^ 2) +
+          inner ℝ ξ (fallerH C (v y) ξ)) ∧
+      (∀ t : ℝ, HasFDerivAt (fun p : ℝ × E => p.1 + w p.2)
+        (ContinuousLinearMap.fst ℝ ℝ E + ((C ^ 2 * fallerF C (v y))⁻¹ •
+          innerSL ℝ (v y)).comp (ContinuousLinearMap.snd ℝ ℝ E)) (t, y)) ∧
+      ‖(C ^ 2 * fallerF C (v y))⁻¹ • v y‖ ^ 2 =
+        (1 - fallerF C (v y)) / (C ^ 2 * fallerF C (v y) ^ 2) ∧
+      fallerH C (v y) (v y) = (fP / f y) ^ 2 • v y ∧
+      (∀ u : E, inner ℝ (v y) u = 0 → fallerH C (v y) u = u) ∧
+      ∀ n : E, ‖n‖ = 1 → v y = ‖v y‖ • n → ∀ ξ : E,
+        fallerH C (v y) ξ = joinedRods (fP / f y) n ξ := by
+  have hC2 : 0 < C ^ 2 := by positivity
+  have hlt : ∀ y ∈ U, ‖v y‖ ^ 2 < C ^ 2 := by
+    intro y hy
+    rw [hv y hy]
+    have : 0 < (fP / f y)⁻¹ ^ 2 := by have := hf y hy; positivity
+    nlinarith
+  obtain ⟨hsplit, htime, hgrad⟩ := faller_split hC U v hlt w
+  have hT := htime.mpr hw
+  intro y hy
+  have hfy := hf y hy
+  have hΓ : 0 < fP / f y := div_pos hfP hfy
+  obtain ⟨hFpos, hspl, halong, hacross⟩ := hsplit y hy
+  have hF : fallerF C (v y) = (fP / f y)⁻¹ ^ 2 := by
+    unfold fallerF
+    rw [hv y hy]
+    field_simp
+    ring
+  have hFinv : (fallerF C (v y))⁻¹ = (fP / f y) ^ 2 := by
+    rw [hF, inv_pow, inv_inv]
+  refine ⟨hFpos, hF, hspl, hT y hy, hgrad y hy, by rw [halong, hFinv], hacross,
+    fun n hn hvn ξ => ?_⟩
+  -- `h ξ = ξ + (⟪v, ξ⟫/(C²F)) v` with `v = |v| n` and `|v|²/(C²F) = Γ² − 1`
+  have hk : ‖v y‖ ^ 2 / (C ^ 2 * fallerF C (v y)) = (fP / f y) ^ 2 - 1 := by
+    rw [hv y hy, hF]
+    have : (fP / f y)⁻¹ ^ 2 ≠ 0 := by positivity
+    field_simp
+  unfold fallerH joinedRods
+  set F := fallerF C (v y) with hFdef
+  congr 1
+  have e1 : inner ℝ (v y) ξ = ‖v y‖ * inner ℝ n ξ := by
+    conv_lhs => rw [hvn]
+    rw [real_inner_smul_left]
+  rw [e1]
+  conv_lhs => arg 2; rw [hvn]
+  rw [smul_smul, ← hk]
+  congr 1
+  ring
+
+/-- Every unit direction `n` in a space of two or more distance coordinates has a nonzero direction
+across it (mathematics: the orthogonal complement of `n` is not zero). -/
+theorem exists_across [FiniteDimensional ℝ E] (hE : 2 ≤ Module.finrank ℝ E) (n : E) :
+    ∃ w : E, w ≠ 0 ∧ inner ℝ n w = 0 := by
+  have h1 : Module.finrank ℝ (ℝ ∙ n) ≤ 1 := by
+    have h := finrank_span_le_card (R := ℝ) ({n} : Set E)
+    simpa using h
+  have h2 := Submodule.finrank_add_finrank_orthogonal (ℝ ∙ n)
+  have h3 : (ℝ ∙ n)ᗮ ≠ ⊥ := by
+    intro h0
+    rw [h0, finrank_bot] at h2
+    omega
+  obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h3
+  exact ⟨w, hw0, Submodule.mem_orthogonal_singleton_iff_inner_right.mp hw⟩
+
+/-- **RC-2. The joined rods are free of the scale, and the bridge removes the β-family**
+(RULERS_FROM_CYCLES, steps 4 and 5; its section 6).
+
+For every real inner-product space `E`, every clock rate `f` and every reference value `f_P` (the
+positive ones are the clock rates; the statement asks nothing of their sign), every direction `n`
+and the joined rods `h(Γ) = 1 + (Γ² − 1) n n` with `Γ = f_P/f`:
+
+* for every `N > 0`, the joined rods of `(N f, N f_P)` are those of `(f, f_P)`: one factor on every
+  clock and on the reference value leaves the rods as they were;
+* for every `β` and every direction `w ≠ 0` across `n` (`⟪n, w⟫ = 0`; it exists in every space of
+  two or more distance coordinates, `exists_across`): the map `β²Γ² n n + β (1 − n n)` of the joined
+  rods equals the joined rods `h(Γ′)` of some factor `Γ′` in the same grid exactly when `β = 1` (and
+  then `Γ′ = Γ` serves).
+
+Where no direction across `n` exists (a space of one distance coordinate) the second part is not
+what holds: there every `β` gives the joined form with `Γ′ = βΓ`. Mathematics (algebra). Class:
+every space, every clock rate, every reference value, every `N`, every `β`, every direction. -/
+theorem joined_rods_scale_free (f fP : ℝ) (n : E) :
+    (∀ N : ℝ, 0 < N → ∀ ξ : E, joinedRods (N * fP / (N * f)) n ξ = joinedRods (fP / f) n ξ) ∧
+      ∀ β : ℝ, ∀ w : E, w ≠ 0 → inner ℝ n w = 0 →
+        ((∃ Γ' : ℝ, ∀ ξ : E, betaRods β (fP / f) n ξ = joinedRods Γ' n ξ) ↔ β = 1) := by
+  refine ⟨fun N hN ξ => ?_, fun β w hw hnw =>
+    ⟨fun ⟨Γ', hΓ'⟩ => ?_, fun hβ => ⟨fP / f, fun ξ => ?_⟩⟩⟩
+  · rw [mul_div_mul_left _ _ hN.ne']
+  · have e := hΓ' w
+    unfold betaRods joinedRods at e
+    simp only [hnw, mul_zero, zero_smul, sub_zero, zero_add, add_zero] at e
+    have e2 : (β - 1) • w = 0 := by rw [sub_smul, e, one_smul, sub_self]
+    have := (smul_eq_zero.mp e2).resolve_right hw
+    linarith
+  · rw [hβ]
+    unfold betaRods joinedRods
+    rw [one_pow, one_mul, one_smul, sub_eq_add_neg, ← neg_smul]
+    rw [add_comm (((fP / f) ^ 2 * inner ℝ n ξ) • n), add_assoc, ← add_smul]
+    congr 2
+    ring
+
+end JoinedRods
 
 end Proofs.General.Scale
 
@@ -490,3 +819,7 @@ end Proofs.General.Scale
 #print axioms Proofs.General.Scale.product_constant
 #print axioms Proofs.General.Scale.free_amount_constant
 #print axioms Proofs.General.Scale.bridge_between_two_places
+#print axioms Proofs.General.Scale.bridge_between_two_places_at_rest
+#print axioms Proofs.General.Scale.joined_rods_from_bridge
+#print axioms Proofs.General.Scale.exists_across
+#print axioms Proofs.General.Scale.joined_rods_scale_free

@@ -32,7 +32,10 @@ and the rulers `h` make. No other definition of curvature is used or introduced:
   derivative, not a curvature;
 * the project's variables are named as components of that one curvature: `C_n = R(e₀, n, e₀, n)`
   (`clock_curv`), and the curvature of the plane across `u` is `R(a, b, a, b)` for the
-  orthonormal pair `a, b` across `u` (`space_curv_across`).
+  orthonormal pair `a, b` across `u` (`space_curv_across`). For an orthonormal pair of distance
+  vectors, `R(X, Y, X, Y)` is the curvature of their plane. For the pair `(e₀, n)`,
+  `g(e₀, e₀) = −1`, so the curvature of the plane of `e₀` and `n`, normalised by
+  `g(X,X)g(Y,Y) − g(X,Y)²`, is `−C_n`; the project's `C_n` is the component `R(e₀, n, e₀, n)`.
 
 ## The claims (B1)
 
@@ -41,10 +44,15 @@ and the rulers `h` make. No other definition of curvature is used or introduced:
   `R_{0i0j} = C² f ∇_i∇_j f` (componentwise); `R⁰_{ijk} = 0` (so `R_{0ijk} = 0`); the spatial
   components `Rᵏ_{ilj}` are those of the rulers `h` alone; `R₀₀ = C² f Δ_h f` with
   `Δ_h f = h^{ab}∇_a∇_b f`; `R_{0i} = R_{i0} = 0`; `R_{ij} = Ric(h)_{ij} − (1/f)∇_i∇_j f`; the
-  spatial block of the inverse metric is `h⁻¹`; the spatial Christoffel symbols are those of `h`.
+  spatial block of the inverse metric is `h⁻¹`; the spatial Christoffel symbols are those of `h`;
+  `Rᵏ_{ij0} = 0` (so, with the two antisymmetries `riemannLow_anti1` and `riemannLow_anti2`, every
+  component of the Riemann tensor follows from the headline's); the time row of the inverse metric,
+  `g⁰⁰ = −1/(C²f²)` and `g⁰ⁱ = gⁱ⁰ = 0`; and the scalar curvature `R = R(h) − (2/f) Δ_h f`. So the
+  headline alone gives every component of the Riemann and Ricci tensors and the scalar curvature.
   The signs are those that the convention of `riemann` gives.
 * `clock_curv`: `R(e₀, n, e₀, n) = (1/f) ∇_n∇_n f`, with `e₀ = (1/(C f), 0, 0, 0)` the time
-  direction of unit length: the project's `C_n` for an `h`-unit `n`.
+  direction of unit length: the project's `C_n` for an `h`-unit `n`. `g(e₀, e₀) = −1`, so the
+  curvature of the plane of `e₀` and `n`, normalised by `g(X,X)g(Y,Y) − g(X,Y)²`, is `−C_n`.
 * `clock_curv_sum`, the sum the audit names: for every `h`-orthonormal triple
   `n₁, n₂, n₃`, `C_{n₁} + C_{n₂} + C_{n₃} = Δ_h f / f = R₀₀ / (C² f²)`.
 * `space_curv_across`: for every `h`-orthonormal triple `u, a, b`, the curvature of the plane of
@@ -79,14 +87,29 @@ time (the metric has no time dependence and no time–space part).
 
 ## What this module does not show
 
-* Which `f` and `h` an arrangement has: results 6.1 and 6.3 (the rulers between bodies are not yet
-  understood; AUDIT-6-B, item 3 of section 4).
-* Arrangements that change in time: the metric made by the clock rate, the rulers and the shared
-  time at every moment is not yet derived (STUB-AT-ONCE).
+What the class leaves out, exactly (REV-9, section 3.4):
+
+1. Arrangements that change in time: `f` and `h` depend on the place only. The metric made by the
+   clock rate, the rulers and the shared time at every moment is not yet derived (STUB-AT-ONCE).
+2. Metrics with a time–space part (`g_{0i} ≠ 0`): energy that moves while the clock rates stay the
+   same (a body that turns, a steady current of energy) is outside `arrangementMetric`.
+3. Places where `f` or `h` has fewer than three continuous derivatives. The definition of curvature
+   needs two; the third is asked because the module calls `IsC3MetricOn` (through `metricClass`)
+   in `pdS_hinv`, `ricci_s0` and `riemannLow_anti1`. Whether the class can ask two is not checked.
+4. Places where `f ≤ 0` or `h` is not positive definite: outside every `V` of the class. The module
+   names no such place.
+5. The identity of `h^{ab}∇_a∇_b f` with `lapBeltrami` (below).
+6. One time coordinate and three distance coordinates: the specific case the author allows.
+
+Further:
+
+* Which `f` and `h` an arrangement has: results 6.1 and 6.3 (which lengths the rulers give between
+  places is BRIDGE_PROOF section 9, item 1; AUDIT-6-B, item 3 of section 4).
 * `Δ_h f` is written here as `h^{ab}∇_a∇_b f`. Its identity with the divergence form `lapBeltrami`
   (CurvatureForm.lean:511) needs the derivative of `det h` and is not proved in this module.
-* The reading of the curvature between two places through the integral of f · dr along a path: a
-  later round; it calls the componentwise `R_{0i0j} = C² f ∇_i∇_j f` proved here.
+* The reading of the curvature between two places through the integral of f · dr along a path: it
+  is in `Proofs\General\CurvatureAlongPaths.lean`, which calls the componentwise
+  `R_{0i0j} = C² f ∇_i∇_j f` proved here.
 -/
 
 open Filter Topology
@@ -399,7 +422,9 @@ theorem riemann_diag (g : X4 → Mat) (x : X4) (ρ σ μ : Fin 4) : riemann g x 
 /-- **The class of B1.** A constant `C ≠ 0`; an open set `V` of places; a clock rate `f`, positive
 and with three continuous derivatives on `V`; rulers `h`, symmetric and positive definite at every
 place of `V`, with three continuous derivatives on `V`. Nothing else: no body, centre, number of
-bodies, symmetry of the arrangement or region named by `L`. -/
+bodies, symmetry of the arrangement or region named by `L`.
+There is no difference between inside and outside L. What the class leaves out is listed in the module text ("What this module does not
+show", items 1 to 6). -/
 structure StillArrangement (C : ℝ) (f : E3 → ℝ) (h : E3 → Matrix (Fin 3) (Fin 3) ℝ)
     (V : Set E3) : Prop where
   hC : C ≠ 0
@@ -707,6 +732,16 @@ theorem ricci_ss {x : X4} (hx : placeOf x ∈ V) (i j : Fin 3) :
 theorem unitClock : StillArrangement C (fun _ => 1) h V :=
   ⟨D.hC, D.isOpen, contDiffOn_const, fun _ _ => one_pos, D.h_C3, D.h_pos⟩
 
+/-- `Rᵏ_{ij0} = 0` (REV-9, R9-07; the same route as `riem_0sss`). With it and the two
+antisymmetries `riemannLow_anti1`, `riemannLow_anti2`, every component of the Riemann tensor follows
+from the headline's. -/
+theorem riem_sss0 {x : X4} (hx : placeOf x ∈ V) (k i j : Fin 3) :
+    riemann (arrangementMetric C f h) x k.succ i.succ j.succ 0 = 0 := by
+  obtain ⟨b000, b00s, b0s0, b0ss, bs00, bs0s, bss0, bsss⟩ :=
+    christoffel_blocks D.hC x (D.f_ne hx) (D.det_ne hx) (D.diff_f hx)
+  simp only [riemann, pd_chr_zero, pd_chr_succ, D.dchr_s0s hx, Fin.sum_univ_succ (n := 3), bs0s,
+    bss0, b0ss, bs00, zero_mul, mul_zero, add_zero, sub_self, Finset.sum_const_zero]
+
 end StillArrangement
 
 /-! ## 6. B1, the headline -/
@@ -732,13 +767,24 @@ with the clock rate `1`), for all distance indices `i, j, k, l`:
 * `R_{0i} = R_{i0} = 0`;
 * `R_{ij} = Ric(h)_{ij} − (1/f) ∇_i∇_j f`, with `Ric(h)_{ij}` the spatial Ricci components of `ĝ₁`;
 * the inverse metric's spatial block is `h⁻¹`, and the spatial Christoffel symbols are those of `ĝ₁`
-  (the connection of `h` alone), so `∇_i∇_j f` is the covariant second derivative of `f` on `h`.
+  (the connection of `h` alone), so `∇_i∇_j f` is the covariant second derivative of `f` on `h`;
+* `Rᵏ_{ij0} = 0` (REV-9, R9-07): with the two antisymmetries `riemannLow_anti1` and
+  `riemannLow_anti2`, every component of the Riemann tensor follows from the headline's;
+* the time row of the inverse metric: `g⁰⁰ = −1/(C²f²)`, `g⁰ⁱ = gⁱ⁰ = 0` (REV-9, R9-08);
+* the scalar curvature `R = R(h) − (2/f) h^{ab}∇_a∇_b f = R(h) − (2/f) Δ_h f`, with `R(h)` the
+  scalar curvature (`scalarCurv`) of `ĝ₁` (REV-9, R9-08).
+
+So the headline alone gives every component of the Riemann tensor, of the Ricci tensor and the
+scalar curvature, for every arrangement of the class.
 
 Class: every clock rate and every rulers of the class, on every open set of places; no body, centre,
-number of bodies, symmetry of the arrangement or region named by `L`. One time coordinate and three
-distance coordinates (the specific case the author allows). Labels: `riemann`, `christoffel`,
-`ricci`, `metricInv`, `covHess`, `arrangementMetric`: mathematics, DEFINITION; the class: hypotheses
-of mathematics on `f` and `h`. -/
+number of bodies, symmetry of the arrangement or region named by `L`.
+There is no difference between inside and outside L.
+One time coordinate and three distance coordinates (the specific case the author allows). What the class leaves out is listed in the module text (items 1 to 6): among
+them arrangements that change in time, metrics with a time–space part, and places with fewer than
+three continuous derivatives. Labels: `riemann`, `christoffel`, `ricci`, `scalarCurv`, `metricInv`,
+`covHess`, `arrangementMetric`: mathematics, DEFINITION; the class: hypotheses of mathematics on `f`
+and `h`. -/
 theorem still_metric_curvature {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
     {V : Set E3} (D : StillArrangement C f h V) {x : X4} (hx : placeOf x ∈ V) (i j k l : Fin 3) :
     arrangementMetric C f h x 0 0 * riemann (arrangementMetric C f h) x 0 i.succ 0 j.succ =
@@ -758,29 +804,93 @@ theorem still_metric_curvature {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fi
             covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x i.succ j.succ ∧
       metricInv (arrangementMetric C f h) x i.succ j.succ = (h (placeOf x))⁻¹ i j ∧
       christoffel (arrangementMetric C f h) x k.succ i.succ j.succ =
-        christoffel (arrangementMetric C (fun _ => 1) h) x k.succ i.succ j.succ := by
+        christoffel (arrangementMetric C (fun _ => 1) h) x k.succ i.succ j.succ ∧
+      riemann (arrangementMetric C f h) x k.succ i.succ j.succ 0 = 0 ∧
+      metricInv (arrangementMetric C f h) x 0 0 = -1 / (C ^ 2 * f (placeOf x) ^ 2) ∧
+      metricInv (arrangementMetric C f h) x 0 i.succ = 0 ∧
+      metricInv (arrangementMetric C f h) x i.succ 0 = 0 ∧
+      scalarCurv (arrangementMetric C f h) x =
+        scalarCurv (arrangementMetric C (fun _ => 1) h) x - 2 * (f (placeOf x))⁻¹ *
+          ∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+            covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
   have D1 := D.unitClock
   have hf := D.f_ne hx
   have hC := D.hC
   have hconst : ∀ m : Fin 3, pdS m (fun _ : E3 => (1 : ℝ)) = fun _ => 0 :=
     fun m => funext fun _ => pdS_const 1 m
-  refine ⟨?_, D.riem_0sss hx i j k, ?_, ?_, D.ricci_0s hx i, D.ricci_s0 hx i, ?_, ?_, ?_⟩
-  · rw [D.riem_0s0s hx, arrangementMetric_zero_zero, D.covHess_symm hx i j,
-      D.covHess_spatial hx j i]
-    field_simp
-  · rw [D.riem_ssss hx, D1.riem_ssss hx]
-  · rw [D.ricci_00 hx]
+  have hinv := metricInv_arrangement (C := C) (f := f) (h := h) (y := x) hC hf (D.det_ne hx)
+  have hinv1 := metricInv_arrangement (C := C) (f := fun _ => 1) (h := h) (y := x) hC
+    one_ne_zero (D.det_ne hx)
+  -- the components, for all distance indices
+  have hmi : ∀ a b : Fin 3, metricInv (arrangementMetric C f h) x a.succ b.succ =
+      (h (placeOf x))⁻¹ a b := fun a b => by rw [hinv, blk_succ_succ]
+  have hR00 : ricci (arrangementMetric C f h) x 0 0 = C ^ 2 * f (placeOf x) *
+      ∑ a : Fin 3, ∑ b : Fin 3, metricInv (arrangementMetric C f h) x a.succ b.succ *
+        covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
+    rw [D.ricci_00 hx]
     refine congrArg (fun t => C ^ 2 * f (placeOf x) * t) ?_
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-    rw [metricInv_arrangement D.hC hf (D.det_ne hx), blk_succ_succ, D.covHess_spatial hx]
-  · rw [D.ricci_ss hx, D1.ricci_ss hx, D.riem_0s0s hx, D1.riem_0s0s hx, D.covHess_symm hx i j,
+    rw [hmi, D.covHess_spatial hx]
+  have hRss : ∀ i j : Fin 3, ricci (arrangementMetric C f h) x i.succ j.succ =
+      ricci (arrangementMetric C (fun _ => 1) h) x i.succ j.succ -
+        (f (placeOf x))⁻¹ *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x i.succ j.succ := by
+    intro i j
+    rw [D.ricci_ss hx, D1.ricci_ss hx, D.riem_0s0s hx, D1.riem_0s0s hx, D.covHess_symm hx i j,
       D.covHess_spatial hx j i]
     simp only [D.riem_ssss hx, D1.riem_ssss hx, hconst, pdS_const, mul_zero, Finset.sum_const_zero,
       sub_zero]
     ring
-  · rw [metricInv_arrangement D.hC hf (D.det_ne hx), blk_succ_succ]
+  -- the scalar curvature (REV-9, R9-08)
+  have hscal : scalarCurv (arrangementMetric C f h) x =
+      scalarCurv (arrangementMetric C (fun _ => 1) h) x - 2 * (f (placeOf x))⁻¹ *
+        ∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
+    have h00 : ricci (arrangementMetric C f h) x 0 0 = C ^ 2 * f (placeOf x) *
+        ∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
+      rw [hR00]
+      simp only [hmi]
+    have h001 : ricci (arrangementMetric C (fun _ => 1) h) x 0 0 = 0 := by
+      rw [D1.ricci_00 hx]
+      simp only [hconst, pdS_const, mul_zero, Finset.sum_const_zero, sub_zero]
+    unfold scalarCurv
+    rw [hinv, hinv1]
+    simp only [Fin.sum_univ_succ (n := 3), blk_zero_zero, blk_zero_succ, blk_succ_zero,
+      blk_succ_succ, Finset.sum_const_zero, add_zero, zero_add, h00, h001, hRss,
+      D.ricci_0s hx, D.ricci_s0 hx, D1.ricci_0s hx, D1.ricci_s0 hx, mul_zero]
+    simp only [mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+    have e : ∀ a b : Fin 3, (h (placeOf x))⁻¹ a b * ((f (placeOf x))⁻¹ *
+        covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) =
+        (f (placeOf x))⁻¹ * ((h (placeOf x))⁻¹ a b *
+        covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) :=
+      fun a b => by ring
+    have e2 : ∀ a b : Fin 3, (-(C ^ 2 * f (placeOf x) ^ 2))⁻¹ * (C ^ 2 * f (placeOf x) *
+        ((h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ)) =
+        -((f (placeOf x))⁻¹ * ((h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ)) :=
+      fun a b => by field_simp
+    have e3 : ∀ a b : Fin 3, 2 * (f (placeOf x))⁻¹ * ((h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) =
+        (f (placeOf x))⁻¹ * ((h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) +
+        (f (placeOf x))⁻¹ * ((h (placeOf x))⁻¹ a b *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) :=
+      fun a b => by ring
+    simp only [e, e2, e3, Finset.sum_neg_distrib, Finset.sum_add_distrib]
+    ring
+  refine ⟨?_, D.riem_0sss hx i j k, ?_, hR00, D.ricci_0s hx i, D.ricci_s0 hx i, hRss i j, hmi i j,
+    ?_, D.riem_sss0 hx k i j, ?_, ?_, ?_, hscal⟩
+  · rw [D.riem_0s0s hx, arrangementMetric_zero_zero, D.covHess_symm hx i j,
+      D.covHess_spatial hx j i]
+    field_simp
+  · rw [D.riem_ssss hx, D1.riem_ssss hx]
   · rw [(christoffel_blocks D.hC x hf (D.det_ne hx) (D.diff_f hx)).2.2.2.2.2.2.2 k i j,
       (christoffel_blocks D1.hC x (D1.f_ne hx) (D1.det_ne hx) (D1.diff_f hx)).2.2.2.2.2.2.2 k i j]
+  · rw [hinv, blk_zero_zero, ← neg_inv, neg_div, one_div]
+  · rw [hinv, blk_zero_succ]
+  · rw [hinv, blk_succ_zero]
 
 /-! ## 7. The project's variables, as components of the one curvature -/
 
@@ -790,7 +900,9 @@ noncomputable def riemannLow (g : X4 → Mat) (x : X4) (a b c d : Fin 4) : ℝ :
   ∑ ρ, g x a ρ * riemann g x ρ b c d
 
 /-- The component `R(X, Y, X, Y)` of `riemann` on the vectors `X` and `Y`; for an orthonormal pair
-it is the curvature of their plane (a component of the one curvature, not another curvature). -/
+of distance vectors it is the curvature of their plane (a component of the one curvature, not
+another curvature). For a pair with the time direction `e₀`, `g(e₀, e₀) = −1`, and the curvature of
+the plane, normalised by `g(X,X)g(Y,Y) − g(X,Y)²`, is minus this component (see `clock_curv`). -/
 noncomputable def curvPlane (g : X4 → Mat) (x : X4) (X Y : X4) : ℝ :=
   ∑ a, ∑ b, ∑ c, ∑ d, riemannLow g x a b c d * X a * Y b * X c * Y d
 
@@ -821,7 +933,9 @@ include D
 
 /-- **`C_n` is a component of the curvature.** With `e₀` the time direction of unit length,
 `e₀ = (1/(C f), 0, 0, 0)`, and any distance vector `n`: `R(e₀, n, e₀, n) = (1/f) ∇_n∇_n f`, the
-project's `C_n` for an `h`-unit `n`. -/
+project's `C_n` for an `h`-unit `n`. `g(e₀, e₀) = −1`, so the curvature of the plane of `e₀` and
+`n`, normalised by `g(X,X)g(Y,Y) − g(X,Y)²`, is `−C_n`; the project's `C_n` is the component
+`R(e₀, n, e₀, n)`. -/
 theorem clock_curv {x : X4} (hx : placeOf x ∈ V) (n : E3) :
     curvPlane (arrangementMetric C f h) x (Pi.single 0 (C * f (placeOf x))⁻¹)
         (Matrix.vecCons 0 n) =
@@ -1177,6 +1291,7 @@ end Proofs.General.Curvature
 #print axioms Proofs.General.Curvature.StillArrangement.ricci_s0
 #print axioms Proofs.General.Curvature.StillArrangement.ricci_ss
 #print axioms Proofs.General.Curvature.StillArrangement.unitClock
+#print axioms Proofs.General.Curvature.StillArrangement.riem_sss0
 #print axioms Proofs.General.Curvature.still_metric_curvature
 #print axioms Proofs.General.Curvature.frame_sum
 #print axioms Proofs.General.Curvature.StillArrangement.clock_curv

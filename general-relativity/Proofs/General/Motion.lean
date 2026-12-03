@@ -34,9 +34,12 @@ The author (2 December 2026, msg_1096): "Both using the same logic."
   same at every moment of the path (A3.1) and its derivative in `μ` at zero is `γ f` at the probe's
   place (A3.2 with the class), then `γ f` is the same at every point of the path; with the clock
   step it gives B3's work step. So the work step that `free_amount_constant` and
-  `bridge_between_two_places` carry as an UNTRACED hypothesis is DERIVED for an arrangement that
-  does not change in time. `free_amount_constant_derived` and `bridge_between_two_places_derived`
-  call those two with the work step discharged by T1.
+  `bridge_between_two_places` carry as a hypothesis is DERIVED for an arrangement every part of
+  which is still (every entry other than the probe's keeps its value in A's units at the order of
+  the probe's rest amount; premise P6; a clock rate that does not change in time alone is not
+  enough). `free_amount_constant_derived` and `bridge_between_two_places_derived` call B3 and the
+  bridge's release at rest (`bridge_between_two_places_at_rest`) with the work step discharged by
+  T1.
 * **M-2, `free_amount_rate`.** For every clock rate `f(T, x)` with a derivative in the moment and
   the place, and every path of an observer in free motion on which the work step in its moving form
   holds: `d/dT (γ f) = γ ∂_T f`, and `d/dT ln(γ f) = ∂_T ln f` wherever `γ ≠ 0`.
@@ -77,14 +80,14 @@ outside `L`.
 ## Premises, with their labels
 
 * A3.1 (the complete amount of the closed system is the same at every moment: `hcons`) and A3.2
-  with the class (an entry enters A's amount at `f` times its reading; in an arrangement that does
-  not change in time, the derivative of the complete amount in the probe's rest amount at zero is
+  with the class (an entry enters A's amount at `f` times its reading; in an arrangement every part
+  of which is still, the derivative of the complete amount in the probe's rest amount at zero is
   `γ f` at the probe's place: `hentry`): DEFINITION (axiom A3, items 1 and 2).
 * The clock step `∇ₓf = g/C²` (`hstep`): DERIVED in CLOCKSTEP (CS-H, from A3.1 and A3.2); HINT in
-  the library until CS-H enters it (premise 3; `ClockStepOn`, ConservationGeneral.lean:124).
+  the library until CS-H enters it (premise 3; `ClockStepOn`, ConservationGeneral.lean:131).
 * The work step in its moving form (`hwork` of M-2): UNTRACED for an arrangement that changes in
-  time (BRIDGE_PROOF step D7; AUDIT-6-D, section 2.2; STUB-AT-ONCE). For an arrangement that does
-  not change in time it is DERIVED (T1).
+  time (BRIDGE_PROOF step D7; AUDIT-6-D, section 2.2; STUB-AT-ONCE). For an arrangement every part
+  of which is still it is DERIVED (T1).
 * The energy factor of a speed, `γ²(1 − |u|²/C²) = 1`: DERIVED in SR-1 on SR-1's anchors (`gam_sq`,
   `ob4_hypotheses_from_conservation`); special relativity at a place: IMPORT CS-P11, reduced by
   SR-L19 to its anchors. Its clock (SR-L8, `moving_clock`) and rulers (B2): the same labels.
@@ -129,26 +132,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- **T1. The free body's `e = γ f` is the same at every point of its path, from A3.1 and A3.2;
 with the clock step this gives the work step** (BRIDGE_PROOF, steps D1 and D2).
 
-For every real normed space `E` of places, every clock rate `f` of the place alone (the arrangement
-does not change in time), every acceleration `g` that holds an observer on a platform, every path
-`x` with velocity `x′` of a probe in free motion with energy factor `γ`, every set `I` of the
-path's parameter containing `a`, and every complete amount `M t μ` of the closed system at the
-point `t` of the path, with the probe of rest amount `μ`:
+For every real normed space `E` of places, every clock rate `f` of the place alone, every
+acceleration `g` that holds an observer on a platform, every path `x` with velocity `x′` of a probe
+in free motion with energy factor `γ`, every set `I` of the path's parameter containing `a`, and
+every complete amount `M t μ` of the closed system at the point `t` of the path, with the probe of
+rest amount `μ`:
 
 * `hcons`: A3.1, the complete amount is the same at every point of the path, `M t μ = M a μ` for
   every `t ∈ I` and every `μ`: DEFINITION (axiom A3, item 1);
 * `hentry`: A3.2 with the class, the derivative of the complete amount in the probe's rest amount
   at zero is `γ(t) f(x(t))`: DEFINITION (axiom A3, item 2: the probe's entry enters A's amount at
-  `f` times its reading `γ μ`), with the class (the arrangement does not change in time, so no other
-  entry changes while the probe moves; BRIDGE_PROOF D1, CLOCKSTEP Step 3).
+  `f` times its reading `γ μ`), with the class: **every part of the arrangement is still**, that is
+  every entry other than the probe's keeps its value in A's units at the order of the probe's rest
+  amount at every point of the path, so no other entry changes while the probe moves (premise P6
+  of the clock-step derivation; "at every moment": STUB-AT-ONCE; BRIDGE_PROOF D1, CLOCKSTEP Step
+  3). A clock rate that does not change in time is not enough for `hentry`: an arrangement whose
+  clock rates stay the same while parts of it move (a body that turns, a steady current of energy)
+  is not covered (REV-9, section 6).
 
 Then (i) `γ(t) f(x(t)) = γ(a) f(x(a))` for every `t ∈ I`; and (ii) at every `s` where `I` is a
 neighbourhood of `s`, with the velocity `x′(s)`, the clock step `∇f = g/C²` at `x(s)` (`hstep`:
-DERIVED in CLOCKSTEP; HINT in the library) and `f(x(s)) ≠ 0` (mathematics): the work step
+DERIVED from A3.1 and A3.2, CLOCKSTEP_DERIVATION, CS-H; `clockStep_from_conservation`,
+`Proofs\General\Clock.lean`) and `f(x(s)) ≠ 0` (mathematics): the work step
 `dγ/ds = −γ g(x′)/(C² f)`, which is B3's `hwork`.
 
-Class: every space of places, every still clock rate, every free path, every probe; no arrangement
-is named. -/
+Class: every space of places, every clock rate of the place alone in an arrangement every part of
+which is still, every free path, every probe; no arrangement is named. -/
 theorem free_amount_constant_from_conservation (C : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] ℝ)
     (x x' : ℝ → E) (γ : ℝ → ℝ) (M : ℝ → ℝ → ℝ) (I : Set ℝ) (a : ℝ) (ha : a ∈ I)
     (hcons : ∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ)
@@ -186,8 +195,11 @@ theorem free_amount_constant_from_conservation (C : ℝ) (f : E → ℝ) (g : E 
 /-- **B3 with the work step derived** (B3, `free_amount_constant`, called with its `hwork`
 discharged by T1). The hypotheses of B3 except `hwork`, and in its place A3.1 (`hcons`) and A3.2
 with the class (`hentry`) on a set `I` of the path's parameter that is a neighbourhood of every
-point of `[a, b]` (`hI`, mathematics): `γ f` is the same at every point of the path. Labels as in
-T1 and B3. -/
+point of `[a, b]` (`hI`, mathematics): `γ f` is the same at every point of the path. It covers
+exactly the arrangements of T1: every part of the arrangement is still (every entry other than the
+free body's keeps its value in A's units at the order of its rest amount; premise P6; "at every
+moment": STUB-AT-ONCE); a clock rate that does not change in time alone is not enough. Labels as
+in T1 and B3. -/
 theorem free_amount_constant_derived (C : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E)
     (γ : ℝ → ℝ) (a b : ℝ) (M : ℝ → ℝ → ℝ) (I : Set ℝ)
     (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
@@ -208,14 +220,19 @@ section T1Bridge
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The bridge with the work step derived** (`bridge_between_two_places`, called with its
-`hwork` discharged by T1). The hypotheses and the conclusions of the bridge, with conjunct (iii)'s
-work step replaced by A3.1 (`hcons`) and A3.2 with the class (`hentry`) for the observer in free
-motion let go at rest at `P` (labels as in T1), on a set `I` of the path's parameter that is a
-neighbourhood of every point of `[a, b]` (`hI`, mathematics). So the bridge stands on A3.1, A3.2
-(DEFINITION), the clock step (`hstep`: DERIVED in CLOCKSTEP; HINT in the library), conservation
-`f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION) and special relativity at a place (`γ_Q²(1 − |v_Q|²/C²) = 1`:
-DERIVED in SR-1 on its anchors; IMPORT CS-P11 reduced by SR-L19) only. Class: as the bridge. -/
+/-- **The bridge with the work step derived** (`bridge_between_two_places_at_rest`, the bridge's
+instance for the release at rest, called with its `hwork` discharged by T1). The hypotheses and the
+conclusions of the bridge as it was first stated, with conjunct (iii)'s work step replaced by A3.1
+(`hcons`) and A3.2 with the class (`hentry`) for the observer in free motion let go at rest at `P`
+(labels as in T1), on a set `I` of the path's parameter that is a neighbourhood of every point of
+`[a, b]` (`hI`, mathematics). So the bridge stands on A3.1, A3.2 (DEFINITION), the clock step
+(`hstep`: DERIVED from A3.1 and A3.2, CLOCKSTEP_DERIVATION, CS-H; `clockStep_from_conservation`,
+`Proofs\General\Clock.lean`), conservation `f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION) and special
+relativity at a place (`γ_Q²(1 − |v_Q|²/C²) = 1`: DERIVED in SR-1 on its anchors; IMPORT CS-P11
+reduced by SR-L19) only. Its conjunct (iii) covers exactly the arrangements of T1: every part of
+the arrangement is still (premise P6; "at every moment": STUB-AT-ONCE); a clock rate that does not
+change in time alone is not enough. Conjuncts (0), (i), (ii), (iv), (v) need only the clock rate of
+the place alone. Class: as the bridge. -/
 theorem bridge_between_two_places_derived (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
     (x x' : ℝ → E) (a b : ℝ) (I : Set ℝ)
     (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
@@ -241,12 +258,13 @@ theorem bridge_between_two_places_derived (S : Setting) (f m : E → ℝ) (g : E
           (fdrIntegral S.c f g x x' a b = 0 ↔ vQ = 0) ∧
           (vQ = 0 → ∀ ξ : E, fallerH S.c vQ ξ = ξ) := by
   obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ :=
-    bridge_between_two_places S f m g x x' a b hx hstep hpos hk hmP hmQ
+    bridge_between_two_places_at_rest S f m g x x' a b hx hstep hpos hk hmP hmQ
   refine ⟨h0, h1, h2, h3, h4, h5, fun γ vQ M hγ0 hcons hentry hγv => ?_⟩
-  refine h6 γ vQ hγ0 (fun s hs => ?_) hγv
-  exact (free_amount_constant_from_conservation S.c f g x x' γ M I a
-    (mem_of_mem_nhds (hI a Set.left_mem_uIcc)) hcons hentry).2 s (hI s hs) (hx s hs)
-    (hstep s hs) (hpos s hs).ne'
+  obtain ⟨k1, k2, k3, k4, k5, k6, -⟩ := h6 γ vQ hγ0 (fun s hs =>
+    (free_amount_constant_from_conservation S.c f g x x' γ M I a
+      (mem_of_mem_nhds (hI a Set.left_mem_uIcc)) hcons hentry).2 s (hI s hs) (hx s hs)
+      (hstep s hs) (hpos s hs).ne') hγv
+  exact ⟨k1, k2, k3, k4, k5, fun hv0 => k6.mpr (k5.mpr hv0)⟩
 
 end T1Bridge
 
@@ -411,10 +429,10 @@ its speed:
   along `u` reads `γ` times on P's rods); and the rulers across it unchanged (`h w = w` for
   `w ⟂ u`);
 * `f_P = fx` exactly when `u = 0`;
-* **msg_606, the f · dr that produces P's motion**: for every arrangement that does not change in
-  time with clock rate `f₀`, `f₀ = fx` at P's place, and every path `y` from `y(a)` to P's place
-  `y(b)` with the clock step (HINT in the library; DERIVED in CLOCKSTEP), a positive clock rate and
-  a continuous integrand (mathematics), along which P was let go at rest at `y(a)` and moved in free
+* **msg_606, the f · dr that produces P's motion**: for every arrangement every part of which is
+  still (as in T1) with clock rate `f₀`, `f₀ = fx` at P's place, and every path `y` from `y(a)`
+  to P's place `y(b)` with the clock step (HINT in the library; DERIVED in CLOCKSTEP), a positive
+  clock rate and a continuous integrand (mathematics), along which P was let go at rest at `y(a)` and moved in free
   motion (A3.1 and A3.2 with the class on a neighbourhood of the path's parameters: DEFINITION, as
   in T1), with the energy factor of its speed `u` at the end (`γ₀(b)²(1 − |u|²/C²) = 1`: DERIVED in
   SR-1; a hypothesis): `γ = Γ(y(a), y(b)) = exp(−W/C²)` (`bridge_between_two_places_derived`), so

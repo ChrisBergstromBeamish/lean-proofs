@@ -36,7 +36,11 @@ for round, still arrangements only; they are not general, and they are not in th
 
 ## Premises, with their labels
 
-* The clock step (premise 3, `d ln f = g dℓ/c²`, so `f′ = g/c²` along the path): HINT.
+* The clock step (`f′ = g/c²` along the path): DERIVED from A3.1 and A3.2
+  (`clockStep_from_conservation`, `Proofs\General\Clock.lean`), with `g = f·w`, `w` the work per
+  unit rest amount that the observer on the platform reads; no ruler enters. Its earlier reading
+  with the ruler, `d ln f = g dℓ/c²` with `dℓ = dr/f`, reads `g` as the accelerometer reading laid
+  on the grid and needs `h⁻¹(n, n) = f²` (premise 3, HINT; not derived); no statement here needs it.
 * `f → 1` at infinite distance: DEFINITION (the units of the observer A at infinite distance).
 * A positive clock rate (the main form and corollary 1) and the continuity of `g/(c² f)` (so that
   the integral is defined): mathematics.
@@ -129,7 +133,8 @@ that goes out to infinite distance from `γ a`: with the clock step `∇f = g/c�
 the path, a positive clock rate there, `g(γ s)(γ′ s)/(c² f(γ s))` continuous on `[a, ∞)` and
 `f → 1` at infinite distance, the integral of f · dr along the path has a limit `I`, and a real
 number is that limit exactly when `f(γ a) = exp(−I)`. A substitution into
-`clock_eq_exp_neg_fdr_integral` by the chain rule (the review REV-7, scratch (6)). -/
+`clock_eq_exp_neg_fdr_integral` by the derivative of a composite function (the review REV-7,
+scratch (6)). -/
 theorem clock_eq_exp_neg_fdr_integral_path {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (c : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (γ γ' : ℝ → E) (a : ℝ)
     (hγ : ∀ s, a ≤ s → HasDerivAt γ (γ' s) s)
