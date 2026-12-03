@@ -64,7 +64,7 @@ theorem clocks_at_twelve_sevenths (S : Setting) :
 
 /-- The three amounts of energy at `r = 12L/7`, in the far observer's units: `(17/24) 𝓜` for the
 clock `1 − L/(2r)`, `𝓜` for the clock `√(1 − L/r)`, and `2 𝓜` for the clock
-`(1 − 3L/(2r))^(1/3)`. -/
+`(1 − 3L/(2r))^(1/3)`. No value depends on `κ`; `κ ≠ 0` is asked only by the cited summary. -/
 theorem amounts_at_twelve_sevenths (S : Setting) (κ : ℝ) (hκ : κ ≠ 0) :
     toA (staticClock S) (12 * S.L / 7) (staticConstant S (12 * S.L / 7)) = 17 / 24 * S.M ∧
     toA (fdrClock S) (12 * S.L / 7) (countRead S (fdrClock S) (12 * S.L / 7)) = S.M ∧

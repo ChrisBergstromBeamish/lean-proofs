@@ -25,18 +25,18 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Seventeen Lean files written since version 1.0.0 of the first release, with 305 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
+Seventeen Lean files written since version 1.0.0 of the first release, with 313 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
 | General relativity's definition of conservation is incorrect | `Proofs/GRConservation.lean` | 79 | done, no statement changed |
 | The test passes where the amount of energy is too small, constant and too large | `Proofs/GRConservationLong.lean` | 22 | done, no statement changed |
-| The closed-surface test: a clock that no move of the body gives | `Proofs/GRConservationQuadrupole.lean` | 42 | to come |
-| The three amounts of energy at r = 12L/7; the test with the source set to zero | `Proofs/GRConservationValues.lean` | 4 | to come |
+| The closed-surface test: a clock that no move of the body gives, and the clock of no finite arrangement | `Proofs/GRConservationQuadrupole.lean` | 47 | done, no statement changed |
+| The three amounts of energy at r = 12L/7; the test with the source set to zero | `Proofs/GRConservationValues.lean` | 4 | done, no statement changed |
 | The corrected derivation: the variable in the place of the constant | `Proofs/EinsteinCorrected.lean` | 5 | done, no statement changed |
 | The corrected derivation in eight steps | `Proofs/Spine.lean` | 19 | not recorded here |
-| Inside L no ruler of any kind keeps the amount of energy | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 2 | to come |
-| Two clocks agree exactly when the integral of f · dr between them is zero | `Proofs/FieldEquations/SameClock.lean` | 2 | to come |
+| Inside L no ruler serves two bodies; at one place, no clock rate and no ruler gives two bodies their amounts | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 3 | done, no statement changed |
+| Two clocks agree exactly when the integral of f · dr between them is zero; a clock runs at the far observer's rate exactly when that integral out to infinite distance is zero | `Proofs/FieldEquations/SameClock.lean` | 4 | done, no statement changed |
 | The amount of energy of two bodies | `Proofs/FieldEquations/TwoBodyCount.lean` | 13 | checked once |
 | The size of a frame of reference | `Proofs/Frames/`: FrameSize, FrameSizeND, GlobalForms | 13 | not recorded here |
 | Special relativity at one place, from frame independence and the conservation laws | `Proofs/SR/`: FromConservation, LightInertia | 53 | not recorded here |

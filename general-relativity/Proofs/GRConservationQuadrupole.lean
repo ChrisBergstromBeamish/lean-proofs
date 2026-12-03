@@ -40,8 +40,8 @@ change under no move).
   formalized). It is stated and never assumed.
 * The law the test is set against (`CountLawOnRay`, from GRC-4), at each place of a ray: the
   clock step (`hstep`: premise 3, HINT); the law of gravity with the amounts of energy that the
-  observer at that place reads, `n = 1` (`hlaw`: CS-P14, HINT); and the clock rate 1 far away
-  (`hfar`: D7, DEFINITION).
+  observer at that place reads, `n = 1` (`hlaw`: CS-P14, HINT); and the clock rate tending to 1
+  at infinite distance (`hfar`: D7, DEFINITION).
 
 ## The clock
 
@@ -91,9 +91,9 @@ For every finite arrangement of bodies, every body `bb` and every `ε ≠ 0` (st
 * The reading of `Δ_h f = 0` as `R₀₀ = 0`: IMPORT, comparison side; general relativity's own
   reading, not formalized, stated and never assumed.
 * The clock step `hstep` (premise 3): HINT. The law with the amounts each observer reads, `n = 1`
-  (`hlaw`, CS-P14): HINT. The clock rate 1 far away (`hfar`, D7): DEFINITION. They enter
-  statement 3 only: as the hypotheses that do not hold together for `√F_q`, and that the f · dr
-  clock meets on the same ray.
+  (`hlaw`, CS-P14): HINT. The clock rate tending to 1 at infinite distance (`hfar`, D7):
+  DEFINITION. They enter statement 3 only: as the hypotheses that do not hold together for `√F_q`,
+  and that the f · dr clock meets on the same ray.
 * For more than one body the law in `CountLawOnRay` is the sum on rulers carried over from one
   body (UNTRACED), and `published_sum_cannot_give_both` (`Proofs/FieldEquations/TwoBodyCount.lean`)
   shows that this sum parts from the amount of energy of a pair at the order `q₁q₂`. For one body
@@ -470,7 +470,7 @@ quadrupole clock `f = √F_q` with `ε ≠ 0`, for every `T` and every holding a
 the three hypotheses of `CountLawOnRay` do not hold together along the ray from the body `bb`
 along the first axis beyond `T`: the clock step (`hstep`); the law of gravity with the amounts of
 energy of these bodies at these places as each observer reads them, `n = 1` (`hlaw`); and the
-clock rate 1 far away (`hfar`). -/
+clock rate tending to 1 at infinite distance (`hfar`). -/
 theorem quadrupole_fails_amount_law_on_ray {ι : Type*} [Fintype ι] (c G : ℝ)
     (Mₐ : ι → ℝ) (X : ι → E3) (bb : ι) (ε : ℝ) (hε : ε ≠ 0) (T : ℝ)
     (gHold : E3 → E3 →L[ℝ] ℝ) :
@@ -641,7 +641,7 @@ theorem quadrupole_reflect (ε : ℝ) (p y y' : E3) (h : ∀ j, y' j - p j = -1 
 
 /-- **GRC-7 (5c), the exact form for one body.** For `ε ≠ 0`, every `L`, every `L'` and every
 place `p'`: the one-body quadrupole clock `1 − L/|y − p| + ε (3 (y − p)₁² − |y − p|²)/|y − p|⁵`
-is not the one-body clock `1 − L'/|y − p'|` at every place `y` off `p` and `p'`. -/
+differs from the one-body clock `1 − L'/|y − p'|` at some place `y` off `p` and `p'`. -/
 theorem quad_one_body_ne_one_body (ε : ℝ) (hε : ε ≠ 0) (L L' : ℝ) (p p' : E3) :
     ¬ ∀ y, y ≠ p → y ≠ p' →
       1 - L / gridDist y p + quadrupole ε p y = 1 - L' / gridDist y p' := by
@@ -720,8 +720,8 @@ places `xₐ`, every body `bb` and every `ε ≠ 0`, with `c ≠ 0`, the quadrup
 2. has the far total `|x| (1 − F_q) → Σₐ Lₐ`, the same as the f · dr clock's;
 3. for every `T` and every holding acceleration `gHold` does not meet the hypotheses of
    `CountLawOnRay` (the clock step, the law of gravity with the amounts of energy of these bodies
-   at these places as each observer reads them, the clock rate 1 far away) along the ray from
-   the body `bb` along the first axis;
+   at these places as each observer reads them, the clock rate tending to 1 at infinite
+   distance) along the ray from the body `bb` along the first axis;
 4. has an added term that is `k (v · (y − x_bb))/|y − x_bb|³` at every place off `x_bb` for no
    `v` and no real `k`; that is the form of the first-order change of a one-body clock under a
    move of the body (`hasDerivAt_moved_body`), so the term is such a change under no move;
@@ -761,8 +761,8 @@ theorem closed_surface_test_passes_quadrupole {ι : Type*} [Fintype ι] (c G : �
 `p`, for a clock rate `f` and a holding acceleration `gHold`, at every place `y = p + t e₁` of the
 ray from `p` along the first axis with `t > T`: the clock step, `∇f = gHold/c²`; the law of
 gravity with the amount of energy that the observer at `y` reads, `n = 1`,
-`gHold = (1/f) (G M/|y − p|³) (y − p)·`; and the clock rate 1 far away. A definition;
-`amountLawOnRayOne_iff` proves that it is `CountLawOnRay` for the arrangement of that one body. -/
+`gHold = (1/f) (G M/|y − p|³) (y − p)·`; and the clock rate tending to 1 at infinite distance. A
+definition; `amountLawOnRayOne_iff` proves that it is `CountLawOnRay` for that one body. -/
 def AmountLawOnRayOne (c G M : ℝ) (p : E3) (f : E3 → ℝ) (gHold : E3 → E3 →L[ℝ] ℝ) (T : ℝ) :
     Prop :=
   (∀ t, T < t → HasFDerivAt f ((1 / c ^ 2) • gHold (ray p t)) (ray p t)) ∧
@@ -915,7 +915,7 @@ theorem quad_one_body_axis_difference (L ε : ℝ) (p : E3) (t : ℝ) (ht : 0 < 
 2. `|x| (1 − F_q) → L` far away, the same total as for the f · dr clock `1 − L/|y − p|`;
 3. for every `T` and every holding acceleration `gHold`, `√F_q` does not meet
    `AmountLawOnRayOne` (the clock step, the law of gravity with the amount of energy that each
-   observer reads, the clock rate 1 far away) along the ray from the body along the first axis;
+   observer reads, the clock rate tending to 1 at infinite distance) on the ray on the first axis;
 4. the added term is `k (v · (y − p))/|y − p|³` at every place `y ≠ p` for no `v` and no real
    `k`; that is the form of the first-order change of the one-body clock under a move of the
    body (`hasDerivAt_moved_body`), so the term is such a change under no move
@@ -925,8 +925,8 @@ theorem quad_one_body_axis_difference (L ε : ℝ) (p : E3) (t : ℝ) (ht : 0 < 
 6. on the rulers `heldRulers`, `Δ_h √F_q = 0` on every open set off the body on which `F_q > 0`
    and the gradient of `F_q` is not zero;
 7. such a set exists and is not empty;
-8. for every amount `L'` and every place `p'`, `F_q` is not the one-body clock
-   `1 − L'/|y − p'|` at every place off `p` and `p'`.
+8. for every amount `L'` and every place `p'`, `F_q` differs from the one-body clock
+   `1 − L'/|y − p'|` at some place off `p` and `p'`.
 
 No closed surface and no integral is in the statement: 1 and 6 are the test's local form, 2 is
 the far total. Conjunct 5 alone uses `c ≠ 0`. -/
@@ -983,6 +983,99 @@ theorem closed_surface_test_passes_quadrupole_one_body (c G : ℝ) (hc : c ≠ 0
   obtain ⟨T, gHold, h⟩ := h5
   exact ⟨T, gHold, (amountLawOnRayOne_iff c G M p _ gHold T).mpr h⟩
 
+/-! ## 9. Added after the review REV-6: the clock of no finite arrangement -/
+
+theorem ray_zero (p : E3) : ray p 0 = p := by
+  simp [ray]
+
+theorem continuous_ray (p : E3) : Continuous (ray p) :=
+  continuous_iff_continuousAt.mpr fun t => (hasDerivAt_ray p t).continuousAt
+
+/-- `t³ · L/|ray p t − q| → 0` as `t → 0⁺`, for every place `q`. -/
+theorem tendsto_cube_term (L : ℝ) (p q : E3) :
+    Tendsto (fun t : ℝ => t ^ 3 * (L / gridDist (ray p t) q)) (𝓝[>] 0) (𝓝 0) := by
+  by_cases h : q = p
+  · subst h
+    have h1 : Tendsto (fun t : ℝ => L * t ^ 2) (𝓝[>] 0) (𝓝 0) := by
+      have h2 : Tendsto (fun t : ℝ => L * t ^ 2) (𝓝 0) (𝓝 (L * 0 ^ 2)) :=
+        (continuous_const.mul (continuous_id.pow 2)).tendsto 0
+      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
+      exact h2.mono_left nhdsWithin_le_nhds
+    refine h1.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht0 : (0 : ℝ) < t := ht
+    rw [gridDist_ray, abs_of_pos ht0]
+    field_simp
+  · have hg : Continuous fun y : E3 => gridDist y q := by unfold gridDist; fun_prop
+    have hc : Continuous fun t : ℝ => gridDist (ray p t) q := hg.comp (continuous_ray p)
+    have h0 : gridDist (ray p 0) q ≠ 0 := by
+      rw [ray_zero]
+      exact (gridDist_pos p q (fun e => h e.symm)).ne'
+    have h1 : Tendsto (fun t : ℝ => t ^ 3 * (L / gridDist (ray p t) q)) (𝓝 0)
+        (𝓝 (0 ^ 3 * (L / gridDist (ray p 0) q))) :=
+      ((continuous_id.pow 3).tendsto 0).mul (tendsto_const_nhds.div (hc.tendsto 0) h0)
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul] at h1
+    exact h1.mono_left nhdsWithin_le_nhds
+
+/-- `t³ · F(ray p t) → 0` as `t → 0⁺` for the f · dr clock `F = 1 − Σ L_b/|y − x_b|` of every
+finite arrangement. -/
+theorem tendsto_cube_pointSum {κ : Type*} [Fintype κ] (L : κ → ℝ) (X : κ → E3) (p : E3) :
+    Tendsto (fun t : ℝ => t ^ 3 * pointSum L X (ray p t)) (𝓝[>] 0) (𝓝 0) := by
+  have h1 : Tendsto (fun t : ℝ => t ^ 3) (𝓝[>] 0) (𝓝 0) := by
+    have h2 : Tendsto (fun t : ℝ => t ^ 3) (𝓝 0) (𝓝 (0 ^ 3)) := (continuous_id.pow 3).tendsto 0
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at h2
+    exact h2.mono_left nhdsWithin_le_nhds
+  have h2 : Tendsto (fun t : ℝ => ∑ a, t ^ 3 * (L a / gridDist (ray p t) (X a))) (𝓝[>] 0)
+      (𝓝 (∑ _a : κ, (0 : ℝ))) :=
+    tendsto_finsetSum Finset.univ fun a _ => tendsto_cube_term (L a) p (X a)
+  rw [Finset.sum_const_zero] at h2
+  have h3 := h1.sub h2
+  rw [sub_zero] at h3
+  refine h3.congr' ?_
+  filter_upwards with t
+  unfold pointSum
+  rw [mul_sub, mul_one, Finset.mul_sum]
+
+/-- For `ε ≠ 0` the quadrupole clock of any finite arrangement is not the f · dr clock
+`1 − Σ L'_b/|y − x'_b|` of any finite arrangement of amounts of energy at any places: the two
+differ at some place off the bodies of both. This holds for every number of bodies. -/
+theorem quadClock_ne_pointSum {ι κ : Type*} [Fintype ι] [Fintype κ] (L : ι → ℝ) (X : ι → E3)
+    (bb : ι) (ε : ℝ) (hε : ε ≠ 0) (L' : κ → ℝ) (X' : κ → E3) :
+    ¬ ∀ y, (∀ a, y ≠ X a) → (∀ b, y ≠ X' b) → quadClock L X bb ε y = pointSum L' X' y := by
+  intro h
+  have hoff : ∀ q : E3, ∀ᶠ t in 𝓝[>] (0 : ℝ), ray (X bb) t ≠ q := by
+    intro q
+    by_cases hq : q = X bb
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht0 : (0 : ℝ) < t := ht
+      rw [hq]
+      exact ray_ne (X bb) t ht0.ne'
+    · have h1 : ∀ᶠ t in 𝓝 (0 : ℝ), ray (X bb) t ≠ q := by
+        have hopen : IsOpen {y : E3 | y ≠ q} := isOpen_ne
+        have hmem : ray (X bb) 0 ∈ {y : E3 | y ≠ q} := by
+          rw [ray_zero]
+          exact fun e => hq e.symm
+        exact (continuous_ray (X bb)).continuousAt.preimage_mem_nhds (hopen.mem_nhds hmem)
+      exact h1.filter_mono nhdsWithin_le_nhds
+  have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      t ^ 3 * pointSum L X (ray (X bb) t) + 2 * ε = t ^ 3 * pointSum L' X' (ray (X bb) t) := by
+    have hA : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ a, ray (X bb) t ≠ X a :=
+      Filter.eventually_all.mpr fun a => hoff (X a)
+    have hB : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ b, ray (X bb) t ≠ X' b :=
+      Filter.eventually_all.mpr fun b => hoff (X' b)
+    filter_upwards [hA, hB, self_mem_nhdsWithin] with t hta htb ht
+    have ht0 : (0 : ℝ) < t := ht
+    have e := h (ray (X bb) t) hta htb
+    unfold quadClock at e
+    rw [quadrupole_ray ε (X bb) t ht0] at e
+    rw [← e]
+    field_simp
+  have hl : Tendsto (fun t : ℝ => t ^ 3 * pointSum L X (ray (X bb) t) + 2 * ε) (𝓝[>] 0)
+      (𝓝 (0 + 2 * ε)) := (tendsto_cube_pointSum L X (X bb)).add tendsto_const_nhds
+  have hr := tendsto_cube_pointSum L' X' (X bb)
+  have hu := tendsto_nhds_unique (hl.congr' hev) hr
+  exact hε (by linarith)
+
 /-! ## Axioms -/
 
 #print axioms line_quadrupole
@@ -1028,4 +1121,9 @@ theorem closed_surface_test_passes_quadrupole_one_body (c G : ℝ) (hc : c ≠ 0
 #print axioms quad_one_body_axis_difference
 #print axioms closed_surface_test_passes_quadrupole_one_body
 
+#print axioms Proofs.GRConservation.ray_zero
+#print axioms Proofs.GRConservation.continuous_ray
+#print axioms Proofs.GRConservation.tendsto_cube_term
+#print axioms Proofs.GRConservation.tendsto_cube_pointSum
+#print axioms Proofs.GRConservation.quadClock_ne_pointSum
 end Proofs.GRConservation

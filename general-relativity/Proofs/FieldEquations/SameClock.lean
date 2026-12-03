@@ -27,7 +27,7 @@ Premises: the clock step (premise 3, HINT) with its ruler; a positive clock rate
 integrand continuous on the path. Nothing of general relativity is a premise.
 
 What the module does not show: the limit at infinite distance. For the clocks of the laws that hold
-`𝓜/Nⁿ`, the clock rate is below 1 at every place of its region and tends to 1 far away
+`𝓜/Nⁿ`, the clock rate is below 1 at every place of its region; 1 is its limit as `r → ∞`
 (`powClock_lt_one` in `Proofs/GRConservationLong.lean`; `powClock_admissible` in
 `Proofs/HiddenStaticConstant/CountPower.lean`).
 -/
@@ -36,8 +36,8 @@ open Real
 
 namespace Proofs.FieldEquations
 
-/-- Between two places `a` and `b`: `ln (f b / f a)` is the integral of f · dr along the path,
-`∫ g / (c² f) dr`, which is `∫ g dℓ / c²` on the observers' own rulers `dℓ = dr / f`. -/
+/-- With the clock step `f' = g / c²`, `f > 0` and `g / (c² f)` continuous on the path from `a` to
+`b`: `ln (f b / f a) = ∫ g / (c² f) dr`, the integral of f · dr, `∫ g dℓ / c²`, `dℓ = dr / f`. -/
 theorem clock_ratio_eq_fdr_integral (f g : ℝ → ℝ) (c a b : ℝ)
     (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
     (hpos : ∀ s ∈ Set.uIcc a b, 0 < f s)
@@ -54,8 +54,8 @@ theorem clock_ratio_eq_fdr_integral (f g : ℝ → ℝ) (c a b : ℝ)
   rw [e]
   exact h
 
-/-- The clocks at two places run at the same rate exactly when the integral of f · dr along the
-path between them is zero. -/
+/-- With the same three hypotheses: the clocks at two places run at the same rate exactly when the
+integral of f · dr along the path between them is zero. -/
 theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
     (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
     (hpos : ∀ s ∈ Set.uIcc a b, 0 < f s)
@@ -76,9 +76,62 @@ theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
       exact this.symm
     exact ((div_eq_one_iff_eq ha.ne').mp h1).symm
 
+
+/-! ## Added after the review REV-6: the clock at infinite distance -/
+
+section AtInfiniteDistance
+
+open Filter Topology
+
+/-- With the clock step `f' = g / c²`, `f > 0` and `g / (c² f)` continuous from the place `a`
+outward, and the clock rate tending to 1 as `r → ∞`: the integral of f · dr from `a` out to `b`
+tends to `− ln f(a)` as `b → ∞`. -/
+theorem tendsto_fdr_integral_atTop (f g : ℝ → ℝ) (c a : ℝ)
+    (hstep : ∀ s, a ≤ s → HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s, a ≤ s → 0 < f s)
+    (hk : ContinuousOn (fun s => g s / (c ^ 2 * f s)) (Set.Ici a))
+    (hfar : Tendsto f atTop (𝓝 1)) :
+    Tendsto (fun b => ∫ s in a..b, g s / (c ^ 2 * f s)) atTop (𝓝 (-Real.log (f a))) := by
+  have hfa := hpos a le_rfl
+  have h1 : Tendsto (fun b => Real.log (f b / f a)) atTop (𝓝 (Real.log (1 / f a))) :=
+    (Real.continuousAt_log (by positivity)).tendsto.comp (hfar.div_const (f a))
+  have e : Real.log (1 / f a) = -Real.log (f a) := by
+    rw [one_div, Real.log_inv]
+  rw [e] at h1
+  refine h1.congr' ?_
+  filter_upwards [eventually_ge_atTop a] with b hb
+  have hsub : Set.uIcc a b ⊆ Set.Ici a := by
+    rw [Set.uIcc_of_le hb]
+    exact Set.Icc_subset_Ici_self
+  exact clock_ratio_eq_fdr_integral f g c a b (fun s hs => hstep s (hsub hs))
+    (fun s hs => hpos s (hsub hs)) (hk.mono hsub)
+
+/-- The author's sentence of 3 December 2026 as one theorem. With the same hypotheses: the clock
+at the place `a` runs at the far observer's rate, `f(a) = 1`, exactly when the integral of f · dr
+from `a` out to infinite distance is zero. -/
+theorem clock_one_iff_fdr_integral_to_infinity_zero (f g : ℝ → ℝ) (c a : ℝ)
+    (hstep : ∀ s, a ≤ s → HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s, a ≤ s → 0 < f s)
+    (hk : ContinuousOn (fun s => g s / (c ^ 2 * f s)) (Set.Ici a))
+    (hfar : Tendsto f atTop (𝓝 1)) :
+    f a = 1 ↔ Tendsto (fun b => ∫ s in a..b, g s / (c ^ 2 * f s)) atTop (𝓝 0) := by
+  have h := tendsto_fdr_integral_atTop f g c a hstep hpos hk hfar
+  constructor
+  · intro e
+    rw [e, Real.log_one, neg_zero] at h
+    exact h
+  · intro h0
+    have hu := tendsto_nhds_unique h h0
+    have hl : Real.log (f a) = 0 := by linarith
+    exact Real.eq_one_of_pos_of_log_eq_zero (hpos a le_rfl) hl
+
+end AtInfiniteDistance
+
 end Proofs.FieldEquations
 
 /-! ## The axioms of every theorem -/
 
 #print axioms Proofs.FieldEquations.clock_ratio_eq_fdr_integral
 #print axioms Proofs.FieldEquations.same_clock_iff_fdr_integral_zero
+#print axioms Proofs.FieldEquations.tendsto_fdr_integral_atTop
+#print axioms Proofs.FieldEquations.clock_one_iff_fdr_integral_to_infinity_zero

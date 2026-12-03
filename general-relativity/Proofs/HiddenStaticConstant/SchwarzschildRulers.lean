@@ -24,10 +24,10 @@ of different energy no ruler of any kind keeps both amounts, between any two dif
 * `continued_no_ruler_two_bodies_two_places`: the algebra;
 * `continued_no_ruler_keeps_two_bodies`: the same in readings, from T4.3.
 
-Premises, as in `Schwarzschild.lean`: the continued law `(dr/dτ)² = c²(e² − 1 + L/r)` is the
-comparison side's own law of free fall and enters as a hypothesis (IMPORT, comparison side); special
-relativity at one place enters as a hypothesis. Nothing of general relativity is a premise of a
-result of ours. No ruler scale is fixed here: the theorems hold for every scale at every place.
+Premises, as in `Schwarzschild.lean`, each a hypothesis: the continued law of free fall
+`(dr/dτ)² = c²(e² − 1 + L/r)` (IMPORT, comparison side); special relativity at one place (I1); and
+the amount read as `γ √(L/r − 1)`, the clock rate at `r` taken as `√(L/r − 1)` (P7, HINT). Nothing
+of general relativity is a premise of a result of ours. The theorems hold for every ruler scale.
 
 What the module does not show: what the clock rates are at places inside the far observer's `L`.
 -/
@@ -71,7 +71,7 @@ theorem continued_no_ruler_two_bodies_two_places (S : Setting) (e₁ e₂ : ℝ)
 /-- The same in readings. Two free bodies of energies `e₁` and `e₂`, `e₁ ^ 2 ≠ e₂ ^ 2`, are read
 at two different places `r₁ ≠ r₂` inside `L` with one ruler of any scale `lam r > 0` at each place
 and special relativity at one place, along the continued law of free motion. Then the amounts of
-energy `γ √(L/r − 1)` cannot be the same at the two places for both bodies. -/
+energy `γ k`, clock rate `k = √(L/r − 1)`, cannot be the same at the two places for both bodies. -/
 theorem continued_no_ruler_keeps_two_bodies (S : Setting) (e₁ e₂ : ℝ) (he : e₁ ^ 2 ≠ e₂ ^ 2)
     (lam : ℝ → ℝ) (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (hL₁ : r₁ < S.L) (h₂ : 0 < r₂) (hL₂ : r₂ < S.L)
     (hne : r₁ ≠ r₂) (hlam₁ : 0 < lam r₁) (hlam₂ : 0 < lam r₂)
@@ -97,9 +97,43 @@ theorem continued_no_ruler_keeps_two_bodies (S : Setting) (e₁ e₂ : ℝ) (he 
     ((γa₂ * Real.sqrt (S.L / r₂ - 1)) ^ 2) ((γb₂ * Real.sqrt (S.L / r₂ - 1)) ^ 2) r₁ r₂ h₁ h₂ hne
     ⟨⟨qa₁.symm, qa₂.symm⟩, qb₁.symm, qb₂.symm⟩
 
+
+/-! ## Added after the review REV-6: no clock rate and no ruler, at one place -/
+
+/-- At one place `r` inside `L`, for every clock rate `kap` and every ruler `dℓ = mu dr`: along
+the continued law of free fall (IMPORT, comparison side) with special relativity at one place, the
+amounts of energy `kap γ` of two free bodies with `e₁² ≠ e₂²` are not both the amounts `e₁`, `e₂`
+that the bodies have outside `L`. No clock rate inside `L` is assumed. -/
+theorem continued_no_clock_no_ruler (S : Setting) (e₁ e₂ : ℝ) (he : e₁ ^ 2 ≠ e₂ ^ 2) (r : ℝ)
+    (h0 : 0 < r) (hL : r < S.L) (kap mu γa γb va vb : ℝ)
+    (hva : va ^ 2 = S.c ^ 2 * (e₁ ^ 2 - 1 + S.L / r))
+    (hvb : vb ^ 2 = S.c ^ 2 * (e₂ ^ 2 - 1 + S.L / r))
+    (hγa : γa ^ 2 = 1 + mu ^ 2 * va ^ 2 / S.c ^ 2)
+    (hγb : γb ^ 2 = 1 + mu ^ 2 * vb ^ 2 / S.c ^ 2) :
+    ¬ ((kap * γa) ^ 2 = e₁ ^ 2 ∧ (kap * γb) ^ 2 = e₂ ^ 2) := by
+  rintro ⟨ha, hb⟩
+  have hc := S.hc.ne'
+  have hx := inside_pos S r h0 hL
+  have ea : (kap * γa) ^ 2 = kap ^ 2 + kap ^ 2 * mu ^ 2 * (e₁ ^ 2 - 1 + S.L / r) := by
+    rw [mul_pow, hγa, hva]
+    field_simp
+  have eb : (kap * γb) ^ 2 = kap ^ 2 + kap ^ 2 * mu ^ 2 * (e₂ ^ 2 - 1 + S.L / r) := by
+    rw [mul_pow, hγb, hvb]
+    field_simp
+  rw [ea] at ha
+  rw [eb] at hb
+  have h1 : (kap ^ 2 * mu ^ 2 - 1) * (e₁ ^ 2 - e₂ ^ 2) = 0 := by linear_combination ha - hb
+  have h2 : kap ^ 2 * mu ^ 2 = 1 := by
+    rcases mul_eq_zero.mp h1 with h | h
+    · linarith
+    · exact absurd (sub_eq_zero.mp h) he
+  rw [h2] at ha
+  nlinarith [sq_nonneg kap]
+
 end Proofs.KnownFalse.HiddenStaticConstant
 
 /-! ## The axioms of every theorem -/
 
 #print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_ruler_two_bodies_two_places
 #print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_ruler_keeps_two_bodies
+#print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_clock_no_ruler
