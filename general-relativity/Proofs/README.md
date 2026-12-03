@@ -62,6 +62,7 @@ An audit of every result in this folder against the test is under way. Results i
 
 | Lean file | What it proves | Physics proofs |
 |---|---|---|
+| [General/](General/) | The general proofs, for an arbitrary distribution of energy: so far, the general counterexamples of Document 1 | to be written |
 | [BianchiGeneral.lean](BianchiGeneral.lean) | GENERAL (review REV-7, 3 December 2026). General relativity's test passes for every metric: for every symmetric, invertible metric with three continuous derivatives on an open set, the contracted Bianchi identity holds, so the source read from the metric passes the test (`gr_test_passes_every_metric`) | to be written |
 | [ConservationGeneral.lean](ConservationGeneral.lean) | GENERAL (review REV-7, 3 December 2026). Conservation for any arrangement and every moment (`ConservedOn`): conserved exactly when every observer's law holds 𝓜/f; one fixed number in every observer's law gives a clock rate of 1 and no force (`static_conserved_only_without_gravity`); the core of the amount of energy, f·g = (C²/2)·∇(f²) | to be written |
 | [AnyClock.lean](AnyClock.lean) | GENERAL (review REV-7, 3 December 2026). The clock rate at any place: f = exp(−I), with I the integral of f · dr out to infinite distance, along any path, in any arrangement (`clock_eq_exp_neg_fdr_integral_path`) | to be written |

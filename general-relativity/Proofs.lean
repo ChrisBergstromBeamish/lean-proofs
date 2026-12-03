@@ -34,3 +34,4 @@ import Proofs.Spine
 import Proofs.AnyClock
 import Proofs.BianchiGeneral
 import Proofs.ConservationGeneral
+import Proofs.General.DoesNotImply

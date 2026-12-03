@@ -29,6 +29,7 @@ Seventeen Lean files written since version 1.0.0 of the first release, with 312 
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
+| The general counterexamples: conservation and the Bianchi identity do not give Einstein's equations; general relativity's test passes while the one fixed number is not conserved | `Proofs/General/DoesNotImply.lean` | 39 | to come |
 | General relativity's test passes for every metric (three continuous derivatives, symmetric, invertible, any open set) | `Proofs/BianchiGeneral.lean` | 86 | done (REV-7): GENERAL |
 | Conservation for any arrangement and every moment; one fixed number gives no force; the core of the amount of energy | `Proofs/ConservationGeneral.lean` | 15 | done (REV-7): GENERAL |
 | The clock rate at any place from the integral of f · dr, along any path, in any arrangement | `Proofs/AnyClock.lean` | 4 | done (REV-7): GENERAL |
