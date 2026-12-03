@@ -98,42 +98,9 @@ theorem continued_no_ruler_keeps_two_bodies (S : Setting) (e₁ e₂ : ℝ) (he 
     ⟨⟨qa₁.symm, qa₂.symm⟩, qb₁.symm, qb₂.symm⟩
 
 
-/-! ## Added after the review REV-6: no clock rate and no ruler, at one place -/
-
-/-- At one place `r` inside `L`, for every clock rate `kap` and every ruler `dℓ = mu dr`: along
-the continued law of free fall (IMPORT, comparison side) with special relativity at one place, the
-amounts of energy `kap γ` of two free bodies with `e₁² ≠ e₂²` are not both the amounts `e₁`, `e₂`
-that the bodies have outside `L`. No clock rate inside `L` is assumed. -/
-theorem continued_no_clock_no_ruler (S : Setting) (e₁ e₂ : ℝ) (he : e₁ ^ 2 ≠ e₂ ^ 2) (r : ℝ)
-    (h0 : 0 < r) (hL : r < S.L) (kap mu γa γb va vb : ℝ)
-    (hva : va ^ 2 = S.c ^ 2 * (e₁ ^ 2 - 1 + S.L / r))
-    (hvb : vb ^ 2 = S.c ^ 2 * (e₂ ^ 2 - 1 + S.L / r))
-    (hγa : γa ^ 2 = 1 + mu ^ 2 * va ^ 2 / S.c ^ 2)
-    (hγb : γb ^ 2 = 1 + mu ^ 2 * vb ^ 2 / S.c ^ 2) :
-    ¬ ((kap * γa) ^ 2 = e₁ ^ 2 ∧ (kap * γb) ^ 2 = e₂ ^ 2) := by
-  rintro ⟨ha, hb⟩
-  have hc := S.hc.ne'
-  have hx := inside_pos S r h0 hL
-  have ea : (kap * γa) ^ 2 = kap ^ 2 + kap ^ 2 * mu ^ 2 * (e₁ ^ 2 - 1 + S.L / r) := by
-    rw [mul_pow, hγa, hva]
-    field_simp
-  have eb : (kap * γb) ^ 2 = kap ^ 2 + kap ^ 2 * mu ^ 2 * (e₂ ^ 2 - 1 + S.L / r) := by
-    rw [mul_pow, hγb, hvb]
-    field_simp
-  rw [ea] at ha
-  rw [eb] at hb
-  have h1 : (kap ^ 2 * mu ^ 2 - 1) * (e₁ ^ 2 - e₂ ^ 2) = 0 := by linear_combination ha - hb
-  have h2 : kap ^ 2 * mu ^ 2 = 1 := by
-    rcases mul_eq_zero.mp h1 with h | h
-    · linarith
-    · exact absurd (sub_eq_zero.mp h) he
-  rw [h2] at ha
-  nlinarith [sq_nonneg kap]
-
 end Proofs.KnownFalse.HiddenStaticConstant
 
 /-! ## The axioms of every theorem -/
 
 #print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_ruler_two_bodies_two_places
 #print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_ruler_keeps_two_bodies
-#print axioms Proofs.KnownFalse.HiddenStaticConstant.continued_no_clock_no_ruler

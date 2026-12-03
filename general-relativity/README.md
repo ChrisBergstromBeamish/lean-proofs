@@ -25,7 +25,7 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Seventeen Lean files written since version 1.0.0 of the first release, with 313 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
+Seventeen Lean files written since version 1.0.0 of the first release, with 312 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Seventeen Lean files written since version 1.0.0 of the first release, with 313 
 | The three amounts of energy at r = 12L/7; the test with the source set to zero | `Proofs/GRConservationValues.lean` | 4 | done, no statement changed |
 | The corrected derivation: the variable in the place of the constant | `Proofs/EinsteinCorrected.lean` | 5 | done, no statement changed |
 | The corrected derivation in eight steps | `Proofs/Spine.lean` | 19 | not recorded here |
-| Inside L no ruler serves two bodies; at one place, no clock rate and no ruler gives two bodies their amounts | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 3 | done, no statement changed |
+| Schwarzschild's form continued inside L: no ruler serves two bodies | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 2 | done, no statement changed |
 | Two clocks agree exactly when the integral of f · dr between them is zero; a clock runs at the far observer's rate exactly when that integral out to infinite distance is zero | `Proofs/FieldEquations/SameClock.lean` | 4 | done, no statement changed |
 | The amount of energy of two bodies | `Proofs/FieldEquations/TwoBodyCount.lean` | 13 | checked once |
 | The size of a frame of reference | `Proofs/Frames/`: FrameSize, FrameSizeND, GlobalForms | 13 | not recorded here |
