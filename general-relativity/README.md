@@ -23,7 +23,7 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Sixteen Lean files written since version 1.0.0, with 301 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. Their documents follow.
+Sixteen Lean files written since version 1.0.0, with 301 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
