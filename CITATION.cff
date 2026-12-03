@@ -10,6 +10,14 @@ date-released: "2026-12-03"
 license: Apache-2.0
 url: "https://chrisbergstrombeamish.github.io/general-relativity/"
 repository-code: "https://github.com/ChrisBergstromBeamish/lean-proofs"
+doi: "10.5281/zenodo.24789758"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24789758"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.24789759"
+    description: "Version 1.0.0"
 abstract: "Lean 4 proofs, checked by Lean's kernel, one folder for each project. Version 1.0.0 holds the project general-relativity: 32 proof files on general relativity and the conservation laws, and the proof blocks of the main manuscript. The physics proof of each Lean proof is in the repository physics-proofs."
 keywords:
   - general relativity

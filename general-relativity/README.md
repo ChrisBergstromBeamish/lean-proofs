@@ -1,5 +1,7 @@
 # General Relativity: the Lean proofs
 
+**This repository:** DOI (all versions) [10.5281/zenodo.24789758](https://doi.org/10.5281/zenodo.24789758) · v1.0.0, 3 December 2026: [10.5281/zenodo.24789759](https://doi.org/10.5281/zenodo.24789759).
+
 **First release:** version 1.0.0, 29 November 2026, in the repository [general-relativity-lean-proofs](https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs), DOI [10.5281/zenodo.24670938](https://doi.org/10.5281/zenodo.24670938) (all versions: [10.5281/zenodo.24670937](https://doi.org/10.5281/zenodo.24670937)). Every file of that release is in this folder, unchanged. Proofs written since then are added here as each is checked.
 
 This folder holds the Lean 4 verification of the general-relativity work of *Physics: Particle Reconstruction and General Relativity*. Its documents are published on the site, [chrisbergstrombeamish.github.io/general-relativity](https://chrisbergstrombeamish.github.io/general-relativity/). This folder holds their mathematics, checked by Lean's kernel:
@@ -23,13 +25,14 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Sixteen Lean files written since version 1.0.0, with 301 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
+Seventeen Lean files written since version 1.0.0 of the first release, with 305 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
 | General relativity's definition of conservation is incorrect | `Proofs/GRConservation.lean` | 79 | done, no statement changed |
 | The test passes where the amount of energy is too small, constant and too large | `Proofs/GRConservationLong.lean` | 22 | done, no statement changed |
 | The closed-surface test: a clock that no move of the body gives | `Proofs/GRConservationQuadrupole.lean` | 42 | to come |
+| The three amounts of energy at r = 12L/7; the test with the source set to zero | `Proofs/GRConservationValues.lean` | 4 | to come |
 | The corrected derivation: the variable in the place of the constant | `Proofs/EinsteinCorrected.lean` | 5 | done, no statement changed |
 | The corrected derivation in eight steps | `Proofs/Spine.lean` | 19 | not recorded here |
 | Inside L no ruler of any kind keeps the amount of energy | `Proofs/HiddenStaticConstant/SchwarzschildRulers.lean` | 2 | to come |

@@ -1,5 +1,7 @@
 # Lean proofs
 
+**DOI (all versions):** [10.5281/zenodo.24789758](https://doi.org/10.5281/zenodo.24789758) · **v1.0.0:** [10.5281/zenodo.24789759](https://doi.org/10.5281/zenodo.24789759)
+
 Proofs checked by computer, one folder for each project. Each folder is a Lean 4 project that builds by itself.
 
 | Project | Folder | What it holds |

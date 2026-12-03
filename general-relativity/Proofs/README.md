@@ -9,6 +9,7 @@ A physics proof is the same derivation written the way a physicist would write i
 | [ConservationDoesNotImplyEinstein.lean](ConservationDoesNotImplyEinstein.lean) | "Einstein's field equations follow from the conservation laws alone" is false | to be written |
 | [GRConservation.lean](GRConservation.lean) | General relativity's definition of conservation is incorrect: its test holds for every round, still clock and ruler | to be written |
 | [GRConservationLong.lean](GRConservationLong.lean) | The test passes where the amount of energy is too small, where it is constant and where it is too large | to be written |
+| [GRConservationValues.lean](GRConservationValues.lean) | At r = 12L/7 the three amounts of energy are (17/24)𝓜, 𝓜 and 2𝓜; with the source set to zero the test is Einstein's vacuum equations and nothing more | to be written |
 | [GRConservationQuadrupole.lean](GRConservationQuadrupole.lean) | The closed-surface test passes a clock that no law of gravity gives and that no move of the body gives | to be written |
 | [EinsteinCorrected.lean](EinsteinCorrected.lean) | The corrected derivation: the variable in the place of the constant, with Einstein's vacuum equations as a result | to be written |
 | [Spine.lean](Spine.lean) | The corrected derivation in eight steps | to be written |
