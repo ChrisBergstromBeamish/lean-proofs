@@ -35,6 +35,8 @@ Seventeen Lean files written since version 1.0.0 of the first release, with 312 
 | The bridge between two places: clock rates, amounts read and rulers from the one integral of f · dr | `Proofs/General/Scale.lean` | 6 | done (REV-9): GENERAL; corrections that strengthen still to be applied |
 | The curvature on M3,1 of every clock rate and every rulers | `Proofs/General/Curvature.lean` | 81 | done (REV-9): GENERAL; corrections that strengthen still to be applied |
 | The conversion of a length between observers; it places no boundary | `Proofs/General/CausalBoundary.lean` | 3 | done (REV-9): GENERAL; corrections that strengthen still to be applied |
+| The work step from the conservation laws; the bridge on the conservation laws alone; observers in any motion; linear and angular momentum | `Proofs/General/Motion.lean` | 11 | to come |
+| The curvature between two places: the clock along every straightest path of the rulers | `Proofs/General/CurvatureAlongPaths.lean` | 6 | to come |
 | A general family with a force at every place, as the member of the classes | `Proofs/General/Members.lean` | 12 | to come |
 | General relativity's test passes for every metric (three continuous derivatives, symmetric, invertible, any open set) | `Proofs/BianchiGeneral.lean` | 86 | done (REV-7): GENERAL |
 | Conservation for any arrangement and every moment; one fixed number gives no force; the core of the amount of energy | `Proofs/ConservationGeneral.lean` | 15 | done (REV-7): GENERAL |

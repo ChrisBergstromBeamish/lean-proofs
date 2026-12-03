@@ -41,3 +41,5 @@ import Proofs.General.Scale
 import Proofs.General.Source
 import Proofs.General.Clock
 import Proofs.General.Members
+import Proofs.General.Motion
+import Proofs.General.CurvatureAlongPaths
