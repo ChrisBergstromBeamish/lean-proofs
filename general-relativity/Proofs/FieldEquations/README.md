@@ -15,3 +15,7 @@ Each Lean file here has a file of physics proofs with the same name, in the same
 | [BeyondL.lean](BeyondL.lean) | The one law on both sides of L | to be written |
 
 Some proof names use an older word for the amount of energy. They are renamed in a later release.
+
+## Requirements, in this folder
+
+Results for one body, or for two bodies at first order, are particular cases of the claim about any arrangement of bodies; the audit lists them with the general statement each needs. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../../REQUIREMENTS.md).

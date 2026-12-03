@@ -19,3 +19,7 @@ Each Lean file here has a file of physics proofs with the same name, in the same
 | [CountPower.lean](CountPower.lean) | Conservation requires the variable with the power 1 | [CountPower.md](https://github.com/ChrisBergstromBeamish/physics-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountPower.md): 12 proofs |
 
 Some proof names use an older word for the amount of energy. They are renamed in a later release.
+
+## Requirements, in this folder
+
+Each theorem here holds for every clock with the clock step unless its statement names one. Theorems for one clock (the clock of one law, one power) or for one number are particular cases; the audit lists them. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../../REQUIREMENTS.md).

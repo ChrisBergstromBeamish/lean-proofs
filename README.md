@@ -8,6 +8,11 @@ Proofs checked by computer, one folder for each project. Each folder is a Lean 4
 |---|---|---|
 | General relativity | [general-relativity](general-relativity) | The proofs behind the documents on general relativity and the conservation laws |
 
+
+## The requirements of the proofs
+
+Every result here is carried by mathematics in the general sense, and so is every step that leads to it: it holds for every clock, every metric, every arrangement of bodies, every two places, not for one chosen case. A particular case is never proved on its own; it is an instance of a general result. Worked examples carry nothing, are reported to the author first, and are expected only once the theory is complete. There is no difference between inside and outside L. The full text, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](REQUIREMENTS.md).
+
 ## Physics proofs
 
 Each Lean proof has a physics proof: the same derivation, written the way a physicist would write it. The physics proofs are in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), in the same folders, under the same names.

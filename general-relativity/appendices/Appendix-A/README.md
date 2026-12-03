@@ -51,3 +51,7 @@ You can use AI agents to check the Lean derivations. Appendix A's Lean block is 
 https://github.com/ChrisBergstromBeamish/general-relativity-lean-proofs/tree/main/appendices/Appendix-A
 
 We will write the full appendix once our AI usage resets.
+
+## Requirements, in this folder
+
+Written before the requirements and not yet audited against them. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../../REQUIREMENTS.md).

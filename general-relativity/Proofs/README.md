@@ -1,8 +1,64 @@
 # Proofs
 
-The proofs of this project, and where the physics proof of each is.
+The Lean proofs of this project: what each file proves, the form every proof takes, and the test every proof has to pass before it is written.
 
-A physics proof is the same derivation written the way a physicist would write it. It is NOT load bearing: the Lean proof carries the result.
+Each Lean proof has a physics proof: the same derivation written the way a physicist would write it, in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), at the same path. A physics proof is NOT load bearing: the Lean proof carries the result.
+
+## The two principles
+
+The author, 3 December 2026:
+
+> "Solve the general problems, and then you can show why we don't need to prove the specific instances."
+
+> "Every single proof needs to be in the general case. If it's a specific case, then we need to flag it and bring it to my attenton"
+
+1. **Fewest proofs.** A claim is proved once, in the general case. Every case of it is an instance, got by substitution, and needs no proof of its own.
+2. **No special places.** There is no difference between inside and outside L, so no proof is confined to a region named by L, or by any other special place. Every mention of L refers to that.
+3. **General all the way down.** The mathematics that carries a result is general, and so is every step of the argument that leads to it.
+4. **Worked examples carry nothing.** A particular case with numbers is a substitution into a general result. Each one is reported to the author first, and the expectation is that they come only once the theory is complete.
+
+## The form of a proof file
+
+Every `.lean` file in this folder has these parts, in this order.
+
+1. **The opening docstring.**
+   - The claim the file carries, in one or two plain sentences, and the document that uses it.
+   - The class the claim is about: every clock, every metric, every arrangement of bodies, every two places, every observer.
+   - The premises, each with its label: DERIVED, OBSERVED, DEFINITION, HINT (the author's premise), IMPORT (taken from established physics), UNTRACED. General relativity's own statements are marked "comparison side". They are stated, and never assumed as ours.
+   - What the file does not show, in so many words.
+   - The line "Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`."
+2. **The results.** One theorem for each claim. Its docstring says exactly what the statement says, no weaker and no stronger, with every hypothesis. Its name says what it shows. A lemma that only serves a result is a step of that result.
+3. **The axioms.** The last section prints the axioms of every theorem. Each must rest on `propext`, `Classical.choice` and `Quot.sound` only.
+
+A file is published only when:
+
+- `lake build` succeeds;
+- Lean's kernel checker (`lake env leanchecker`) replays it with no output;
+- one independent reviewer, who did not write it, has read every statement against its docstring and against the documents that cite it;
+- it has passed the test below.
+
+## The stress test: ten questions before any proof is written
+
+The purpose of the test is to stop new proofs from being invented. A proof is written only if it passes all ten, or if the author has said yes to it by name after it was flagged. The same test is run on every existing proof in an audit.
+
+| | Question | The proof passes when |
+|---|---|---|
+| G1 | **Which claim does it carry?** | It names a line of a document's "proves here" list, or a claim of the main page. No claim, no proof. |
+| G2 | **Is it already proved?** | No result in this folder gives it, alone, by substitution, or with others. If one does, the document calls that result instead, and the search is recorded. |
+| G3 | **Is it the general case?** | The class the claim is about is written down, and the statement covers all of it. A proof for one clock, one solution, one power, one number, one arrangement, one shape (round, still) or one region, where the claim is about all of them, is SPECIFIC. It is flagged to the author before it is written. |
+| G4 | **Does it single out a place?** | No hypothesis and no conclusion is confined to a region named by L or by another special place. |
+| G5 | **Was it made to answer one objection?** | If so, it is the general statement that covers the objection's case, and the objection is shown as an instance of it. A proof of the objection's case alone does not pass. |
+| G6 | **Is it weaker than what it replaces?** | It shows at least everything that the specific results it replaces showed. Nothing is watered down. |
+| G7 | **Is it needed?** | Take it away, and some claim is left unproved. If nothing is left unproved, it is not written. |
+| G8 | **Is it reported?** | The document reports its new proofs, N general and S specific, and its worked examples, W. All start at zero. Each specific proof and each worked example has the author's yes, by name. |
+| G9 | **Does it get a physics proof?** | Only if it is in the smallest set of proofs that carries the documents. |
+| G10 | **Is it reviewed against this test?** | Every reviewer's brief carries G1 to G9, and asks for a GENERAL or SPECIFIC verdict on each result cited. |
+
+The full text of the requirements, with the author's words, is [REQUIREMENTS.md](../../REQUIREMENTS.md) at the top of this repository.
+
+## The files
+
+An audit of every result in this folder against the test is under way. Results it finds SPECIFIC will be marked here.
 
 | Lean file | What it proves | Physics proofs |
 |---|---|---|
@@ -21,3 +77,7 @@ A physics proof is the same derivation written the way a physicist would write i
 | [CausalBoundary/](CausalBoundary/) | Read speeds and the clock rate, at one place | to be written |
 
 Some proof names use an older word for the amount of energy. They are renamed in a later release.
+
+## Requirements, in this folder
+
+Every theorem here is stated for the whole class its claim is about, and so is every step of its proof. A theorem for one clock, one solution, one body or one region is flagged to the author before any document uses it as a step. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../REQUIREMENTS.md).

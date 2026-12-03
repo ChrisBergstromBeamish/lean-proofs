@@ -93,3 +93,7 @@ Each Lean proof has a physics proof: the same derivation, written the way a phys
 The companion repository [particle-reconstruction-lean-proofs](https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs) holds the Lean verification of the seven internal spaces.
 
 Licence: Apache 2.0. Author: Chris Bergstrom.
+
+## Requirements, in this folder
+
+Every Lean file here states its results for the whole class its claim is about. An audit of every result against the requirements is under way; results it finds particular are flagged in the README of their folder. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../REQUIREMENTS.md).
