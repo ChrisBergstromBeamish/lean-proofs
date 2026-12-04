@@ -44,3 +44,4 @@ import Proofs.General.Members
 import Proofs.General.Motion
 import Proofs.General.CurvatureAlongPaths
 import Proofs.General.FieldEquations
+import Proofs.General.Circumstances
