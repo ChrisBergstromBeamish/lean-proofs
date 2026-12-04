@@ -41,6 +41,22 @@ reads `Λ_Q = Λ_P · exp(W_T(P, x_Q))`. The two forms are one statement.
 length `Λ` lies, which places it bounds, or what any observer observes. Where the causal boundary
 lies is result 6.6 (CB-L3), which waits for the field equations of 6.5.
 
+## The registration edge and the own-length surface (LEAN-6D, 3 December 2026)
+
+* `registration_edge_of_every_observer` (R6.6 of `GR-Dec 3\doc6\derive\BOUNDARY_DERIVATION.md`,
+  its sections Q7 and 9, with CHECK-BOUNDARY C12), with CB-L2 as its conjunct (Z): the edge of what
+  an observer registers, on the registration statement (HINT), at `W_T(P, x) = ln(E₀/ε)` for a
+  quantum of one own energy `E₀` (no largest energy needed) and at `κ = ln(E_cap/ε)` for every
+  quantum together (`E_cap`, whose finiteness is not derived: STOP 2); each moves one-for-one with
+  the f · dr between observers; and every test of the zero kind (where a clock rate reaches zero)
+  gives every observer joined by a finite integral the same set.
+* `own_length_surface_of_every_observer` (CHECK-BOUNDARY section 3 (i)): the surface where the
+  length of the amount an observer reads inside a clock surface reaches that surface's area radius,
+  one condition on a finite value of the integral of f · dr between the observer and the surface,
+  derived; reading it as the observer's causal boundary is the author's HINT.
+* Neither is called the causal boundary in this module: which surface the author's words name is
+  his to say. CB-L1 above still places nothing.
+
 ## The class it covers
 
 Every real normed space `E` of places (the three distance coordinates of the documents are one
@@ -237,6 +253,501 @@ theorem length_between_observers {E : Type*} [NormedAddCommGroup E] [NormedSpace
   exact ⟨hratio, h1, h2, h3, fun p hp => (lengthOf_mul_and_eq_L_iff S (hcons p hp)).2, hm, hW,
     hΛ⟩
 
+/-- **On or beyond the edge of what an observer registers, for every quantum together.** For an
+observer with clock rate `fP` and a place with clock rate `fx` (both in A's units, at one moment):
+`E_cap·fx ≤ ε·fP`, that is: the most energetic quantum the observer at the place can send, `E_cap`
+in its own units, reaches the observer with the energy `E_cap·fx/fP`, at most `ε`
+(BOUNDARY_DERIVATION D9). A definition (DEFINITION); its reading as the edge of what the observer
+registers rests on the registration statement (HINT: the author's msg_151, msg_139, msg_175). -/
+def onOrBeyond (ε Ecap fP fx : ℝ) : Prop := Ecap * fx ≤ ε * fP
+
+/-- **The edge of what an observer registers, for a quantum of one own energy and for every
+quantum together, for every observer (R6.6 of BOUNDARY_DERIVATION, with CHECK-BOUNDARY C12); with
+CB-L2 as its conjunct (Z).**
+
+What it is: the edge of what an observer registers, on the registration statement (a quantum
+registers at an observer exactly when its energy in that observer's units is at least `ε`; HINT,
+the author's msg_151, msg_139, msg_175). For a quantum of one own energy `E₀` the edge lies at
+`W_T(P, x) = ln(E₀/ε)` and needs no largest energy; for every quantum together it lies at
+`κ = ln(E_cap/ε)` and needs `E_cap`. It is not called the causal boundary here: the field equations
+themselves give a surface at a finite value of the integral of f · dr
+(`own_length_surface_of_every_observer`, CHECK-BOUNDARY section 3 (i)), and which surface the
+author's words name is his to say. Each is one condition on a finite value of the integral of
+f · dr between the observer and the place, the form of the author's sentence on the causal
+boundary; to that sentence:
+The author (3 December 2026, msg_1215): "This statement is true."
+
+For every real normed space `E` of places, every setting `S`, every clock rate `f` on moments and
+places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
+`W_T(P, x) = ln(f_P/f_x)` the integral of f · dr from `x` up to `P` per unit rest energy:
+
+* (R) for all places `p`, `x` with positive clock rates: `x` lies on or beyond the edge of what the
+  observer at `p` registers from every quantum exactly when `κ ≤ W_T(P, x)`; and, in the law each
+  observer writes (`f·m = 𝓜` at both places, A3 item 3), exactly when `m_x ≥ (E_cap/ε)·m_P`;
+* (reg) for every set `A` of admissible own energies, each positive and at most `E_cap`, with
+  `E_cap` in `A` (`E_cap` attained): the observer at `p` registers a quantum of some own energy in
+  `A` sent from `x` (its energy at `p`, `E₀·f_x/f_P`, at least `ε`) exactly when
+  `ε·f_P ≤ E_cap·f_x`;
+* (E₀) for a quantum of one own energy `E₀ > 0`: it registers at `p` exactly when
+  `W_T(P, x) ≤ ln(E₀/ε)`; and at `q` exactly when `W_T(P, x) ≤ ln(E₀/ε) + W_T(P, Q)`: the edge of
+  one energy moves between observers by the integral of f · dr between them, with no largest
+  energy needed;
+* (I1) observers with the same clock rate (joined by a path of zero f · dr: `SameClock`) have the
+  same edge;
+* (I2) observers with different clock rates (a net force is needed between them) share no place of
+  their edges; and for positive clock rates the edge of `q`, read by `p`, is
+  `κ + W_T(P, Q) ≤ W_T(P, x)`: it moves one-for-one with the f · dr between the observers;
+* (I3) the observer at infinite distance (`f = 1`): `E_cap·f_x ≤ ε`;
+* (own) where `ε < E_cap`, no observer with a positive clock rate has its own place on or beyond its
+  edge;
+* (Z), CB-L2 as BOUNDARY_DERIVATION D6 states it: for all `p`, `q` with `f(T, p) ≠ 0` and
+  `f(T, q) ≠ 0` and every `x`, `f_x/f_P = 0` exactly when `f_x/f_Q = 0`: every condition fixed by a
+  limiting value of the share (where a clock rate reaches zero) gives every observer joined by a
+  finite integral of f · dr the same set; and its instance for this family: on or beyond for every
+  `E_cap ≥ ε` (the cap without bound) holds exactly where `f_x ≤ 0`, the same set for every observer
+  with a positive clock rate. Nothing in this module places an edge where a clock rate reaches zero;
+* (X) the crossing: along every path at `T` on which the clock rate is continuous and runs from at
+  most `(ε/E_cap)·f_P` to at least it, some place of the path lies on `P`'s edge (intermediate
+  values): every reading along the path has a value;
+* (path) along every path at `T` from `p` to `x` with the clock step, a positive clock rate and a
+  continuous integrand, `ln(f_P/f_x)` is minus the integral of f · dr from `p` to `x`
+  (`length_between_observers`, CB-L1), and the condition is `κ ≤` that value;
+* (M) observers in any motion: with own clock rates `f_P = f(T, x_P)/γ_P`, `f_O = f(T, x_O)/γ_O`
+  and the direction factors `c = 1 − u·n/C > 0`, the share of a quantum is
+  `(f_O/f_P)·(c_P/c_O) = (f(T, x_O)/f(T, x_P))·(γ_P c_P)/(γ_O c_O)`, and `O` lies on or beyond
+  `P`'s edge for that direction exactly when `κ ≤ ln(f(T, x_P)/f(T, x_O)) + ln D_O − ln D_P` with
+  `D = γ c`.
+
+Labels, as BOUNDARY_DERIVATION has them. The registration statement: HINT (the author's msg_151,
+msg_139, msg_175), on the law list. `ε > 0`: Granularity's smallest transition, an anchor
+(OBSERVED, used as the anchor: Planck's constant, msg_874). `E_cap`, the largest own energy of a
+quantum: a positive real hypothesis whose finiteness is NOT derived (BOUNDARY_DERIVATION STOP 2):
+the value `κ = ln(E_cap/ε)` is finite exactly because the statement takes `E_cap` as a real number;
+(E₀) needs no `E_cap`. `ε` and `E_cap` are own readings, the same number in every observer's own
+units (DEFINITION, SA-4, for `ε` through Planck's constant; for `E_cap` part of STOP 2,
+CHECK-BOUNDARY C5). The share `f_x/f_P` of what the observer receives from `x`: DERIVED
+(BOUNDARY_DERIVATION D1, D2: the bridge's factor `Γ(P, x) = f_P/f_x = exp(W_T(P, x))`, B4 to B6
+and D1 of BRIDGE_PROOF, from A3.1 and A3.2, in an arrangement every part of which is still);
+`bridge_between_two_places` (`Proofs\General\Scale.lean`) imports this module and is not called
+here; its factor is CB-L1's first conjunct, called in (path). `onOrBeyond`: DEFINITION. The clock
+step in (path): DERIVED (`clockStep_from_conservation`). In (M): `f_P = f(T, x_P)/γ_P` is DERIVED in
+M-4 (`moving_observer_reads`, `Proofs\General\Motion.lean`, which imports this module through
+Scale); the direction factors and the share in motion: special relativity at a place, IMPORT
+reduced by SR-L18 and SR-L19 (BOUNDARY_DERIVATION bd4 (a)); they enter as hypotheses. The rest:
+mathematics.
+
+Class (G3): every space of places, every moment, every clock rate (of any sign at `x` in (I3) and
+(Z) as algebra; at a place with `f(T, x) ≤ 0` the linear form has no reading as what `P` registers,
+since no observer is on a platform there and BOUNDARY_DERIVATION D3 carries the condition there
+through the temporary observer's share, which no conjunct states), every `ε` and `E_cap` with
+`0 < ε ≤ E_cap`, all places, every path, every observer in any motion. No body, centre, number of
+bodies, shape, power, value or region is named.
+There is no difference between inside and outside L: `L` enters no hypothesis and no conclusion
+here. -/
+theorem registration_edge_of_every_observer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (S : Setting) (f : ℝ × E → ℝ) (T ε Ecap : ℝ) (hε : 0 < ε) (hcap : ε ≤ Ecap) :
+    -- (R) the condition, as a finite value of the integral of f · dr between the observer and x
+    (∀ p x : E, 0 < f (T, p) → 0 < f (T, x) →
+      (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔
+        Real.log (Ecap / ε) ≤ Real.log (f (T, p) / f (T, x)))) ∧
+    -- (R) in the law each observer writes
+    (∀ (p x : E) (mp mx : ℝ), 0 < f (T, p) → 0 < f (T, x) → f (T, p) * mp = S.M →
+      f (T, x) * mx = S.M → (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔ Ecap / ε * mp ≤ mx)) ∧
+    -- (reg) registration, for every set of admissible own energies with its largest attained
+    (∀ A : Set ℝ, (∀ E₀ ∈ A, 0 < E₀ ∧ E₀ ≤ Ecap) → Ecap ∈ A → ∀ p x : E, 0 < f (T, p) →
+      ((∃ E₀ ∈ A, ε ≤ E₀ * f (T, x) / f (T, p)) ↔ ε * f (T, p) ≤ Ecap * f (T, x))) ∧
+    -- (E₀) the edge for a quantum of one own energy, and its shift between observers
+    (∀ (E₀ : ℝ) (p q x : E), 0 < E₀ → 0 < f (T, p) → 0 < f (T, q) → 0 < f (T, x) →
+      (ε ≤ E₀ * f (T, x) / f (T, p) ↔ Real.log (f (T, p) / f (T, x)) ≤ Real.log (E₀ / ε)) ∧
+      (ε ≤ E₀ * f (T, x) / f (T, q) ↔
+        Real.log (f (T, p) / f (T, x)) ≤ Real.log (E₀ / ε) + Real.log (f (T, p) / f (T, q)))) ∧
+    -- (I1)
+    (∀ p q : E, f (T, p) = f (T, q) → ∀ x : E,
+      (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔ onOrBeyond ε Ecap (f (T, q)) (f (T, x)))) ∧
+    -- (I2)
+    (∀ p q : E, f (T, p) ≠ f (T, q) →
+      ¬ ∃ x : E, Ecap * f (T, x) = ε * f (T, p) ∧ Ecap * f (T, x) = ε * f (T, q)) ∧
+    (∀ p q x : E, 0 < f (T, p) → 0 < f (T, q) → 0 < f (T, x) →
+      (onOrBeyond ε Ecap (f (T, q)) (f (T, x)) ↔
+        Real.log (Ecap / ε) + Real.log (f (T, p) / f (T, q)) ≤ Real.log (f (T, p) / f (T, x)))) ∧
+    -- (I3)
+    (∀ a x : E, f (T, a) = 1 → (onOrBeyond ε Ecap (f (T, a)) (f (T, x)) ↔ Ecap * f (T, x) ≤ ε)) ∧
+    -- (own)
+    (ε < Ecap → ∀ p : E, 0 < f (T, p) → ¬ onOrBeyond ε Ecap (f (T, p)) (f (T, p))) ∧
+    -- (Z), CB-L2 as D6 states it
+    (∀ p q x : E, f (T, p) ≠ 0 → f (T, q) ≠ 0 →
+      (f (T, x) / f (T, p) = 0 ↔ f (T, x) / f (T, q) = 0)) ∧
+    -- (Z), its instance for this family
+    (∀ p x : E, 0 < f (T, p) →
+      ((∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, p)) (f (T, x))) ↔ f (T, x) ≤ 0)) ∧
+    (∀ p q x : E, 0 < f (T, p) → 0 < f (T, q) →
+      ((∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, p)) (f (T, x))) ↔
+        (∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, q)) (f (T, x))))) ∧
+    -- (X) the crossing
+    (∀ (γ : ℝ → E) (a b : ℝ) (p : E), a ≤ b → ContinuousOn (fun s => f (T, γ s)) (Set.Icc a b) →
+      f (T, γ a) ≤ ε / Ecap * f (T, p) → ε / Ecap * f (T, p) ≤ f (T, γ b) →
+      ∃ σ ∈ Set.Icc a b, Ecap * f (T, γ σ) = ε * f (T, p)) ∧
+    -- (path)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y => f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 < f (T, x s)) →
+      ContinuousOn (fun s => g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x a) / f (T, x b)) =
+          -∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s)) ∧
+        (onOrBeyond ε Ecap (f (T, x a)) (f (T, x b)) ↔
+          Real.log (Ecap / ε) ≤ -∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (M) observers in any motion
+    (∀ fxP fxO γP γO cP cO : ℝ, 0 < fxP → 0 < fxO → 0 < γP → 0 < γO → 0 < cP → 0 < cO →
+      (fxO / γO) / (fxP / γP) * (cP / cO) = fxO / fxP * ((γP * cP) / (γO * cO)) ∧
+      (Ecap * ((fxO / γO) / (fxP / γP) * (cP / cO)) ≤ ε ↔
+        Real.log (Ecap / ε) ≤
+          Real.log (fxP / fxO) + Real.log (γO * cO) - Real.log (γP * cP))) := by
+  have hcap0 : 0 < Ecap := lt_of_lt_of_le hε hcap
+  have hR : ∀ p x : E, 0 < f (T, p) → 0 < f (T, x) →
+      (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔
+        Real.log (Ecap / ε) ≤ Real.log (f (T, p) / f (T, x))) := by
+    intro p x hp hx
+    unfold onOrBeyond
+    rw [Real.log_le_log_iff (div_pos hcap0 hε) (div_pos hp hx), div_le_div_iff₀ hε hx,
+      mul_comm (f (T, p)) ε]
+  refine ⟨hR, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- in the law each observer writes
+    intro p x mp mx hp hx hmp hmx
+    have hM := S.hM
+    have e1 : mp = S.M / f (T, p) := by field_simp; linarith
+    have e2 : mx = S.M / f (T, x) := by field_simp; linarith
+    unfold onOrBeyond
+    rw [e1, e2, div_mul_div_comm, div_le_div_iff₀ (mul_pos hε hp) hx]
+    constructor
+    · intro h
+      nlinarith
+    · intro h
+      nlinarith
+  · -- registration
+    intro A hA hcapA p x hp
+    constructor
+    · rintro ⟨E₀, hE0A, hreg⟩
+      obtain ⟨hE0, hE0c⟩ := hA E₀ hE0A
+      rw [le_div_iff₀ hp] at hreg
+      have hx : 0 < f (T, x) := by
+        by_contra hneg
+        push Not at hneg
+        nlinarith [mul_nonpos_of_nonneg_of_nonpos hE0.le hneg, mul_pos hε hp]
+      nlinarith [mul_le_mul_of_nonneg_right hE0c hx.le]
+    · intro h
+      refine ⟨Ecap, hcapA, ?_⟩
+      rw [le_div_iff₀ hp]
+      linarith
+  · -- (E₀): the edge of one own energy and its shift
+    intro E₀ p q x hE0 hp hq hx
+    have hone : ∀ r : E, 0 < f (T, r) →
+        (ε ≤ E₀ * f (T, x) / f (T, r) ↔ Real.log (f (T, r) / f (T, x)) ≤ Real.log (E₀ / ε)) := by
+      intro r hr
+      rw [Real.log_le_log_iff (div_pos hr hx) (div_pos hE0 hε), le_div_iff₀ hr,
+        div_le_div_iff₀ hx hε]
+      constructor <;> intro h <;> linarith
+    refine ⟨hone p hp, ?_⟩
+    rw [hone q hq]
+    have e : Real.log (f (T, p) / f (T, x)) =
+        Real.log (f (T, p) / f (T, q)) + Real.log (f (T, q) / f (T, x)) := by
+      rw [← Real.log_mul (div_pos hp hq).ne' (div_pos hq hx).ne']
+      congr 1
+      field_simp
+    rw [e]
+    constructor <;> intro h <;> linarith
+  · -- (I1)
+    intro p q hpq x
+    rw [hpq]
+  · -- (I2): no place on both boundaries
+    rintro p q hpq ⟨x, h1, h2⟩
+    exact hpq (mul_left_cancel₀ hε.ne' (h1.symm.trans h2))
+  · -- (I2): the shift is the integral between the observers
+    intro p q x hp hq hx
+    rw [hR q x hq hx]
+    have e : Real.log (f (T, p) / f (T, x)) =
+        Real.log (f (T, p) / f (T, q)) + Real.log (f (T, q) / f (T, x)) := by
+      rw [← Real.log_mul (div_pos hp hq).ne' (div_pos hq hx).ne']
+      congr 1
+      field_simp
+    rw [e]
+    constructor <;> intro h <;> linarith
+  · -- (I3)
+    intro a x ha
+    unfold onOrBeyond
+    rw [ha, mul_one]
+  · -- (own)
+    intro hlt p hp h
+    unfold onOrBeyond at h
+    have := (mul_le_mul_iff_left₀ hp).1 h
+    linarith
+  · -- (Z): CB-L2 as D6 states it
+    intro p q x hp hq
+    rw [div_eq_zero_iff, div_eq_zero_iff]
+    constructor
+    · rintro (h | h)
+      · exact Or.inl h
+      · exact absurd h hp
+    · rintro (h | h)
+      · exact Or.inl h
+      · exact absurd h hq
+  · -- (Z): the zero kind
+    intro p x hp
+    unfold onOrBeyond
+    constructor
+    · intro h
+      by_contra hx
+      push Not at hx
+      have := h (ε + ε * f (T, p) / f (T, x)) (by
+        have : 0 ≤ ε * f (T, p) / f (T, x) := by positivity
+        linarith)
+      rw [add_mul, div_mul_cancel₀ _ hx.ne'] at this
+      nlinarith [mul_pos hε hx]
+    · intro hx Ec hEc
+      have hEc0 : 0 < Ec := lt_of_lt_of_le hε hEc
+      nlinarith [mul_nonpos_of_nonneg_of_nonpos hEc0.le hx, mul_pos hε hp]
+  · -- (Z): the same for every observer
+    intro p q x hp hq
+    have hZ : ∀ r : E, 0 < f (T, r) →
+        ((∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, r)) (f (T, x))) ↔ f (T, x) ≤ 0) := by
+      intro r hr
+      unfold onOrBeyond
+      constructor
+      · intro h
+        by_contra hx
+        push Not at hx
+        have := h (ε + ε * f (T, r) / f (T, x)) (by
+          have : 0 ≤ ε * f (T, r) / f (T, x) := by positivity
+          linarith)
+        rw [add_mul, div_mul_cancel₀ _ hx.ne'] at this
+        nlinarith [mul_pos hε hx]
+      · intro hx Ec hEc
+        have hEc0 : 0 < Ec := lt_of_lt_of_le hε hEc
+        nlinarith [mul_nonpos_of_nonneg_of_nonpos hEc0.le hx, mul_pos hε hr]
+    rw [hZ p hp, hZ q hq]
+  · -- (X) the crossing
+    intro γ a b p hab hc ha hb
+    obtain ⟨σ, hσ, hσv⟩ := intermediate_value_Icc hab hc ⟨ha, hb⟩
+    refine ⟨σ, hσ, ?_⟩
+    simp only at hσv
+    rw [hσv]
+    field_simp
+  · -- (path), with CB-L1
+    intro g x x' a b hx hstep hpos hk
+    have hpa := hpos a Set.left_mem_uIcc
+    have hpb := hpos b Set.right_mem_uIcc
+    have hcons : ∀ r ∈ ({(T, x a), (T, x b)} : Set (ℝ × E)), f r * (S.M / f r) = S.M := by
+      intro r hr
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
+      rcases hr with rfl | rfl <;> field_simp
+    have hL := length_between_observers S f (fun r => S.M / f r) g {(T, x a), (T, x b)} hcons T
+      x x' a b (by simp) (by simp) hx hstep hpos hk
+    have hW := hL.2.2.2.2.2.2.1
+    have hlog : Real.log (f (T, x a) / f (T, x b)) =
+        -∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s)) := by
+      rw [Real.log_div hpa.ne' hpb.ne', hW]
+      ring
+    refine ⟨hlog, ?_⟩
+    rw [hR _ _ hpa hpb, hlog]
+  · -- (M)
+    intro fxP fxO γP γO cP cO hP hO hγP hγO hcP hcO
+    have hshare : (fxO / γO) / (fxP / γP) * (cP / cO) = fxO / fxP * ((γP * cP) / (γO * cO)) := by
+      field_simp
+    refine ⟨hshare, ?_⟩
+    rw [hshare]
+    have hpos1 : 0 < fxO / fxP * ((γP * cP) / (γO * cO)) := by positivity
+    have hls : Real.log (fxO / fxP * ((γP * cP) / (γO * cO))) =
+        Real.log fxO - Real.log fxP + (Real.log γP + Real.log cP) -
+          (Real.log γO + Real.log cO) := by
+      rw [Real.log_mul (by positivity) (by positivity), Real.log_div (by positivity)
+        (by positivity), Real.log_div (by positivity) (by positivity),
+        Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity)
+        (by positivity)]
+      ring
+    have hrhs : Real.log (fxP / fxO) + Real.log (γO * cO) - Real.log (γP * cP) =
+        Real.log fxP - Real.log fxO + (Real.log γO + Real.log cO) -
+          (Real.log γP + Real.log cP) := by
+      rw [Real.log_div (by positivity) (by positivity), Real.log_mul (by positivity)
+        (by positivity), Real.log_mul (by positivity) (by positivity)]
+    have hle : Ecap * (fxO / fxP * ((γP * cP) / (γO * cO))) ≤ ε ↔
+        Real.log (Ecap * (fxO / fxP * ((γP * cP) / (γO * cO)))) ≤ Real.log ε :=
+      (Real.log_le_log_iff (by positivity) hε).symm
+    rw [hle, Real.log_mul hcap0.ne' hpos1.ne', hls, hrhs,
+      Real.log_div hcap0.ne' hε.ne']
+    constructor <;> intro h <;> linarith
+
+
+/-- **The surface of the observer's own length: where the length of the amount an observer reads
+inside a clock surface reaches that surface's area radius; one condition on a finite value of the
+integral of f · dr between the observer and the surface, for every observer (CHECK-BOUNDARY
+section 3 (i), script `reviews\check_boundary_scripts\cb3_finite_values.py`).**
+
+For every real normed space `E` of places, every setting `S` (`G > 0`, `C > 0`), every clock rate
+`f` on moments and places, every moment `T`, every amount `𝓜_in` inside the clock surface through
+a place `x` (a real number in A's units; positive where a conjunct says so) and every area radius
+`R > 0` of that surface; with `Λ_P = 2G·(𝓜_in/f_P)/C²` (`lengthOf`) the length of the amount the
+observer at `p` reads inside, `𝓜_in/f_P`, and `Λ_x` likewise with `f_x`:
+
+* (i) `Λ_P = Λ_x·exp(−W)` with `W = ln f_P − ln f_x`; and along every path at `T` from the surface
+  (`x a`) to the observer (`x b`) with the clock step, a positive clock rate and a continuous
+  integrand, `W` is the integral of f · dr along it, from the surface to the observer (the sign
+  convention of `length_between_observers`, which is called: `W` runs from the first end to the
+  second, `f_second/f_first = exp(W)`), and `Λ_P = Λ_x·exp(−W)` with that integral;
+* (ii) with `ā·R² = G·𝓜_in/f_x` (the law each observer writes, on the clock surface, with `ā` the
+  mean holding acceleration over it: a hypothesis, DERIVED in `LAW_DERIVATION.md` D0-S from the
+  hint H-P and the observation at infinite distance): `Λ_x/R = 2·ā·R/C²`;
+* (iii) for `𝓜_in > 0`: `R ≤ Λ_P` exactly when `W ≤ ln(Λ_x/R)`: one condition on a finite value of
+  the integral between the observer and the surface;
+* (iv) observers with the same clock rate have the same condition; and for `𝓜_in ≠ 0`, observers
+  whose surfaces meet (`R = Λ_P` and `R = Λ_Q`) have the same clock rate: observers between whom the
+  integral is not zero share no surface;
+* (v) for `𝓜_in ≥ 0` and `0 < f_Q ≤ f_P`: `R ≤ Λ_P` gives `R ≤ Λ_Q`: the deeper observer's set
+  holds the other's;
+* (vi) for the observer at infinite distance (`f = 1`): `R ≤ Λ` exactly when `R ≤ 2G·𝓜_in/C²`; and
+  if one observer's unit is laid over the radius too (`R/f_P` in place of `R`), the condition is
+  `R ≤ 2G·𝓜_in/C²` for every observer: the factors cancel.
+
+What is derived and what is read. The surface and its dependence on the integral of f · dr are
+derived: (i) from A3.2 (`m = 𝓜/f`) and CB-L1; (ii) from law (T) (D0-S); (iii) to (vi) by
+mathematics. Reading this surface as the observer's causal boundary is the author's HINT:
+The author (25 November 2026, msg_625): "yes (as long as this is what conservation laws and the math say)"
+and msg_1119; it is not made in this theorem. The area radius `R` is read on the rulers, which for
+an arrangement that is not round are not yet joined into one geometry of the places (BRIDGE_PROOF
+section 9, item 1; LAW_DERIVATION section 9, item 2). No statement names Einstein's equations.
+
+Labels: `lengthOf`: DEFINITION; the amount read, `𝓜_in/f`: DEFINITION (A3.2, A3 item 3); the clock
+step in (i): DERIVED (`clockStep_from_conservation`); `ā·R² = G·𝓜_in/f_x`: DERIVED in
+LAW_DERIVATION D0-S (from H-P, HINT, and D12, OBSERVED), a hypothesis here; the rest: mathematics.
+
+Class (G3): every space of places, every moment, every clock rate, every amount inside, every area
+radius, every observer; no body, centre, chosen clock, power or value; the numerals `2` are the
+mathematics' own (the `2` of `Λ = 2G·m/C²` and of `2ā·R/C²`).
+There is no difference between inside and outside L: no hypothesis or conclusion names `L`. -/
+theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 < R) :
+    -- (i) the lengths of the amount inside, read by `P` and by the observers on the surface
+    (∀ p x : E, 0 < f (T, p) → 0 < f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x))))) ∧
+    -- (i) with the clock step on a path from the surface (`x a`) to the observer (`x b`)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y => f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 < f (T, x s)) →
+      ContinuousOn (fun s => g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x b)) - Real.log (f (T, x a)) =
+          ∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s)) ∧
+        lengthOf S (Min / f (T, x b)) = lengthOf S (Min / f (T, x a)) *
+          Real.exp (-∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (ii) the law each observer writes, on the surface
+    (∀ (x : E) (abar : ℝ), 0 < f (T, x) → abar * R ^ 2 = S.G * Min / f (T, x) →
+      lengthOf S (Min / f (T, x)) / R = 2 * abar * R / S.c ^ 2) ∧
+    -- (iii) one condition on a finite value of the integral between the observer and the surface
+    (0 < Min → ∀ p x : E, 0 < f (T, p) → 0 < f (T, x) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔
+        Real.log (f (T, p)) - Real.log (f (T, x)) ≤ Real.log (lengthOf S (Min / f (T, x)) / R))) ∧
+    -- (iv) the same clock rate, the same condition; different clock rates, no shared surface
+    (∀ p q : E, f (T, p) = f (T, q) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ lengthOf S (Min / f (T, q)))) ∧
+    (Min ≠ 0 → ∀ p q : E, R = lengthOf S (Min / f (T, p)) → R = lengthOf S (Min / f (T, q)) →
+      f (T, p) = f (T, q)) ∧
+    -- (v) the deeper observer's set holds the other's
+    (0 ≤ Min → ∀ p q : E, 0 < f (T, q) → f (T, q) ≤ f (T, p) →
+      R ≤ lengthOf S (Min / f (T, p)) → R ≤ lengthOf S (Min / f (T, q))) ∧
+    -- (vi) the observer at infinite distance; and one observer's unit laid over the radius
+    (∀ a : E, f (T, a) = 1 → (R ≤ lengthOf S (Min / f (T, a)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) ∧
+    (∀ p : E, 0 < f (T, p) →
+      (R / f (T, p) ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) := by
+  have hG := S.hG
+  have hc := S.hc
+  have hc2 : 0 < S.c ^ 2 := by positivity
+  have hΛ : ∀ y : ℝ, lengthOf S (Min / y) = 2 * S.G * Min / (S.c ^ 2 * y) := by
+    intro y
+    unfold lengthOf
+    rw [mul_div_assoc', div_div, mul_comm y]
+  have hi : ∀ p x : E, 0 < f (T, p) → 0 < f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x)))) := by
+    intro p x hp hx
+    have e : Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x)))) = f (T, x) / f (T, p) := by
+      rw [neg_sub, ← Real.log_div hx.ne' hp.ne', Real.exp_log (div_pos hx hp)]
+    rw [e, hΛ, hΛ]
+    field_simp
+  refine ⟨hi, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- (i) along a path, with CB-L1
+    intro g x x' a b hx hstep hpos hk
+    have hpa := hpos a Set.left_mem_uIcc
+    have hpb := hpos b Set.right_mem_uIcc
+    have hcons : ∀ r ∈ ({(T, x a), (T, x b)} : Set (ℝ × E)), f r * (S.M / f r) = S.M := by
+      intro r hr
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hr
+      rcases hr with rfl | rfl <;> field_simp
+    have hL := length_between_observers S f (fun r => S.M / f r) g {(T, x a), (T, x b)} hcons T
+      x x' a b (by simp) (by simp) hx hstep hpos hk
+    have hW := hL.2.2.2.2.2.2.1
+    refine ⟨hW.symm, ?_⟩
+    rw [hi (x b) (x a) hpb hpa, hW]
+  · -- (ii)
+    intro x abar hx hlaw
+    rw [hΛ]
+    have h' : S.G * Min = abar * R ^ 2 * f (T, x) := by
+      rw [hlaw]
+      field_simp
+    rw [show 2 * S.G * Min = 2 * (S.G * Min) by ring, h']
+    field_simp
+  · -- (iii)
+    intro hM p x hp hx
+    have hΛx : 0 < lengthOf S (Min / f (T, x)) := by rw [hΛ]; positivity
+    rw [hi p x hp hx, Real.le_log_iff_exp_le (div_pos hΛx hR), le_div_iff₀ hR, Real.exp_neg,
+      le_mul_inv_iff₀ (Real.exp_pos _), mul_comm]
+  · -- (iv) the same clock rate
+    intro p q hpq
+    rw [hpq]
+  · -- (iv) no shared surface
+    intro hM p q hp hq
+    have hfp : f (T, p) ≠ 0 := by
+      intro h0
+      rw [h0, div_zero] at hp
+      unfold lengthOf at hp
+      simp at hp
+      linarith
+    have hfq : f (T, q) ≠ 0 := by
+      intro h0
+      rw [h0, div_zero] at hq
+      unfold lengthOf at hq
+      simp at hq
+      linarith
+    have heq : lengthOf S (Min / f (T, p)) = lengthOf S (Min / f (T, q)) := hp.symm.trans hq
+    rw [hΛ, hΛ] at heq
+    have h2 : 2 * S.G * Min ≠ 0 := by positivity
+    field_simp at heq
+    exact heq.symm
+  · -- (v)
+    intro hM p q hq hqp h
+    have hp : 0 < f (T, p) := lt_of_lt_of_le hq hqp
+    refine h.trans ?_
+    rw [hΛ, hΛ]
+    apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+    exact mul_le_mul_of_nonneg_left hqp hc2.le
+  · -- (vi) at infinite distance
+    intro a ha
+    rw [ha, div_one]
+    rfl
+  · -- (vi) one unit over the radius
+    intro p hp
+    rw [hΛ, div_le_div_iff₀ hp (by positivity)]
+    constructor
+    · intro h
+      have : R * S.c ^ 2 * f (T, p) ≤ 2 * S.G * Min * f (T, p) := by nlinarith
+      have h3 := le_of_mul_le_mul_right this hp
+      rw [le_div_iff₀ hc2]
+      linarith
+    · intro h
+      rw [le_div_iff₀ hc2] at h
+      nlinarith
+
 end Proofs.General.CausalBoundary
 
 /-! ## The axioms of every theorem -/
@@ -244,3 +755,5 @@ end Proofs.General.CausalBoundary
 #print axioms Proofs.General.CausalBoundary.lengthOf_mul_and_eq_L_iff
 #print axioms Proofs.General.CausalBoundary.lengthOf_between
 #print axioms Proofs.General.CausalBoundary.length_between_observers
+#print axioms Proofs.General.CausalBoundary.registration_edge_of_every_observer
+#print axioms Proofs.General.CausalBoundary.own_length_surface_of_every_observer

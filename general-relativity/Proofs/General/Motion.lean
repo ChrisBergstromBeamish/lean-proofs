@@ -83,8 +83,9 @@ outside `L`.
   with the class (an entry enters A's amount at `f` times its reading; in an arrangement every part
   of which is still, the derivative of the complete amount in the probe's rest amount at zero is
   `γ f` at the probe's place: `hentry`): DEFINITION (axiom A3, items 1 and 2).
-* The clock step `∇ₓf = g/C²` (`hstep`): DERIVED in CLOCKSTEP (CS-H, from A3.1 and A3.2); HINT in
-  the library until CS-H enters it (premise 3; `ClockStepOn`, ConservationGeneral.lean:131).
+* The clock step `∇ₓf = g/C²` (`hstep`): DERIVED from A3.1 and A3.2 (CLOCKSTEP, CS-H; in the
+  library `clockStep_from_conservation`, `Proofs\General\Clock.lean`, with `g = f·w`; premise 3,
+  `ClockStepOn`, ConservationGeneral.lean:131).
 * The work step in its moving form (`hwork` of M-2): UNTRACED for an arrangement that changes in
   time (BRIDGE_PROOF step D7; AUDIT-6-D, section 2.2; STUB-AT-ONCE). For an arrangement every part
   of which is still it is DERIVED (T1).
@@ -285,8 +286,10 @@ motion with energy factor `γ`:
 * `hx`: the path has the velocity `x′`: mathematics;
 * `hstep`: `f` has a derivative in the moment and the place at `(T, x(T))`, with the part in the
   moment `∂_T f` and the part in the place `∇ₓf = g/C²` (the clock step at each moment): the
-  derivative is mathematics; the clock step at each moment is DERIVED in CLOCKSTEP at each moment
-  (P-04, "not yet checked by a second reader"), HINT in the library;
+  derivative is mathematics; the clock step at each moment is DERIVED from A3.1 and A3.2 at each
+  moment (CLOCKSTEP, CS-H; P-04, "not yet checked by a second reader"; in the library
+  `clockStep_from_conservation`, `Proofs\General\Clock.lean`, at every moment and place of its
+  set);
 * `hf`: the clock rate is not zero on the path: mathematics (every positive clock rate is in the
   class);
 * `hwork`, **the work step in its moving form** (AUDIT-6-D, M-2 and section 2.2: the force acts on
@@ -431,7 +434,8 @@ its speed:
 * `f_P = fx` exactly when `u = 0`;
 * **msg_606, the f · dr that produces P's motion**: for every arrangement every part of which is
   still (as in T1) with clock rate `f₀`, `f₀ = fx` at P's place, and every path `y` from `y(a)`
-  to P's place `y(b)` with the clock step (HINT in the library; DERIVED in CLOCKSTEP), a positive
+  to P's place `y(b)` with the clock step (DERIVED from A3.1 and A3.2: CLOCKSTEP, CS-H;
+  `clockStep_from_conservation`, `Proofs\General\Clock.lean`), a positive
   clock rate and a continuous integrand (mathematics), along which P was let go at rest at `y(a)` and moved in free
   motion (A3.1 and A3.2 with the class on a neighbourhood of the path's parameters: DEFINITION, as
   in T1), with the energy factor of its speed `u` at the end (`γ₀(b)²(1 − |u|²/C²) = 1`: DERIVED in
@@ -582,8 +586,9 @@ moment `T`, every places `p` and `q` with `0 < f(T, q) ≤ f(T, p)` (mathematics
   clock rate of the observer on the platform at `q` in the carrier's time is `√F = 1/Γ` (C4); the
   rulers along the relative motion `h v = Γ² v`; and across it `h w = w` (C5 to C7);
 * `√F = f_q/f_p = 1/Γ`;
-* with any path at the moment `T` from `p` to `q` with the clock step at that moment (HINT in the
-  library; DERIVED in CLOCKSTEP), a positive clock rate and a continuous integrand (mathematics):
+* with any path at the moment `T` from `p` to `q` with the clock step at that moment (DERIVED from
+  A3.1 and A3.2: CLOCKSTEP, CS-H; `clockStep_from_conservation`, `Proofs\General\Clock.lean`), a
+  positive clock rate and a continuous integrand (mathematics):
   `√F = exp(W/C²)`, `W/C²` the integral of f · dr from `p` to `q` at that moment (CB-L1,
   `length_between_observers`).
 

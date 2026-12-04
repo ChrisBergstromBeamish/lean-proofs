@@ -25,18 +25,19 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Seventeen Lean files written since version 1.0.0 of the first release, with 312 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
+Twenty-three Lean files written since version 1.0.0 of the first release, with 548 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
 | The general counterexamples: general relativity's law of conservation and the Bianchi identity do not give Einstein's equations; general relativity's test passes while the one fixed number is conserved only where the clock rate is 1 | `Proofs/General/DoesNotImply.lean` | 78 | done (REV-8): agree after corrections, applied |
 | The clock step from the conservation laws; the integral of f · dr along every path | `Proofs/General/Clock.lean` | 7 | to come |
-| The complete amount of energy, each entry once, for every division | `Proofs/General/Source.lean` | 3 | done (REV-9): GENERAL; agree after corrections, applied |
+| The complete amount of energy, each entry once, for every division; the law of gravity each observer writes, with one constant G for every observer | `Proofs/General/Source.lean` | 5 | `complete_amount`: done (REV-9): GENERAL; agree after corrections, applied; the law: to come |
 | The bridge between two places: clock rates, amounts read and rulers from the one integral of f · dr | `Proofs/General/Scale.lean` | 10 | done (REV-9): GENERAL; agree after corrections, applied |
 | The curvature on M3,1 of every clock rate and every rulers | `Proofs/General/Curvature.lean` | 78 | done (REV-9): GENERAL; agree after corrections, applied |
-| The conversion of a length between observers; it places no boundary | `Proofs/General/CausalBoundary.lean` | 3 | done (REV-9): GENERAL; agree after corrections, applied |
-| The work step from the conservation laws; the bridge on the conservation laws alone; observers in any motion; linear and angular momentum | `Proofs/General/Motion.lean` | 11 | to come |
+| The conversion of a length between observers; each observer's own surface at a finite value of the integral of f · dr; the edge of what an observer registers | `Proofs/General/CausalBoundary.lean` | 5 | the conversion: done (REV-9): GENERAL; agree after corrections, applied; the rest: to come |
+| The work step from the conservation laws; the bridge on the conservation laws and special relativity at a place; observers in any motion; linear and angular momentum | `Proofs/General/Motion.lean` | 11 | to come |
 | The curvature between two places: the clock along every straightest path of the rulers | `Proofs/General/CurvatureAlongPaths.lean` | 6 | to come |
+| Conservation as a condition on the curvature, through every bounded region; the paths of free bodies and of light as the straightest paths of the metric the clock rate and the rulers make | `Proofs/General/FieldEquations.lean` | 30 | to come |
 | A general family with a force at every place, as the member of the classes | `Proofs/General/Members.lean` | 12 | to come |
 | General relativity's test passes for every metric (three continuous derivatives, symmetric, invertible, any open set) | `Proofs/BianchiGeneral.lean` | 86 | done (REV-7): GENERAL |
 | Conservation for any arrangement and every moment; one fixed number gives no force; the core of the amount of energy | `Proofs/ConservationGeneral.lean` | 15 | done (REV-7): GENERAL |
