@@ -449,7 +449,7 @@ theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
     ((∃ X : ℝ, ConservedAmong S (obsClock S f) (fun _ => X) D) ↔
         ∀ O ∈ D, ∀ O' ∈ D, fdrBetween S f O O' = 0) ∧
     -- (vi) with the frame's own observers on platforms at the members' places among the members
-    -- (msg_1248 under the session's reading of his sentence): the amount; I and J are zero
+    -- (the author's sentence, under our reading of it): the amount; I and J are zero
     -- together (CHECK-C1, correction 4); and exactly when no member moves relative to the frame
     -- and the clock rates at all the members' places agree
     ((∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D) →
