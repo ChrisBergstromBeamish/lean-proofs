@@ -55,14 +55,17 @@ the energies of the bodies.
   the probe-and-light cycle between the ends of every path with the clock step add to zero, for
   every probe and every light; (i) Lemma 0; (ii) with each reading converted by one scale `σ`, the
   same cycle returns `σε(W/C² − 1 + e^(−W/C²))`, `W/C²` the integral of f · dr from `a` to `b`
-  (`fdrIntegral`), positive exactly when `W ≠ 0`, and for `ε ≠ 0` zero only where `W` is; (iii) for
+  (`fdrIntegral`); for `σ > 0` and `ε > 0` it is positive exactly when `W ≠ 0` (for every `σ`, `ε`
+  it has the sign of `σε` exactly then: `cycle_sign_every`), and for `σ ≠ 0` and `ε ≠ 0` it is zero
+  exactly where `W` is; (iii) for
   every finite set of stores and every conversion `c`, every pattern of energies left with
   `Σ e·E = 0` has `Σ c·E = 0` exactly when `c/e` is the same for every store (any energy factor
   `e`: the clock rate `f` for stores on platforms, `γ f` for stores at rest with observers in
   motion, so that M3 is an instance), the light sent between stores realizes the failure, and with
   `e = f` and one scale this holds exactly when `f` is the same at all the places, exactly when the
   integral of f · dr is zero between any of them; joined with Lemma 0, a conversion closes every
-  cycle and holds one number as the amount exactly when `f` is the same at all the places; (iv)
+  pattern with `Σ f·E = 0` (the pattern every closed cycle leaves) and holds one number as the
+  amount exactly when `f` is the same at all the places; (iv)
   the box cycle: the fixed number's account is `μ_c C² (γ_s − 1)(f_b − f_a)`, the variable's is 0.
 * **CE-L3 `fixed_number_balance_kept_iff_nothing_exchanged`** (CE_I M1, M2, M1.4, M1.5;
   CE-I-MOTION). For any number of bodies before and after an exchange, any fixed numbers, the
@@ -118,7 +121,8 @@ balances produce as a double zero at `V = 0`). Every statement is exact.
   DERIVED); the paths that join the places (the class; mathematics).
 * (iv): `K = (γ_s − 1) μ_c C²`, the work a store gives to start the contents (special relativity
   at a place, IMPORT CS-P11, reduced); the holder holds `μ_w + γ_s μ_c` while the contents move
-  (P14: DERIVED in PATHS_DERIVATION Step 3 (i)), a hypothesis of the variable's conjunct; the
+  (P14: DERIVED in PATHS_DERIVATION Step 3 (i), on that step's premise P7, special relativity at a
+  place, IMPORT reduced), a hypothesis of the variable's conjunct; the
   holder holds `μ_w + μ_c` and the held number sets the holder's force by CLOCKSTEP Steps 3 and 6
   (P20: the object tested, in reading (A) of Lemma 0; comparison side; stated, not assumed), a
   hypothesis of the fixed number's conjunct. Without either, the first conjunct of (iv) gives the
@@ -131,8 +135,9 @@ balances produce as a double zero at `V = 0`). Every statement is exact.
   A3.4 in S's units); `h i = E₀ i · γ(w i)`, the fixed numbers fixed in S's units (a hypothesis of
   (c) and of the variable's conjunct only; the energy `E₀ γ`: DERIVED in SR-1, `energy_function`).
 * **A3-M with the fixed numbers** (each body's momentum is `χ h i` times its velocity as each
-  observer reads it): UNTRACED, gap D-2. A named hypothesis of the momentum conjuncts of CE-L3 and
-  of nothing else.
+  observer reads it): UNTRACED, gap D-2. A hypothesis of the momentum conjuncts of CE-L3. In the
+  statement it also stands over (c) and the variable's conjuncts, which use it only at `V = 0`, for
+  `Σ h w = Σ h′ w′`; `ce_l3_without_A3M` states them without it.
 
 General relativity: no statement of it is a premise, and none is used or compared.
 
@@ -144,7 +149,11 @@ General relativity: no statement of it is a premise, and none is used or compare
 * Without it (CHECK-CE-I k2 (f)): the fixed numbers' energy balance has no `V` in it, so it is the
   same equation for every observer; and with each body's momentum held as one vector for every
   observer, the momentum balance has no `V` in it either: the last conjunct of CE-L3 states that it
-  is then kept for every `V`. No failure of the balance follows. The energies (c) do not use A3-M.
+  is then kept for every `V`. No failure of the balance follows. The energies (c) do not need A3-M:
+  each side's energies need no momentum hypothesis; 'before and after alike' and the variable's two
+  balances need only `Σ h w = Σ h′ w′`, the bodies' momentum balance on `S`; and, with the energy
+  balance, 'alike' holds at a nonzero relative velocity on a line, or at every relative velocity in
+  every direction, exactly when `Σ h w = Σ h′ w′` (`ce_l3_without_A3M`).
 
 ## Which of Einstein's objects (1), (2), (3) each tests
 
@@ -415,21 +424,31 @@ place (a still arrangement) and every index type `ι` of stores or observers:
   delivers `σμC² y`, L3 `−σ(μC² − ε) y`, L5 `−σε(1 − e^(−y))`, and the cycle returns
   `σε(y − 1 + e^(−y))`; for `σ > 0` and `ε > 0` it is positive exactly when `y ≠ 0`, exactly when
   `f_a ≠ f_b`; for `σ ≠ 0` and `ε ≠ 0` it is zero exactly when `y` is zero. The probe's rest
-  amount drops out. Run backwards (`ε < 0`), the cycle destroys energy in that account.
+  amount drops out. For every `σ` and `ε`, the return has the sign of `σε` exactly when `y ≠ 0`
+  (`cycle_sign_every`); so with `σ > 0` and `ε < 0` it is negative exactly when `y ≠ 0`. Run
+  backwards (every leg reversed, the light sent from `b` down to `a`), the cycle returns the
+  negative of the forward account, which is the value at `−ε` (CE_I Step 5): it destroys energy in
+  that account.
 * **(i) Lemma 0.** For every conversion `c` of the observers' readings, every number `N` and every
   set `D` of observers: if `c · N = 𝓜` on `D` then `c = 𝓜/N` on `D` (one scale for every member);
   with `N ≠ 0` the two are equivalent; with `N = 𝓜` the scale is 1, with `N = 𝓜/f_p` it is `f_p`.
 * **(iii) Every conversion** (Theorem CE-I-C (i)). For every finite set `s` of stores, every energy
   factor `e ≠ 0` on `s` and every conversion `c`: every pattern of energies left with `Σ e·E = 0`
   has `Σ c·E = 0` exactly when `c/e` is the same on `s`; the light sent between stores realizes the
-  failure. With `e = γ f` for stores at rest with observers in motion this is M3. With the places'
-  clock rate `f > 0` on a finite set of places and one scale `σ ≠ 0`: every cycle closes exactly
-  when `f` is the same at all the places; and, for every family of paths that joins them with the
-  clock step, exactly when the integral of f · dr is zero between any of them. Joined with
-  Lemma 0, for every `c` and every `N ≠ 0`: a conversion closes every cycle and holds `N` as the
-  amount on the set exactly when `f` is the same at all its places and `c = 𝓜/N` there; so an entry
-  added beside the fixed number closes the cycles only by making the total entry a constant times
-  `f`, the variable, and then the fixed number is the amount only where the clock rates agree.
+  failure. The statement is about patterns: a closed cycle leaves a pattern with `Σ e·E = 0`
+  (A3.1 with A3.2, CE_I Step 1), and the light sent between two stores is a closed cycle that
+  leaves the pattern of the second conjunct; so a conversion closes every closed cycle exactly when
+  `c/e` is the same on `s`, the 'only if' through the light cycles alone (`light_cycles_suffice`).
+  With `e = γ f` for stores at rest with observers in motion this is M3. With the places'
+  clock rate `f > 0` on a finite set of places and one scale `σ ≠ 0`: every pattern with
+  `Σ f·E = 0` has `Σ σ·E = 0` exactly when `f` is the same at all the places; and, for every family
+  of paths that joins them with the clock step, exactly when the integral of f · dr is zero between
+  any of them. Joined with
+  Lemma 0, for every `c` and every `N ≠ 0`: a conversion closes every pattern with `Σ f·E = 0` and
+  holds `N` as the amount on the set exactly when `f` is the same at all its places and
+  `c = 𝓜/N` there; so an entry added beside the fixed number closes the cycles only by making the
+  total entry a constant times `f`, the variable, and then the fixed number is the amount only where
+  the clock rates agree.
 * **(iv) The box cycle** (M4). For every path as in (0), every walls' and contents' rest amounts
   `μ_w`, `μ_c`, every contents' velocity `u` below `C` relative to the holder with
   `K = (γ(u) − 1) μ_c C²`, and all held amounts `m_up`, `m_down`: the cycle is
@@ -451,7 +470,8 @@ derivative, the positivity, the continuity and the light's path: mathematics; `�
 what the holder holds: the object tested (comparison side), quantified and never assumed; the
 energy factors `e`: A3.2, and bridge C2 (IMPORT, reduced) for stores in motion; in (iii) the paths
 that join the places: the class; in (iv) `K` special relativity at a place (IMPORT CS-P11,
-reduced), P14 DERIVED (PATHS_DERIVATION Step 3 (i)), P20 the object tested in reading (A),
+reduced), P14 DERIVED (PATHS_DERIVATION Step 3 (i), on its premise P7, IMPORT reduced), P20 the
+object tested in reading (A),
 comparison side. -/
 theorem constant_runs_a_machine_that_creates_energy {ι : Type*} (S : Setting) (f : E → ℝ) :
     -- (0) and (ii): the probe-and-light cycle between the ends of every path with the clock step
@@ -498,7 +518,7 @@ theorem constant_runs_a_machine_that_creates_energy {ι : Type*} (S : Setting) (
         ((∀ y ∈ D, c y * N = S.M) → ∀ y ∈ D, ∀ y' ∈ D, c y = c y') ∧
         ((∀ y ∈ D, c y * S.M = S.M) ↔ ∀ y ∈ D, c y = 1) ∧
         (∀ fp : ℝ, 0 < fp → ((∀ y ∈ D, c y * (S.M / fp) = S.M) ↔ ∀ y ∈ D, c y = fp))) ∧
-    -- (iii), Theorem CE-I-C (i): every conversion, every energy factor, every finite set of stores
+    -- (iii) every conversion, every energy factor, every finite set of stores
     (∀ (s : Finset ι) (e c : ι → ℝ), (∀ i ∈ s, e i ≠ 0) →
       ((∀ En : ι → ℝ, ∑ i ∈ s, e i * En i = 0 → ∑ i ∈ s, c i * En i = 0) ↔
         ∀ i ∈ s, ∀ l ∈ s, c i / e i = c l / e l) ∧
@@ -520,7 +540,8 @@ theorem constant_runs_a_machine_that_creates_energy {ι : Type*} (S : Setting) (
             (Set.uIcc (a₀ p q) (b₀ p q))) →
         ((∀ p ∈ s, ∀ q ∈ s, f p = f q) ↔
           ∀ p ∈ s, ∀ q ∈ s, fdrIntegral S.c f g (γ p q) (γ' p q) (a₀ p q) (b₀ p q) = 0)) ∧
-    -- (iii) joined with Lemma 0: closing every cycle and being the amount, together
+    -- (iii) joined with Lemma 0: closing every pattern with Σ f·E = 0 and being the amount,
+    -- together
     (∀ (s : Finset E) (c : E → ℝ) (N : ℝ), (∀ p ∈ s, 0 < f p) → N ≠ 0 →
       (((∀ En : E → ℝ, ∑ p ∈ s, f p * En p = 0 → ∑ p ∈ s, c p * En p = 0) ∧
           ∀ p ∈ s, c p * N = S.M) ↔
@@ -1589,8 +1610,10 @@ numbers `h`, `h'` (the object tested) whose energy balance is kept on the platfo
     energies the moving observers read minus the fixed numbers are
     `(γ_V − 1)H − γ_V V P` before and after alike (`H = Σ h`, `P = κ Σ h w`); where `P = 0` they
     are `H(e^(ln γ_V) − 1)`, positive for every `V ≠ 0` when `H > 0`;
-  * **(e)** if something is exchanged, the number `K` of distinct velocities is at least 3 and the
-    balance holds at no more than `K − 3` nonzero speeds below `C`;
+  * **(e)** if something is exchanged, the number `K` of distinct velocities, before and after
+    together, is at least 3, and the balance holds at no more than `K − 3` nonzero relative
+    velocities `V` below `C` along the line (taken with their sign; so at no more than `K − 3`
+    speeds);
   * the variable keeps both balances at every `V` (`balance_kept_in_every_frame`, called).
 * **(d) In every real inner-product space of velocities.** With the velocity read at `V` the boost
   `boostVel κ V w` and A3-M (`p V i = (χ h i) • boostVel κ V (w i)`): the defect in every direction,
@@ -1618,14 +1641,19 @@ Labels: `κ` (C the unit of speed, registry 3.2); `χ` a unit (U-MOM); `h`, `h'`
 A3.4 kept on the platform `S`, for the fixed numbers; the velocities read at `V` (`velIn`,
 `boostVel`): SA-5, IMPORT reduced to SR-1's anchors (HINT msg_609; O-MERGE OBSERVED); **A3-M with
 the fixed numbers (`hA3M` on a line and in every direction): UNTRACED, gap D-2**, a hypothesis of
-the momentum conjuncts only; `h = E₀ γ(w)`: the fixed numbers fixed in S's units, a hypothesis of
-(c) and of the variable's conjuncts only (the energy `E₀ γ`: DERIVED in SR-1, `energy_function`). -/
+the momentum conjuncts; (c) and the variable's conjuncts sit under it and use it only at `V = 0`
+(`ce_l3_without_A3M` states them without it); `h = E₀ γ(w)`: the fixed numbers fixed in S's
+units, a hypothesis of (c) and of the variable's conjuncts only (the energy `E₀ γ`: DERIVED in
+SR-1, `energy_function`); the variable's momentum `χ E₀ γ(w′) w′`: SA-5 with A3-M as SR-1
+carries it (IMPORT reduced; A3-M UNTRACED, gap D-2), as `variable_every_direction` says. -/
 theorem fixed_number_balance_kept_iff_nothing_exchanged {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (κ χ : ℝ) (hκ : 0 < κ) (hχ : χ ≠ 0) (h : ι → ℝ) (h' : ι' → ℝ)
     (hE : ∑ i, h i = ∑ j, h' j) :
     -- on a line
     (∀ (w : ι → ℝ) (w' : ι' → ℝ) (p : ℝ → ι → ℝ) (p' : ℝ → ι' → ℝ),
       (∀ i, κ * w i ^ 2 < 1) → (∀ j, κ * w' j ^ 2 < 1) →
+      -- A3-M with the fixed numbers (UNTRACED): each body's momentum is its fixed number times its
+      -- velocity as read at V
       (∀ V : ℝ, κ * V ^ 2 < 1 → (∀ i, p V i = χ * h i * velIn κ V (w i)) ∧
         ∀ j, p' V j = χ * h' j * velIn κ V (w' j)) →
       ∑ i, p 0 i = ∑ j, p' 0 j →
@@ -1667,6 +1695,8 @@ theorem fixed_number_balance_kept_iff_nothing_exchanged {ι ι' : Type*} [Fintyp
     -- in every real inner-product space of velocities
     (∀ (w : ι → E) (w' : ι' → E) (p : E → ι → E) (p' : E → ι' → E),
       (∀ i, κ * ‖w i‖ ^ 2 < 1) → (∀ j, κ * ‖w' j‖ ^ 2 < 1) →
+      -- A3-M with the fixed numbers (UNTRACED): each body's momentum is its fixed number times its
+      -- velocity as read at V
       (∀ V : E, κ * ‖V‖ ^ 2 < 1 → (∀ i, p V i = (χ * h i) • boostVel κ V (w i)) ∧
         ∀ j, p' V j = (χ * h' j) • boostVel κ V (w' j)) →
       ∑ i, p 0 i = ∑ j, p' 0 j →
@@ -1958,6 +1988,387 @@ theorem fixed_number_balance_kept_iff_nothing_exchanged {ι ι' : Type*} [Fintyp
     simp only [hc V, hc' V]
     rw [h0, sub_self]
 
+/-! ## 2a. Three stronger forms, added after the independent review (REV-11B, R11B-07, R11B-09,
+R11B-12)
+
+Added by LEAN-FIX-11 on 4 December 2026, after the existing declarations, so that the lines the
+documents link move as little as possible. No existing name and no existing statement is changed.
+
+* `cycle_sign_every` extends CE-L2 (ii): the sign of the cycle's return for every sign of `σε`.
+* `light_cycles_suffice` extends CE-L2 (iii): the light cycles between two stores alone decide it.
+* `ce_l3_without_A3M` extends CE-L3: (c) and the variable's conjuncts with no A3-M with the fixed
+  numbers, and "before and after alike" exactly when the bodies' momentum balance on `S` holds; with
+  its steps `energies_and_variable_line`, `energies_and_variable_every_direction`,
+  `energies_alike_iff_balance_line`, `small_factor` and
+  `energies_alike_iff_balance_every_direction`. -/
+
+/-- **CE-L2 (ii) for every sign: the cycle's return has the sign of `σε` exactly when the integral
+of f · dr is not zero** (CE_I Theorem CE-I-F, Step 5; REV-11B, R11B-07).
+
+For every real inner-product space `E` of places, every setting, every clock rate `f` of the place,
+every path with the clock step, every probe and every light as in (0) and (ii) of
+`constant_runs_a_machine_that_creates_energy`, and every scale `σ`: if `σε > 0`, the return of the
+probe-and-light cycle converted at the one scale `σ` is positive exactly when
+`y = fdrIntegral` (the integral of f · dr from `a` to `b`) is not zero; if `σε < 0`, it is negative
+exactly when `y ≠ 0`. With `σ > 0` and `ε < 0`, the cycle run with the light's energy taken
+negative, it is negative exactly when `y ≠ 0`.
+
+It extends conjunct (ii) of `constant_runs_a_machine_that_creates_energy`, which gives the sign for
+`σ > 0` and `ε > 0` only; it is proved from that conjunct's value of the return,
+`σε(y − 1 + e^(−y))`, and `cycle_return_sign`.
+
+Hypotheses and labels: as (0) and (ii) of that theorem (the clock step DERIVED,
+`clockStep_from_conservation`; the light's hypotheses A3.1 and A3.2 with the class, DEFINITION;
+the path's derivative, positivity and continuity mathematics); `σ` the object tested (comparison
+side), quantified and never assumed.
+
+Class: every space of places, every clock rate of a still arrangement (N bodies of arbitrary shape;
+none is named), every path, probe, light and scale. No hypothesis names a region named by `L`; there
+is no difference between inside and outside `L`. GENERAL under G3. Which of Einstein's objects it
+tests: his one fixed number, held at one scale. Gate: G1 (C-F), Document 3, circumstance (i), a
+force between places (CE_I section 7); G2 not given by (ii) (it asks `σ > 0`, `ε > 0`), which it
+calls; G3 GENERAL; G4 pass; G5 pass (it answers no objection); G6 it adds to (ii) and weakens
+nothing; G7 needed: without it the docstring's sentence on the cycle run backwards has no Lean
+statement; G8 N; G9 the physics proof of CE-L2 (`CircumstancesCounterexamples.md`, first
+section): no new physics proof. -/
+theorem cycle_sign_every (S : Setting) (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 < f (x s))
+    (hk : ContinuousOn (fun s => g (x s) (x' s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (μ ε Eb : ℝ) (z : ℝ → E) (Eℓ : ℝ → ℝ) (Mℓ : ℝ → ℝ → ℝ) (I : Set ℝ) (t₀ t₁ : ℝ)
+    (ht₀ : t₀ ∈ I) (ht₁ : t₁ ∈ I) (hz₀ : z t₀ = x a) (hz₁ : z t₁ = x b) (hε : Eℓ t₀ = ε)
+    (hEb : Eℓ t₁ = Eb) (hcons : ∀ t ∈ I, ∀ q : ℝ, Mℓ t q = Mℓ t₀ q)
+    (hentry : ∀ t ∈ I, HasDerivAt (Mℓ t) (Eℓ t * f (z t)) 0) (σ : ℝ) :
+    (0 < σ * ε → (0 < probeLightCycle S.c (fun _ => σ) f g x x' a b μ ε Eb ↔
+        fdrIntegral S.c f g x x' a b ≠ 0)) ∧
+    (σ * ε < 0 → (probeLightCycle S.c (fun _ => σ) f g x x' a b μ ε Eb < 0 ↔
+        fdrIntegral S.c f g x x' a b ≠ 0)) := by
+  obtain ⟨h0, -⟩ := constant_runs_a_machine_that_creates_energy (ι := Unit) S f
+  obtain ⟨-, -, hσ, -, -⟩ :=
+    (h0 g x x' a b hx hstep hpos hk μ ε Eb z Eℓ Mℓ I t₀ t₁ ht₀ ht₁ hz₀ hz₁ hε hEb hcons hentry).2
+  have hcyc := (hσ σ).2.2.2
+  have hg := cycle_return_sign (fdrIntegral S.c f g x x' a b)
+  rw [hcyc]
+  refine ⟨fun hse => ⟨fun h hy0 => ?_, fun hy => ?_⟩, fun hse => ⟨fun h hy0 => ?_, fun hy => ?_⟩⟩
+  · rw [hg.2 hy0, mul_zero] at h
+    exact lt_irrefl 0 h
+  · exact mul_pos hse (hg.1 hy)
+  · rw [hg.2 hy0, mul_zero] at h
+    exact lt_irrefl 0 h
+  · exact mul_neg_of_neg_of_pos hse (hg.1 hy)
+
+/-- **CE-L2 (iii): the light cycles between two stores alone decide it** (CE_I Theorem CE-I-C;
+REV-11B, R11B-09).
+
+For every index type of stores, every finite set `s`, every energy factor `e ≠ 0` on `s` and every
+conversion `c`: `c` closes every light cycle between two distinct stores of `s` (for the light sent
+from `b` to `a`, with `e_a E_a = e_b E_b`, the account `c_a E_a − c_b E_b` is zero) exactly when it
+closes every pattern with `Σ e·E = 0`, exactly when `c/e` is the same for every store of `s`.
+
+It extends the first conjunct of (iii) of `constant_runs_a_machine_that_creates_energy` (every
+pattern, exactly when `c/e` is the same on `s`), which it calls (`cycles_close_iff_ratio_const`),
+by the equivalence with the light cycles alone.
+
+Hypotheses and labels: `e a * Ea = e b * Eb`, the light's entry the same at both ends, P6
+(DERIVED), as in the existing conjunct; `e` the energy factors (A3.2; bridge C2, IMPORT reduced,
+for stores in motion); `c` the object tested (comparison side), quantified and never assumed;
+`e ≠ 0` mathematics.
+
+Class: every index type, every finite set, every energy factor, every conversion. GENERAL under G3.
+Gate: G1 (C-F), Document 3, circumstance (i) (CE_I Theorem CE-I-C); G2 not given by (iii), which
+it calls; G3 GENERAL; G4 pass (no place); G5 the objection "the cycle leaves out an energy of the
+pattern of clocks and rulers" is answered by (iii), and this shows the light cycles alone already
+decide it; G6 it adds to (iii) and weakens nothing; G7 needed: without it the docstring's
+"the 'only if' through the light cycles alone" has no Lean statement; G8 N; G9 the physics proof
+of CE-L2: no new physics proof. -/
+theorem light_cycles_suffice {ι : Type*} (s : Finset ι) (e c : ι → ℝ) (he : ∀ i ∈ s, e i ≠ 0) :
+    ((∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∀ Eb Ea : ℝ, e a * Ea = e b * Eb → c a * Ea - c b * Eb = 0) ↔
+      ∀ En : ι → ℝ, ∑ i ∈ s, e i * En i = 0 → ∑ i ∈ s, c i * En i = 0) ∧
+    ((∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∀ Eb Ea : ℝ, e a * Ea = e b * Eb → c a * Ea - c b * Eb = 0) ↔
+      ∀ i ∈ s, ∀ l ∈ s, c i / e i = c l / e l) := by
+  have hconst : (∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∀ Eb Ea : ℝ, e a * Ea = e b * Eb →
+      c a * Ea - c b * Eb = 0) ↔ ∀ i ∈ s, ∀ l ∈ s, c i / e i = c l / e l := by
+    constructor
+    · intro h i hi l hl
+      by_cases hil : i = l
+      · rw [hil]
+      have e1 := h i hi l hl hil (e i) (e l) (mul_comm _ _)
+      rw [div_eq_div_iff (he i hi) (he l hl)]
+      linarith
+    · intro h a ha b hb _ Eb Ea hE
+      have h1 : c a * Ea = c a / e a * (e a * Ea) := by
+        rw [← mul_assoc, div_mul_cancel₀ _ (he a ha)]
+      have h2 : c b * Eb = c b / e b * (e b * Eb) := by
+        rw [← mul_assoc, div_mul_cancel₀ _ (he b hb)]
+      rw [h1, h2, h a ha b hb, hE, sub_self]
+  exact ⟨hconst.trans (cycles_close_iff_ratio_const s e c he).1.symm, hconst⟩
+
+/-- A step of `ce_l3_without_A3M`, on a line, with no A3-M with the fixed numbers: each side's
+energies read at `V` minus its fixed numbers need no momentum hypothesis; where `Σ h w = 0` they
+are `H(e^(ln γ_V) − 1)`, positive for `V ≠ 0` when `H > 0`; "before and after alike" and the
+variable's two balances need only the bodies' momentum balance on `S`, `Σ h w = Σ h′ w′`
+(mathematics, with `energies_line` and `balance_kept_in_every_frame`). -/
+theorem energies_and_variable_line {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    (κ χ : ℝ) (hκ : 0 < κ) (hχ : χ ≠ 0) (h : ι → ℝ) (h' : ι' → ℝ)
+    (hE : ∑ i, h i = ∑ j, h' j) (w : ι → ℝ) (w' : ι' → ℝ)
+    (hw : ∀ i, κ * w i ^ 2 < 1) (hw' : ∀ j, κ * w' j ^ 2 < 1)
+    (E₀ : ι → ℝ) (E₀' : ι' → ℝ) (hfix : ∀ i, h i = E₀ i * gam κ (w i))
+    (hfix' : ∀ j, h' j = E₀' j * gam κ (w' j)) (V : ℝ) (hV : κ * V ^ 2 < 1) :
+    (∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i =
+        (gam κ V - 1) * ∑ i, h i - gam κ V * V * (κ * ∑ i, h i * w i)) ∧
+    (∑ j, E₀' j * gam κ (velIn κ V (w' j)) - ∑ j, h' j =
+        (gam κ V - 1) * ∑ j, h' j - gam κ V * V * (κ * ∑ j, h' j * w' j)) ∧
+    (∑ i, h i * w i = 0 →
+      ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i =
+          (∑ i, h i) * (Real.exp (Real.log (gam κ V)) - 1) ∧
+        (0 < ∑ i, h i → V ≠ 0 → 0 < ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i)) ∧
+    (∑ i, h i * w i = ∑ j, h' j * w' j →
+      (∑ j, E₀' j * gam κ (velIn κ V (w' j)) - ∑ j, h' j =
+          (gam κ V - 1) * ∑ i, h i - gam κ V * V * (κ * ∑ i, h i * w i)) ∧
+      ∑ i, E₀ i * gam κ (velIn κ V (w i)) = ∑ j, E₀' j * gam κ (velIn κ V (w' j)) ∧
+      ∑ i, χ * (E₀ i * gam κ (velIn κ V (w i))) * velIn κ V (w i) =
+        ∑ j, χ * (E₀' j * gam κ (velIn κ V (w' j))) * velIn κ V (w' j)) := by
+  refine ⟨energies_line hκ h E₀ w hw hfix V hV, energies_line hκ h' E₀' w' hw' hfix' V hV,
+    fun hP0 => ?_, fun hPb => ⟨?_, ?_⟩⟩
+  · have e := energies_line hκ h E₀ w hw hfix V hV
+    rw [hP0, mul_zero, mul_zero, sub_zero] at e
+    have hg := gam_pos hV
+    refine ⟨by rw [e, Real.exp_log hg]; ring, fun hH hV0 => ?_⟩
+    rw [e]
+    exact mul_pos (by linarith [one_lt_gam hκ hV hV0]) hH
+  · rw [energies_line hκ h' E₀' w' hw' hfix' V hV, ← hE, ← hPb]
+  · have hE' : ∑ i, E₀ i * gam κ (w i) = ∑ j, E₀' j * gam κ (w' j) := by
+      simp only [← hfix, ← hfix', hE]
+    have hP' : ∑ i, χ * (E₀ i * gam κ (w i)) * w i =
+        ∑ j, χ * (E₀' j * gam κ (w' j)) * w' j := by
+      simp only [← hfix, ← hfix', mul_assoc, ← Finset.mul_sum, hPb]
+    exact balance_kept_in_every_frame κ χ V hκ hχ hV E₀ w E₀' w' hw hw' hE' hP'
+
+/-- A step of `ce_l3_without_A3M`, in every real inner-product space of velocities, with no A3-M
+with the fixed numbers: as `energies_and_variable_line`, with `boostVel` (mathematics, with
+`energies_every_direction` and `variable_every_direction`). -/
+theorem energies_and_variable_every_direction {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    (κ χ : ℝ) (hκ : 0 < κ) (hχ : χ ≠ 0) (h : ι → ℝ) (h' : ι' → ℝ)
+    (hE : ∑ i, h i = ∑ j, h' j) (w : ι → E) (w' : ι' → E)
+    (hw : ∀ i, κ * ‖w i‖ ^ 2 < 1) (hw' : ∀ j, κ * ‖w' j‖ ^ 2 < 1)
+    (E₀ : ι → ℝ) (E₀' : ι' → ℝ) (hfix : ∀ i, h i = E₀ i * gam κ ‖w i‖)
+    (hfix' : ∀ j, h' j = E₀' j * gam κ ‖w' j‖) (V : E) (hV : κ * ‖V‖ ^ 2 < 1) :
+    (∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i =
+        (gam κ ‖V‖ - 1) * ∑ i, h i - gam κ ‖V‖ * (κ * inner ℝ V (∑ i, h i • w i))) ∧
+    (∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j =
+        (gam κ ‖V‖ - 1) * ∑ j, h' j - gam κ ‖V‖ * (κ * inner ℝ V (∑ j, h' j • w' j))) ∧
+    (∑ i, h i • w i = 0 →
+      ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i =
+          (∑ i, h i) * (Real.exp (Real.log (gam κ ‖V‖)) - 1) ∧
+        (0 < ∑ i, h i → V ≠ 0 → 0 < ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i)) ∧
+    (∑ i, h i • w i = ∑ j, h' j • w' j →
+      (∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j =
+          (gam κ ‖V‖ - 1) * ∑ i, h i - gam κ ‖V‖ * (κ * inner ℝ V (∑ i, h i • w i))) ∧
+      ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ = ∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ ∧
+      ∑ i, (χ * (E₀ i * gam κ ‖boostVel κ V (w i)‖)) • boostVel κ V (w i) =
+        ∑ j, (χ * (E₀' j * gam κ ‖boostVel κ V (w' j)‖)) • boostVel κ V (w' j)) := by
+  have hκ0 : (0 : ℝ) ≤ κ := hκ.le
+  refine ⟨energies_every_direction hκ0 h E₀ w hw hfix V hV,
+    energies_every_direction hκ0 h' E₀' w' hw' hfix' V hV, fun hP0 => ?_, fun hPv => ⟨?_, ?_⟩⟩
+  · have e := energies_every_direction hκ0 h E₀ w hw hfix V hV
+    rw [hP0, inner_zero_right, mul_zero, mul_zero, sub_zero] at e
+    obtain ⟨hg, -, -⟩ := gamma_facts hV
+    refine ⟨by rw [e, Real.exp_log hg]; ring, fun hH hV0 => ?_⟩
+    rw [e]
+    have hn0 : ‖V‖ ≠ 0 := norm_ne_zero_iff.mpr hV0
+    exact mul_pos (by linarith [one_lt_gam hκ hV hn0]) hH
+  · rw [energies_every_direction hκ0 h' E₀' w' hw' hfix' V hV, ← hPv, ← hE]
+  · have hE' : ∑ i, E₀ i * gam κ ‖w i‖ = ∑ j, E₀' j * gam κ ‖w' j‖ := by
+      simp only [← hfix, ← hfix', hE]
+    have hP' : ∑ i, (χ * (E₀ i * gam κ ‖w i‖)) • w i =
+        ∑ j, (χ * (E₀' j * gam κ ‖w' j‖)) • w' j := by
+      simp only [← hfix, ← hfix', ← smul_smul, ← Finset.smul_sum, hPv]
+    exact variable_every_direction hκ0 χ E₀ E₀' w w' hw hw' hE' hP' hχ V hV
+
+/-- A step of `ce_l3_without_A3M`, on a line, with no A3-M: with the energy balance `hE`, the
+energies read at a nonzero relative velocity `V` below `C` minus the fixed numbers are the same
+before and after exactly when the bodies' momentum balance on `S`, `Σ h w = Σ h′ w′`, holds
+(mathematics, with `energies_line`). -/
+theorem energies_alike_iff_balance_line {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    (κ : ℝ) (hκ : 0 < κ) (h : ι → ℝ) (h' : ι' → ℝ)
+    (hE : ∑ i, h i = ∑ j, h' j) (w : ι → ℝ) (w' : ι' → ℝ)
+    (hw : ∀ i, κ * w i ^ 2 < 1) (hw' : ∀ j, κ * w' j ^ 2 < 1)
+    (E₀ : ι → ℝ) (E₀' : ι' → ℝ) (hfix : ∀ i, h i = E₀ i * gam κ (w i))
+    (hfix' : ∀ j, h' j = E₀' j * gam κ (w' j)) (V : ℝ) (hV : κ * V ^ 2 < 1) (hV0 : V ≠ 0) :
+    (∑ j, E₀' j * gam κ (velIn κ V (w' j)) - ∑ j, h' j =
+        ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i) ↔
+      ∑ i, h i * w i = ∑ j, h' j * w' j := by
+  rw [energies_line hκ h' E₀' w' hw' hfix' V hV, energies_line hκ h E₀ w hw hfix V hV, ← hE]
+  have hne : gam κ V * V * κ ≠ 0 := mul_ne_zero (mul_ne_zero (gam_pos hV).ne' hV0) hκ.ne'
+  constructor
+  · intro e
+    have e2 : gam κ V * V * κ * (∑ j, h' j * w' j) = gam κ V * V * κ * (∑ i, h i * w i) := by
+      linear_combination -e
+    exact (mul_left_cancel₀ hne e2).symm
+  · intro e
+    rw [e]
+
+/-- A step: `x/(1 + x)² < 1` for every `x ≥ 0` (mathematics; it gives a relative velocity below `C`
+along every direction in `energies_alike_iff_balance_every_direction`). -/
+theorem small_factor (x : ℝ) (hx : 0 ≤ x) : (1 / (1 + x)) ^ 2 * x < 1 := by
+  have h1 : 0 < (1 + x) ^ 2 := by positivity
+  rw [div_pow, one_pow, div_mul_eq_mul_div, one_mul, div_lt_one h1]
+  nlinarith
+
+/-- A step of `ce_l3_without_A3M`, in every real inner-product space of velocities, with no A3-M:
+with the energy balance `hE`, the energies read at every relative velocity below `C` in every
+direction minus the fixed numbers are the same before and after exactly when the bodies' momentum
+balance on `S`, `Σ h w = Σ h′ w′`, holds (mathematics, with `energies_every_direction`; the "only
+if" at `V = s·D`, `D = Σ h w − Σ h′ w′`, `s = 1/(1 + κ|D|²)`). -/
+theorem energies_alike_iff_balance_every_direction {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    (κ : ℝ) (hκ : 0 < κ) (h : ι → ℝ) (h' : ι' → ℝ)
+    (hE : ∑ i, h i = ∑ j, h' j) (w : ι → E) (w' : ι' → E)
+    (hw : ∀ i, κ * ‖w i‖ ^ 2 < 1) (hw' : ∀ j, κ * ‖w' j‖ ^ 2 < 1)
+    (E₀ : ι → ℝ) (E₀' : ι' → ℝ) (hfix : ∀ i, h i = E₀ i * gam κ ‖w i‖)
+    (hfix' : ∀ j, h' j = E₀' j * gam κ ‖w' j‖) :
+    (∀ V : E, κ * ‖V‖ ^ 2 < 1 →
+      ∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j =
+        ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i) ↔
+      ∑ i, h i • w i = ∑ j, h' j • w' j := by
+  have hκ0 : (0 : ℝ) ≤ κ := hκ.le
+  have key : ∀ V : E, κ * ‖V‖ ^ 2 < 1 →
+      (∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j) -
+        (∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i) =
+      gam κ ‖V‖ * κ * inner ℝ V (∑ i, h i • w i - ∑ j, h' j • w' j) := by
+    intro V hV
+    rw [energies_every_direction hκ0 h' E₀' w' hw' hfix' V hV,
+      energies_every_direction hκ0 h E₀ w hw hfix V hV, ← hE, inner_sub_right]
+    ring
+  constructor
+  · intro hall
+    set D := ∑ i, h i • w i - ∑ j, h' j • w' j with hD
+    set s : ℝ := 1 / (1 + κ * ‖D‖ ^ 2) with hs
+    have hx : 0 ≤ κ * ‖D‖ ^ 2 := by positivity
+    have hs0 : 0 < s := by rw [hs]; positivity
+    have hV : κ * ‖s • D‖ ^ 2 < 1 := by
+      have e : κ * ‖s • D‖ ^ 2 = s ^ 2 * (κ * ‖D‖ ^ 2) := by
+        rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+        ring
+      rw [e, hs]
+      exact small_factor _ hx
+    have e1 := key (s • D) hV
+    rw [hall (s • D) hV, sub_self] at e1
+    have hg := (gamma_facts (κ := κ) hV).1
+    have e2 : gam κ ‖s • D‖ * κ * (s * inner ℝ D D) = 0 := by
+      rw [← real_inner_smul_left]
+      exact e1.symm
+    rcases mul_eq_zero.mp e2 with h1 | h1
+    · exact absurd h1 (mul_ne_zero hg.ne' hκ.ne')
+    · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exact absurd h2 hs0.ne'
+      · have hD0 : D = 0 := inner_self_eq_zero.mp h2
+        rw [hD] at hD0
+        exact sub_eq_zero.mp hD0
+  · intro hP V hV
+    have e := key V hV
+    rw [hP, sub_self, inner_zero_right, mul_zero] at e
+    linarith
+
+/-- **CE-L3 without A3-M: (c) and the variable's conjuncts with no A3-M with the fixed numbers, and
+"before and after alike" exactly when the bodies' momentum balance on `S` holds** (CE_I M1.5;
+REV-11B, R11B-12).
+
+For any finite numbers of bodies before and after, every `κ > 0`, every unit `χ ≠ 0` and all fixed
+numbers `h`, `h′` with the energy balance `Σ h = Σ h′` kept on `S`, with each fixed number fixed in
+S's units (`h = E₀ γ(w)`), on a line and in every real inner-product space of velocities, for every
+velocities below `C` and every relative velocity `V` below `C`:
+* each side's energies read at `V` minus its fixed numbers are `(γ_V − 1)H − γ_V V κ Σ h w` (on a
+  line; `γ_V κ ⟪V, Σ h w⟫` in every direction), with no momentum hypothesis; where `Σ h w = 0` they
+  are `H(e^(ln γ_V) − 1)`, positive for `V ≠ 0` when `H > 0`;
+* "before and after alike" holds at a nonzero `V` on a line, and at every `V` in every direction,
+  exactly when `Σ h w = Σ h′ w′`, the bodies' momentum balance on `S`;
+* with `Σ h w = Σ h′ w′`, the variable keeps both balances at every `V`.
+
+It extends `fixed_number_balance_kept_iff_nothing_exchanged`: its conjuncts (c) (on a line and in
+every direction) and the variable's conjuncts stand there under A3-M with the fixed numbers and the
+momentum balance on `S`, which they use only at `V = 0`, for `Σ h w = Σ h′ w′`; here they stand
+with no A3-M, and with the equivalence. Those conjuncts are its instances.
+
+Hypotheses and labels: `κ` (C the unit of speed, registry 3.2); `χ` a unit (U-MOM); `h`, `h′` the
+object tested (comparison side), quantified and never assumed; `hE`: A3.1 kept on the platform `S`
+for the fixed numbers; `hfix`, `hfix'`: the fixed numbers fixed in S's units (a hypothesis; the
+energy `E₀ γ`: DERIVED in SR-1, `energy_function`); `Σ h w = Σ h′ w′`: the bodies' momentum
+balance on `S`, with `h` fixed in S's units the balance of `χ E₀ γ(w) w` (A3.4 on `S`; SR-1's
+momentum, A3-M as SR-1 carries it, at `V = 0` only); the energy `E₀ γ` read at `V` and the
+velocities read at `V` (`velIn`, `boostVel`): SA-5 (IMPORT reduced); the variable's momentum
+`χ E₀ γ(w′) w′`: SA-5 with A3-M as SR-1 carries it (IMPORT reduced; A3-M UNTRACED, gap D-2). No
+A3-M with the fixed numbers.
+
+Class: any finite numbers of bodies, all fixed numbers, all velocities and relative velocities
+below `C`, every direction, every real inner-product space, every unit. No hypothesis names a
+region named by `L`; there is no difference between inside and outside `L`. GENERAL under G3.
+Which of Einstein's objects it tests: his one fixed number for each body's energy. Gate: G1 (C-M),
+Document 3, circumstance (i), relative motion (CE_I M1.5); G2 not given by
+`fixed_number_balance_kept_iff_nothing_exchanged` (its (c) and the variable's conjuncts ask A3-M
+with the fixed numbers); G3 GENERAL; G4 pass; G5 pass (it answers no objection); G6 its conjuncts
+are at least as strong as (c) and the variable's conjuncts there, with no A3-M, and it adds the
+equivalence; G7 needed: without it the energy result rests in Lean on A3-M (UNTRACED), which it
+does not need; G8 N (with four steps and `small_factor`); G9 the physics proof of CE-L3
+(`CircumstancesCounterexamples.md`, second section): no new physics proof. -/
+theorem ce_l3_without_A3M {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    (κ χ : ℝ) (hκ : 0 < κ) (hχ : χ ≠ 0) (h : ι → ℝ) (h' : ι' → ℝ)
+    (hE : ∑ i, h i = ∑ j, h' j) :
+    -- (c) and the variable, with no A3-M: on a line
+    (∀ (w : ι → ℝ) (w' : ι' → ℝ) (E₀ : ι → ℝ) (E₀' : ι' → ℝ),
+      (∀ i, κ * w i ^ 2 < 1) → (∀ j, κ * w' j ^ 2 < 1) →
+      (∀ i, h i = E₀ i * gam κ (w i)) → (∀ j, h' j = E₀' j * gam κ (w' j)) →
+      ∀ V : ℝ, κ * V ^ 2 < 1 →
+        (∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i =
+            (gam κ V - 1) * ∑ i, h i - gam κ V * V * (κ * ∑ i, h i * w i)) ∧
+        (∑ j, E₀' j * gam κ (velIn κ V (w' j)) - ∑ j, h' j =
+            (gam κ V - 1) * ∑ j, h' j - gam κ V * V * (κ * ∑ j, h' j * w' j)) ∧
+        (∑ i, h i * w i = 0 →
+          ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i =
+              (∑ i, h i) * (Real.exp (Real.log (gam κ V)) - 1) ∧
+            (0 < ∑ i, h i → V ≠ 0 → 0 < ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i)) ∧
+        (V ≠ 0 → ((∑ j, E₀' j * gam κ (velIn κ V (w' j)) - ∑ j, h' j =
+            ∑ i, E₀ i * gam κ (velIn κ V (w i)) - ∑ i, h i) ↔
+          ∑ i, h i * w i = ∑ j, h' j * w' j)) ∧
+        (∑ i, h i * w i = ∑ j, h' j * w' j →
+          ∑ i, E₀ i * gam κ (velIn κ V (w i)) = ∑ j, E₀' j * gam κ (velIn κ V (w' j)) ∧
+          ∑ i, χ * (E₀ i * gam κ (velIn κ V (w i))) * velIn κ V (w i) =
+            ∑ j, χ * (E₀' j * gam κ (velIn κ V (w' j))) * velIn κ V (w' j))) ∧
+    -- (c) and the variable, with no A3-M: in every real inner-product space of velocities
+    (∀ (w : ι → E) (w' : ι' → E) (E₀ : ι → ℝ) (E₀' : ι' → ℝ),
+      (∀ i, κ * ‖w i‖ ^ 2 < 1) → (∀ j, κ * ‖w' j‖ ^ 2 < 1) →
+      (∀ i, h i = E₀ i * gam κ ‖w i‖) → (∀ j, h' j = E₀' j * gam κ ‖w' j‖) →
+      (∀ V : E, κ * ‖V‖ ^ 2 < 1 →
+          (∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i =
+              (gam κ ‖V‖ - 1) * ∑ i, h i - gam κ ‖V‖ * (κ * inner ℝ V (∑ i, h i • w i))) ∧
+          (∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j =
+              (gam κ ‖V‖ - 1) * ∑ j, h' j - gam κ ‖V‖ * (κ * inner ℝ V (∑ j, h' j • w' j))) ∧
+          (∑ i, h i • w i = 0 →
+            ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i =
+                (∑ i, h i) * (Real.exp (Real.log (gam κ ‖V‖)) - 1) ∧
+              (0 < ∑ i, h i → V ≠ 0 →
+                0 < ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i))) ∧
+        ((∀ V : E, κ * ‖V‖ ^ 2 < 1 →
+            ∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ - ∑ j, h' j =
+              ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ - ∑ i, h i) ↔
+          ∑ i, h i • w i = ∑ j, h' j • w' j) ∧
+        (∑ i, h i • w i = ∑ j, h' j • w' j → ∀ V : E, κ * ‖V‖ ^ 2 < 1 →
+          ∑ i, E₀ i * gam κ ‖boostVel κ V (w i)‖ = ∑ j, E₀' j * gam κ ‖boostVel κ V (w' j)‖ ∧
+          ∑ i, (χ * (E₀ i * gam κ ‖boostVel κ V (w i)‖)) • boostVel κ V (w i) =
+            ∑ j, (χ * (E₀' j * gam κ ‖boostVel κ V (w' j)‖)) • boostVel κ V (w' j))) := by
+  refine ⟨fun w w' E₀ E₀' hw hw' hfix hfix' V hV => ?_,
+    fun w w' E₀ E₀' hw hw' hfix hfix' => ⟨fun V hV => ?_, ?_, fun hPv V hV => ?_⟩⟩
+  · obtain ⟨b1, b2, b3, b4⟩ :=
+      energies_and_variable_line κ χ hκ hχ h h' hE w w' hw hw' E₀ E₀' hfix hfix' V hV
+    exact ⟨b1, b2, b3, fun hV0 => energies_alike_iff_balance_line κ hκ h h' hE w w' hw hw' E₀ E₀'
+      hfix hfix' V hV hV0, fun hPb => (b4 hPb).2⟩
+  · obtain ⟨b1, b2, b3, -⟩ :=
+      energies_and_variable_every_direction κ χ hκ hχ h h' hE w w' hw hw' E₀ E₀' hfix hfix' V hV
+    exact ⟨b1, b2, b3⟩
+  · exact energies_alike_iff_balance_every_direction κ hκ h h' hE w w' hw hw' E₀ E₀' hfix hfix'
+  · exact ((energies_and_variable_every_direction κ χ hκ hχ h h' hE w w' hw hw' E₀ E₀' hfix hfix'
+      V hV).2.2.2 hPv).2
+
 /-! ## 3. The axioms of every theorem -/
 
 #print axioms cycles_close_iff_ratio_const
@@ -1997,5 +2408,13 @@ theorem fixed_number_balance_kept_iff_nothing_exchanged {ι ι' : Type*} [Fintyp
 #print axioms exists_not_orthogonal
 #print axioms exists_separating
 #print axioms fixed_number_balance_kept_iff_nothing_exchanged
+#print axioms cycle_sign_every
+#print axioms light_cycles_suffice
+#print axioms energies_and_variable_line
+#print axioms energies_and_variable_every_direction
+#print axioms energies_alike_iff_balance_line
+#print axioms small_factor
+#print axioms energies_alike_iff_balance_every_direction
+#print axioms ce_l3_without_A3M
 
 end Proofs.General.CircumstancesCounterexamples

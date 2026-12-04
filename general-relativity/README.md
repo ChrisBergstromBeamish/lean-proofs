@@ -25,7 +25,7 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 3 December 2026
 
-Twenty-six Lean files written since version 1.0.0 of the first release, with 628 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
+Twenty-six Lean files written since version 1.0.0 of the first release, with 643 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.
 
 | Part | Lean | Theorems | Independent review |
 |---|---|---|---|
@@ -38,9 +38,9 @@ Twenty-six Lean files written since version 1.0.0 of the first release, with 628
 | The work step from the conservation laws; the bridge on the conservation laws and special relativity at a place; observers in any motion; linear and angular momentum | `Proofs/General/Motion.lean` | 14 | the three headlines: done (REV-10): GENERAL; agree after corrections, applied; the rest: to come |
 | The curvature between two places: the clock along every straightest path of the rulers | `Proofs/General/CurvatureAlongPaths.lean` | 6 | done (REV-10): GENERAL; agree after corrections, applied |
 | Conservation as a condition on the curvature, through every bounded region; the paths of free bodies and of light as the straightest paths of the metric the clock rate and the rulers make | `Proofs/General/FieldEquations.lean` | 31 | done (REV-10): GENERAL; agree after corrections, applied; the statement the corrections added: to come |
-| The circumstances in which one fixed number keeps the conservation laws: the f · dr requirement, for observers in any motion | `Proofs/General/Circumstances.lean` | 2 | to come |
-| The two counterexamples of the f · dr requirement: a force between places, and relative motion | `Proofs/General/CircumstancesCounterexamples.lean` | 37 | to come |
-| Changes act at once: the second circumstance in which one fixed number keeps the conservation laws | `Proofs/General/AtOnce.lean` | 25 | to come |
+| The circumstances in which one fixed number keeps the conservation laws: the f · dr requirement, for observers in any motion | `Proofs/General/Circumstances.lean` | 3 | done (REV-11B): GENERAL; agree after corrections, applied |
+| The two counterexamples of the f · dr requirement: a force between places, and relative motion | `Proofs/General/CircumstancesCounterexamples.lean` | 45 | done (REV-11B): GENERAL; agree after corrections, applied |
+| Changes act at once: the second circumstance in which one fixed number keeps the conservation laws | `Proofs/General/AtOnce.lean` | 31 | done (REV-11): GENERAL; agree after corrections, applied |
 | A general family with a force at every place, as the member of the classes | `Proofs/General/Members.lean` | 14 | done (REV-10): GENERAL; agree after corrections, applied; the statements the corrections added: to come |
 | General relativity's test passes for every metric (three continuous derivatives, symmetric, invertible, any open set) | `Proofs/BianchiGeneral.lean` | 86 | done (REV-7): GENERAL |
 | Conservation for any arrangement and every moment; one fixed number gives no force; the core of the amount of energy | `Proofs/ConservationGeneral.lean` | 15 | done (REV-7): GENERAL |

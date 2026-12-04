@@ -52,7 +52,9 @@ The author (3 December 2026, msg_1198): "Every lean proof must prove that it is 
   `−∇𝒰` (Corollary A1), so no body acts on another at all; without V0 that does not follow
   (CHECK-B2, correction 4).
 * **`delayed_law_breaks_momentum`, Theorem B′.** Its conjuncts (a) to (c), and (d), the widened form
-  whose instance is the split of `delayed_force_changes_momentum`.
+  whose hypotheses take the setting of the split of `delayed_force_changes_momentum` as an instance;
+  that theorem's evaluation of the two totals at a chosen arrangement, `(K(1 − q), 0)`, is not
+  given by (d).
 
 ## The class
 
@@ -278,7 +280,9 @@ at that moment divided by `C`; by continuity and distinct places it stays above 
 near every moment `T`, so (CL) at `T` and at the moments just after `T` fixes the place of `a` on a
 neighbourhood of `T`: the place of `a` is locally constant on ℝ, and ℝ is connected, so it is
 constant. No compact interval and no chain of steps are needed. Only one other part is used for each
-part.
+part: the statement asks (CL) and distinct places of every pair, and
+`circumstance_one_partner_no_motion` asks them of one other part for each part, a stronger
+statement of which this one is an instance.
 
 Class: GENERAL (every set of parts with more than one part, every space of places, every continuous
 motion); stronger than the target in its space of places (every metric space). Which of Einstein's
@@ -441,7 +445,11 @@ The setting: a history `H` and its extension `H′` by a change of body `k` (par
 do not jump), `𝒰′` is the derivative of `𝒰` there, `v` is the velocity list in `H`, `v + z` in `H′`
 for an outcome difference `z` of the change (zero off `K`), `F` is what acts on the parts in `H` and
 `F′ z` in `H′`. The rate of the amount of energy just after `T` is `mismatchPower` (L2,
-`energy_rate_eq_mismatch_power` with `s = Ici T`).
+`energy_rate_eq_mismatch_power` with `s = Ici T`). The statement itself holds no moment, no history
+and no window: it is linear algebra on the lists `F`, `F′ z`, `v`, `z`, the derivative `𝒰′` and the
+set `Z`. The moment `T`, the histories `H`, `H′` and the change enter only through how its
+hypotheses are read: `hvel` as the change of `k`'s parts, `hsame` as V0 just after `T`, `hE` as
+A3.1 just after `T` in both histories through L2.
 
 For every number `n` of parts, every real inner-product space `E`, every set `K` of parts, every set
 `Z` of outcome differences:
@@ -536,7 +544,12 @@ history `β` (α with the change of `l` at `T₀`), and `α_k(T)`, `β_k(T)`, ea
 change of body `k` (parts `K`) at `T` with outcome difference `z` in `Z`. Just after `T`: `vα`, `vβ`
 the velocity lists, `vα + z`, `vβ + z` in `α_k`, `β_k`; `Fα`, `Fβ`, `Fαk z`, `Fβk z` what acts;
 `𝒰′α`, `𝒰′β` the derivatives of `𝒰` at the arrangements of `α` and `β` at `T`. The four rates of the
-amount of energy are `mismatchPower` (L2, target 1, with `s = Ici T`).
+amount of energy are `mismatchPower` (L2, target 1, with `s = Ici T`). The statement itself holds no
+moment, no history and no window: it is linear algebra on the velocity lists, the lists of what
+acts, the derivatives `𝒰′α`, `𝒰′β` and the set `Z`. The moment `T` of the window, the four histories
+and Lemma W enter only through how its hypotheses are read (`hdelay` and `hothers` as Lemma W at
+that moment; the four rates zero as A3.1 through L2 at that moment);
+`delayed_law_leaves_no_potential_coupling` applies it at every moment of the window.
 
 For every number `n` of parts, every real inner-product space `E`, every set `K` and every set `Z`:
 * the identity, with no conservation hypothesis:
@@ -545,8 +558,8 @@ For every number `n` of parts, every real inner-product space `E`, every set `K`
   on `k`'s parts on their present velocities;
 * if the four rates are zero, `𝒰′β − 𝒰′α` vanishes on the span of `Z`;
 * the contrapositive (the general counterexample): if `(𝒰′β − 𝒰′α) z ≠ 0` for some `z` in `Z`, the
-  four rates are not all zero: the amount of energy is not the same at every moment in every history
-  of the comparison.
+  four rates are not all zero: in at least one of the four histories of the comparison the amount
+  of energy is not the same at every moment.
 
 Hypotheses and labels:
 * `hdelay`: for the parts of `k`, the velocities and what acts are the same in `α` and `β`, and what
@@ -556,10 +569,13 @@ Hypotheses and labels:
   at-once law it does not hold: what acts on `k`'s parts changes at `T₀` by exactly `δ_K`.
 * `hothers`: what acts on the parts outside `k` just after `T` is not changed by `k`'s change at `T`
   (the class 𝔇, Lemma W for that change).
-* `hZ`, the outcomes are changes of `k`'s parts: D7 with COL. One `Z` serves `α` and `β`: the
-  outcome set of a change of `k` is fixed by `k`'s own state, which is the same in both (the change
-  keeps the energy and the momentum of `k`'s parts, with special relativity at a place, SA-5:
-  CHECK-ATONCE correction 17).
+* `hZ`, the outcomes are changes of `k`'s parts: D7 with COL. One `Z` serves `α` and `β`: a
+  HYPOTHESIS on COL, that the outcomes of a change of `k` that can occur depend on nothing but
+  `k`'s own state, which is the same in `α` and `β` (Lemma W). Keeping the energy and the momentum
+  of `k`'s parts fixes from that state which outcomes are allowed, with special relativity at a
+  place (SA-5) for the velocities; that nothing else bears on them is the hypothesis (CHECK-ATONCE
+  correction 17; CHECK-B2 correction 2). Without it, `Z` is the set of the outcomes that can occur
+  in both, and the conclusion holds on its span.
 * the four rates zero (second and third conjuncts): A3.1 (DEFINITION) with H1, H2 and H5
   (HYPOTHESES) in the four histories.
 
@@ -1216,8 +1232,14 @@ the lemma `no_coupling_no_action`).
 
 For every number `n` of parts, every real inner-product space `E` and every `𝒰`:
 
-* **(i)** For all bodies `k ≠ l` (parts `K`, `L` (`L`: the set of the parts of `l`, not the length
-  L; there is no difference between inside and outside L)), a change of `l` at `T₀` with outcomes
+* **(i)** For every two sets of parts `K`, `L`, read as the parts of bodies `k ≠ l` (`L`: the
+  set of the parts of `l`, not the length L; there is no difference between inside and outside L).
+  The statement asks nothing of `K` and `L` and holds for every two sets. Where they share a part,
+  `hdelay` asks that part's entries of the velocity lists and what acts on it to be the same in `α`
+  and `β u` on the window, which no change of `l` with an outcome at that part gives when those
+  lists are read as the velocities of the motions; in the Lean they are data separate from `xα`,
+  `xβ u`.
+  A change of `l` at `T₀` with outcomes
   `Sl` (each `u` in `Sl` with its history `β u`), a window `(T₀, T₀ + τ)`, and at every moment `T`
   of it the outcomes `Zk u T` of a change of `k` that can occur both in `α` and in `β u` (histories
   `α_k`, `β_k`): if Theorem B's hypotheses hold at every moment of the window and the four rates are
@@ -1271,8 +1293,12 @@ Hypotheses and labels:
   in the physics proof).
 * the places do not jump and the outcome changes the velocities just after `T₀`: D7 with COL; the
   second derivative of `𝒰` at the arrangement of `T₀`: D2 (H2).
-* R (in (ii) only): HYPOTHESIS, UNTRACED; only a derivative of `Φ_a` at `(T₀, x_a(T₀))` is used (no
-  continuity in `T`; CHECK-B2 correction 3 says less is needed than the derivation wrote). Without
+* R (in (ii) only): HYPOTHESIS, UNTRACED. Its regularity here is a derivative of
+  `(T, y) ↦ Φ_a(T, y)` at `(T₀, x_a(T₀))`, jointly in the moment and the place, and nothing else.
+  That asks a derivative in `T` at `T₀`, which the corrected derivation does not ask (CHECK-B2
+  correction 3: `Φ_a` and `∂_yΦ_a` continuous in `(T, y)`, no derivative in `T`); neither
+  regularity contains the other. `noPotentialCoupling_ii_diffY` states (ii) under `DiffY`, which
+  each of the two gives (`diffY_of_joint`, `diffY_of_cont_partial`). Without
   R: (i) and the bodies' half of (iii) stand (no body acts on another through the potential energy);
   what acts among the parts of a body is not constrained.
 
@@ -1567,11 +1593,14 @@ Hypotheses and labels:
 * `hout`, the parts outside `l` have the same momenta in both on the window: Lemma W (D5 with U).
 * `hI` (in (d) only): the forces among the parts of `l` add to zero at every moment (the premise I
   of AT_ONCE_v0.5: UNTRACED).
-* in (b): `hΦ` R's first derivatives; the places do not jump and the outcome `u` changes the
+* in (b): `hΦ`, a derivative of `(T, y) ↦ Φ_a(T, y)` at `(T₀, x_a(T₀))`, jointly in the moment and
+  the place (a derivative in `T` included; `momentum_b_diffY` gives (b) under `DiffY`, with none);
+  the places do not jump and the outcome `u` changes the
   velocities: D7 with COL. In (c): `ρ_a ≠ 0`, mathematics.
 
 **Whether (d) contains the case of `delayed_force_changes_momentum`** (Damage.lean, a chosen
-arrangement; kept as it is): yes, as an instance of its contrapositive (`L`: the set of the parts of
+arrangement; kept as it is): its setting, yes, as an instance of the contrapositive of (d), with
+that theorem's evaluation as the input (`L`: the set of the parts of
 `l`, not the length L; there is no difference between inside and outside L). With `E = ℝ × ℝ`, `L`
 the halves of the body that comes apart, `Φ_a(T, y)` the pair force of that theorem from the other
 body at its place on the half at `y`, `I` the forces between the halves, and a moment of the window
@@ -1582,7 +1611,12 @@ by `(K (1 − q), 0)` (its `K` and `q`), with `q < 1` for `s ≠ 0`. So there th
 cannot all hold: with R, I, A4 and Lemma W, the total momentum is not the same at every moment. The
 case is not an instance of (a) to (c): with the halves at a common place `W_l` is empty
 (CHECK-ATONCE correction 6). A Lean check of the substitution would be a specific instance (a
-worked example) and is not written here.
+worked example) and is not written here. What (d) does not give is that evaluation: no statement of
+this file says when the two totals differ for a body whose parts start at a common place (there the
+criterion of (b) and (c), on the derivative just after the change, is silent: `W_l` is empty, and
+for equal parts moving apart oppositely the first derivative of the sum is zero). So that theorem is
+not an instance of (d); references that cite it for the general statement go to (d) with (b) and
+(c), and its evaluation at a chosen arrangement is a worked example.
 
 The converse, at once: under the at-once law the forces add to zero at every moment and the total
 momentum is the same at every moment (`forces_sum_zero`, `momentum_conserved`, on file; not
@@ -1591,10 +1625,12 @@ together with HOLD-P (his (8) and (8a) give the pattern of clocks and rulers mom
 own); not his test, his one fixed number, or a solution of his equations. Class: GENERAL with R
 (every `n`, every `L` (`L`: the set of the parts of `l`, not the length L; there is
 no difference between inside and outside L), every `Φ`, every history, every window); (c) for every
-set of nonzero factors. Gate: G1 R5, EP-9 (the momentum), Document 3 result 3; G2 with (d) it
-replaces the specific `delayed_force_changes_momentum` (gate point 9: references go here, then
-that theorem is scrubbed; the controller's steps); G3 GENERAL with R; G4 pass; G5 the split is an
-instance of (d), not of (a) to (c); G6 passes with (d); G7 needed (R5 links it); G8 N. -/
+set of nonzero factors. Gate: G1 R5, EP-9 (the momentum), Document 3 result 3; G2 with (d),
+references that cite the specific `delayed_force_changes_momentum` for the general statement go
+here (gate point 9; the controller's steps); its evaluation at a chosen arrangement is a
+worked example that (d) does not give; G3 GENERAL with R; G4 pass; G5 the split is an
+instance of (d), not of (a) to (c); G6 passes for the general statement, short of that theorem by
+its evaluation at a chosen arrangement; G7 needed (R5 links it); G8 N. -/
 theorem delayed_law_breaks_momentum {n : ℕ} :
     -- (a) on `W_l`, with R for everything that acts on the parts of `l`
     (∀ (L : Finset (Fin n)) (T₀ τ : ℝ) (Φ : Fin n → ℝ → E → E)
@@ -1734,6 +1770,503 @@ theorem delayed_law_breaks_momentum {n : ℕ} :
 
 end TheoremBprime
 
+/-! ## 10. Two stronger forms, added after the independent review (REV-11, R11-01 and R11-06)
+
+Added by LEAN-FIX-11 on 4 December 2026, after the existing declarations, so that the lines the
+documents link move as little as possible. No existing name and no existing statement is changed.
+Each new headline is stronger than the existing theorem it strengthens, and that theorem is
+its instance: an `example` after each checks it (an `example` is elaborated at every build and adds
+no name to the library).
+
+* `circumstance_one_partner_no_motion`: Theorem S with (CL), distinct places and the light-time
+  asked of one other part for each part, where `circumstance_implies_no_motion` asks them of every
+  pair.
+* `DiffY`, with the steps `diffY_of_joint`, `diffY_of_cont_partial` and `diffY_along`: the
+  regularity of R with no derivative in the moment. The joint derivative that Theorem B2 (ii) and
+  Theorem B′ (b) ask gives it, and so does the regularity of the corrected derivation (CHECK-B2,
+  correction 3); neither of those two contains the other.
+* `momentum_b_diffY` and `noPotentialCoupling_ii_diffY`: Theorem B′ (b) and Theorem B2 (ii) under
+  `DiffY`. -/
+
+section TheoremSOnePartner
+
+/-- **Theorem S with one partner for each part: no part moves** (`doc5\derive\ATONCE_GENERAL.md`
+section 3, Theorem S; REV-11, R11-01).
+
+For every type `ι` of parts, every metric space `P` of places (every real normed space is one),
+every `C > 0`, every motion `x` and every light-time `τ`: if the places are continuous and every
+part `a` has a partner `b`, a part at a place distinct from that of `a` at every moment, such that
+`τ_ab` is the light-time of D5 between them at every moment and (CL) holds for `a` and `b` at every
+moment, then `x a T₁ = x a T₂` for every part `a` and all moments `T₁`, `T₂`: no part moves. The
+partner may differ from part to part, and need not be mutual.
+
+Hypotheses and labels (no hypothesis of physics; no law of what acts and no conservation law is
+used):
+* `hC`, `C > 0`: the constant `C` named, its value not printed.
+* `hcont`, the places are continuous in `T` (D7, the places do not jump): DEFINITION.
+* `hpartner`, for every part `a` a part `b` with: `x_a(T) ≠ x_b(T)` at every moment (D1; it makes
+  `b` another part): DEFINITION; `τ_ab(T) > 0` and `C τ_ab(T) = |x_a(T) − x_b(T − τ_ab(T))|` at
+  every moment (D5's light-time): DEFINITION; and (CL) for `a` and `b`: at every moment `T`, both
+  are at their places of `T` at every moment `s` with `T − τ_ab(T) ≤ s ≤ T`, the antecedent of the
+  implication (the session's words, with his yes, msg_1249; this mathematical form is the
+  session's).
+
+Route: that of `circumstance_implies_no_motion`, whose argument uses one other part for each part.
+On (CL) the light-time at every moment is the distance at that moment divided by `C`; by continuity
+and distinct places it stays above a positive bound near every moment, so the place of `a` is
+locally constant on ℝ, and ℝ is connected.
+
+`circumstance_implies_no_motion` is its instance in which (CL), distinct places and the light-time
+are asked of every pair, any other part being a partner (checked by the `example` below). Class:
+GENERAL (every type of parts in which every part has a partner, every metric space of places, every
+continuous motion); stronger than `circumstance_implies_no_motion`. Which of Einstein's objects it
+tests: none; it is mathematics about the circumstance itself. It does not say that the conservation
+laws under a delay exclude motion ((B3) (c) of the derivation). Gate: G1 his implication of
+msg_1249 (Document 3, result 3, and CE-3; Document 5), at the strength its proof gives; G2
+`circumstance_implies_no_motion` does not give it (it asks more), and is its instance; G3 GENERAL;
+G4 pass (no place singled out); G5 pass (it answers no objection); G6 stronger than
+`circumstance_implies_no_motion`; G7 needed: without it the implication is proved only with (CL)
+asked of every pair, more than it needs; G8 N; G9 the physics proof of Theorem S (the derivation's
+section 3), whose argument already uses one other part for each part: no new physics proof. -/
+theorem circumstance_one_partner_no_motion {ι : Type*} {P : Type*} [MetricSpace P] (C : ℝ)
+    (hC : 0 < C) (x : ι → ℝ → P) (τ : ι → ι → ℝ → ℝ)
+    (hcont : ∀ a, Continuous (x a))
+    (hpartner : ∀ a : ι, ∃ b : ι, (∀ T, x a T ≠ x b T) ∧
+      (∀ T, 0 < τ a b T ∧ C * τ a b T = dist (x a T) (x b (T - τ a b T))) ∧
+      (∀ T, ∀ s : ℝ, T - τ a b T ≤ s → s ≤ T → x a s = x a T ∧ x b s = x b T)) :
+    ∀ (a : ι) (T₁ T₂ : ℝ), x a T₁ = x a T₂ := by
+  intro a
+  obtain ⟨b, hdist, hτ, hcirc⟩ := hpartner a
+  -- on (CL) the light-time at every moment is the distance at that moment divided by `C`
+  have hτeq : ∀ T, C * τ a b T = dist (x a T) (x b T) := by
+    intro T
+    obtain ⟨hpos, heq⟩ := hτ T
+    rw [heq, (hcirc T (T - τ a b T) le_rfl (by linarith)).2]
+  have hloc : IsLocallyConstant (x a) := by
+    rw [IsLocallyConstant.iff_eventually_eq]
+    intro T
+    set d := dist (x a T) (x b T) with hd
+    have hdpos : 0 < d := dist_pos.2 (hdist T)
+    have hcd : Continuous fun s => dist (x a s) (x b s) := (hcont a).dist (hcont b)
+    have hev1 : ∀ᶠ s in 𝓝 T, d / 2 < dist (x a s) (x b s) :=
+      continuousAt_const.eventually_lt hcd.continuousAt (by simp only [← hd]; linarith)
+    have hr : 0 < d / (2 * C) := by positivity
+    have hev2 : ∀ᶠ s in 𝓝 T, dist s T < d / (2 * C) := Metric.ball_mem_nhds T hr
+    filter_upwards [hev1, hev2] with s hs1 hs2
+    rw [Real.dist_eq] at hs2
+    have hτs : d / (2 * C) < τ a b s := by
+      rw [div_lt_iff₀ (by positivity)]
+      have := hτeq s
+      nlinarith
+    have hτT : d / (2 * C) < τ a b T := by
+      rw [div_lt_iff₀ (by positivity)]
+      have := hτeq T
+      nlinarith
+    rcases le_total T s with hTs | hsT
+    · have h1 : s - τ a b s ≤ T := by
+        have := (abs_lt.1 hs2).2
+        linarith
+      exact ((hcirc s T h1 hTs).1).symm
+    · have h1 : T - τ a b T ≤ s := by
+        have := (abs_lt.1 hs2).1
+        linarith
+      exact (hcirc T s h1 hsT).1
+  exact fun T₁ T₂ => hloc.apply_eq_of_preconnectedSpace T₁ T₂
+
+/-! `circumstance_implies_no_motion`, word for word, as the instance of
+`circumstance_one_partner_no_motion` in which any other part is a partner. The check is elaborated
+at every build and adds no name to the library. -/
+
+example {ι : Type*} {P : Type*} [MetricSpace P] (C : ℝ)
+    (hC : 0 < C) (x : ι → ℝ → P) (τ : ι → ι → ℝ → ℝ)
+    (hcont : ∀ a, Continuous (x a))
+    (hdist : ∀ a b, a ≠ b → ∀ T, x a T ≠ x b T)
+    (hother : ∀ a : ι, ∃ b : ι, b ≠ a)
+    (hτ : ∀ (a b : ι) (T : ℝ), a ≠ b →
+      0 < τ a b T ∧ C * τ a b T = dist (x a T) (x b (T - τ a b T)))
+    (hcirc : ∀ (a b : ι) (T : ℝ), a ≠ b → ∀ s : ℝ, T - τ a b T ≤ s → s ≤ T →
+      x a s = x a T ∧ x b s = x b T) :
+    ∀ (a : ι) (T₁ T₂ : ℝ), x a T₁ = x a T₂ :=
+  circumstance_one_partner_no_motion C hC x τ hcont fun a => by
+    obtain ⟨b, hba⟩ := hother a
+    have hab : a ≠ b := fun h => hba h.symm
+    exact ⟨b, hdist a b hab, fun T => hτ a b T hab, fun T => hcirc a b T hab⟩
+
+end TheoremSOnePartner
+
+section Regularity
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- **`DiffY`: the regularity of R with no derivative in the moment** (REV-11, R11-06).
+A definition.
+
+`DiffY Φ D T₀ x₀`: the map `(T, y, y′) ↦ Φ(T, y′) − Φ(T, y)`, what acts at a place `y′` minus what
+acts at a place `y` at the same moment `T`, has at `(T₀, x₀, x₀)` the derivative
+`(t, h, h′) ↦ D(h′ − h)`. In words: near `(T₀, x₀)` that difference is `D(y′ − y)` plus a remainder
+whose ratio to `|T − T₀| + ‖y − x₀‖ + ‖y′ − x₀‖` tends to zero (the definition of a derivative; an
+exact statement). No derivative of `Φ` in the moment is asked: `Φ` may have a kink in `T` at `T₀`.
+Under the premise under test a change of another body at `T₀ − τ` enters what the delayed law gives
+a part at `T₀`, so what acts on that part can have such a kink under a law of the delayed class; the
+joint derivative that Theorem B2 (ii) and Theorem B′ (b) ask excludes those laws, and `DiffY` does
+not. Both that joint derivative (`diffY_of_joint`) and the regularity of the corrected derivation
+(`diffY_of_cont_partial`; CHECK-B2, correction 3) give `DiffY`. Where it is asked, it is R's
+regularity: HYPOTHESIS, UNTRACED with R. -/
+def DiffY (Φ : ℝ → E → E) (D : E →L[ℝ] E) (T₀ : ℝ) (x₀ : E) : Prop :=
+  HasFDerivAt (fun p : ℝ × E × E => Φ p.1 p.2.2 - Φ p.1 p.2.1)
+    (D.comp ((ContinuousLinearMap.snd ℝ E E - ContinuousLinearMap.fst ℝ E E).comp
+      (ContinuousLinearMap.snd ℝ ℝ (E × E)))) (T₀, x₀, x₀)
+
+/-- A step: a derivative `DΦ` of `(T, y) ↦ Φ(T, y)` at `(T₀, x₀)`, jointly in the moment and the
+place (the regularity `hΦ` of Theorem B2 (ii) and of Theorem B′ (b)), gives `DiffY` with
+`D h = DΦ(0, h)` (mathematics: the derivative of a composition). -/
+theorem diffY_of_joint (Φ : ℝ → E → E) (DΦ : (ℝ × E) →L[ℝ] E) (T₀ : ℝ) (x₀ : E)
+    (h : HasFDerivAt (fun r : ℝ × E => Φ r.1 r.2) DΦ (T₀, x₀)) :
+    DiffY Φ (DΦ.comp (ContinuousLinearMap.inr ℝ ℝ E)) T₀ x₀ := by
+  have hA : HasFDerivAt (fun p : ℝ × E × E => (p.1, p.2.2))
+      ((ContinuousLinearMap.fst ℝ ℝ (E × E)).prod
+        ((ContinuousLinearMap.snd ℝ E E).comp (ContinuousLinearMap.snd ℝ ℝ (E × E))))
+      (T₀, x₀, x₀) :=
+    hasFDerivAt_fst.prodMk hasFDerivAt_snd.snd
+  have hB : HasFDerivAt (fun p : ℝ × E × E => (p.1, p.2.1))
+      ((ContinuousLinearMap.fst ℝ ℝ (E × E)).prod
+        ((ContinuousLinearMap.fst ℝ E E).comp (ContinuousLinearMap.snd ℝ ℝ (E × E))))
+      (T₀, x₀, x₀) :=
+    hasFDerivAt_fst.prodMk hasFDerivAt_snd.fst
+  have h2 := h.comp (g := fun r : ℝ × E => Φ r.1 r.2) (T₀, x₀, x₀) hA
+  have h1 := h.comp (g := fun r : ℝ × E => Φ r.1 r.2) (T₀, x₀, x₀) hB
+  unfold DiffY
+  refine (h2.sub h1).congr_fderiv (ContinuousLinearMap.ext fun p => ?_)
+  simp only [sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+    ContinuousLinearMap.inr_apply]
+  rw [← map_sub]
+  congr 1
+  ext <;> simp
+
+/-- A step: the regularity of the corrected derivation (CHECK-B2, correction 3) gives `DiffY`, with
+less asked than it writes: a derivative `D′(T, y)` of `Φ(T, ·)` in the place at every `(T, y)` near
+`(T₀, x₀)`, continuous at `(T₀, x₀)` in the moment and the place; no derivative in `T`, and no
+continuity of `Φ` itself (mathematics: the mean-value inequality in the place, at each moment). -/
+theorem diffY_of_cont_partial (Φ : ℝ → E → E) (D' : ℝ → E → E →L[ℝ] E) (T₀ : ℝ) (x₀ : E)
+    (hD : ∀ᶠ r : ℝ × E in 𝓝 (T₀, x₀), HasFDerivAt (Φ r.1) (D' r.1 r.2) r.2)
+    (hc : ContinuousAt (fun r : ℝ × E => D' r.1 r.2) (T₀, x₀)) :
+    DiffY Φ (D' T₀ x₀) T₀ x₀ := by
+  unfold DiffY
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
+  intro ε hε
+  -- near `(T₀, x₀)`: a derivative in the place, within `ε / 2` of `D′(T₀, x₀)`
+  have hev : ∀ᶠ r : ℝ × E in 𝓝 (T₀, x₀),
+      HasFDerivAt (Φ r.1) (D' r.1 r.2) r.2 ∧ ‖D' r.1 r.2 - D' T₀ x₀‖ < ε / 2 := by
+    refine hD.and ?_
+    have h2 := (Metric.tendsto_nhds.1 hc.tendsto) (ε / 2) (by positivity)
+    simpa [dist_eq_norm] using h2
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 hev
+  filter_upwards [Metric.ball_mem_nhds (0 : ℝ × E × E) hδ] with h hh
+  have hnorm : ‖h‖ < δ := by simpa using hh
+  have hsub : ∀ z ∈ Metric.ball x₀ δ,
+      HasFDerivAt (Φ (T₀ + h.1)) (D' (T₀ + h.1) z) z ∧
+        ‖D' (T₀ + h.1) z - D' T₀ x₀‖ < ε / 2 := by
+    intro z hz
+    have hmem : ((T₀ + h.1, z) : ℝ × E) ∈ Metric.ball (T₀, x₀) δ := by
+      rw [Metric.mem_ball, Prod.dist_eq]
+      refine max_lt ?_ hz
+      rw [Real.dist_eq, add_sub_cancel_left]
+      exact lt_of_le_of_lt (norm_fst_le h) hnorm
+    exact hball (T₀ + h.1, z) hmem
+  have h21 : ‖h.2.1‖ ≤ ‖h‖ := (norm_fst_le h.2).trans (norm_snd_le h)
+  have h22 : ‖h.2.2‖ ≤ ‖h‖ := (norm_snd_le h.2).trans (norm_snd_le h)
+  have hy : x₀ + h.2.1 ∈ Metric.ball x₀ δ := by
+    rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+    exact lt_of_le_of_lt h21 hnorm
+  have hy' : x₀ + h.2.2 ∈ Metric.ball x₀ δ := by
+    rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+    exact lt_of_le_of_lt h22 hnorm
+  have hmv := (convex_ball x₀ δ).norm_image_sub_le_of_norm_hasFDerivWithin_le'
+    (f := Φ (T₀ + h.1)) (f' := D' (T₀ + h.1)) (φ := D' T₀ x₀) (C := ε / 2)
+    (fun z hz => (hsub z hz).1.hasFDerivWithinAt) (fun z hz => (hsub z hz).2.le) hy hy'
+  rw [add_sub_add_left_eq_sub] at hmv
+  have hle : ‖h.2.2 - h.2.1‖ ≤ 2 * ‖h‖ := by
+    calc ‖h.2.2 - h.2.1‖ ≤ ‖h.2.2‖ + ‖h.2.1‖ := norm_sub_le _ _
+      _ ≤ 2 * ‖h‖ := by linarith
+  have key : ‖Φ (T₀ + h.1) (x₀ + h.2.2) - Φ (T₀ + h.1) (x₀ + h.2.1) - D' T₀ x₀ (h.2.2 - h.2.1)‖
+      ≤ ε * ‖h‖ := by
+    calc _ ≤ ε / 2 * ‖h.2.2 - h.2.1‖ := hmv
+      _ ≤ ε / 2 * (2 * ‖h‖) := by gcongr
+      _ = ε * ‖h‖ := by ring
+  simpa using key
+
+/-- A step: along two motions `x^α`, `x^β` at the same place at `T₀`, with one-sided velocities
+`vα`, `vβ` just after `T₀`, `T ↦ Φ(T, x^β(T)) − Φ(T, x^α(T))` has, just after `T₀`, the one-sided
+derivative `D(vβ − vα)` (mathematics: the derivative of a composition, through `DiffY`). -/
+theorem diffY_along (Φ : ℝ → E → E) (D : E →L[ℝ] E) (T₀ : ℝ) (xα xβ : ℝ → E) (vα vβ : E)
+    (hD : DiffY Φ D T₀ (xα T₀)) (hplace : xβ T₀ = xα T₀)
+    (hα : HasDerivWithinAt xα vα (Set.Ici T₀) T₀) (hβ : HasDerivWithinAt xβ vβ (Set.Ici T₀) T₀) :
+    HasDerivWithinAt (fun T => Φ T (xβ T) - Φ T (xα T)) (D (vβ - vα)) (Set.Ici T₀) T₀ := by
+  have hγ : HasDerivWithinAt (fun T => (T, xα T, xβ T)) ((1 : ℝ), vα, vβ) (Set.Ici T₀) T₀ :=
+    (hasDerivWithinAt_id T₀ _).prodMk (hα.prodMk hβ)
+  have hD' : HasFDerivAt (fun p : ℝ × E × E => Φ p.1 p.2.2 - Φ p.1 p.2.1)
+      (D.comp ((ContinuousLinearMap.snd ℝ E E - ContinuousLinearMap.fst ℝ E E).comp
+        (ContinuousLinearMap.snd ℝ ℝ (E × E)))) (T₀, xα T₀, xβ T₀) := by
+    rw [hplace]
+    exact hD
+  have h : HasDerivWithinAt (fun T => Φ T (xβ T) - Φ T (xα T))
+      ((D.comp ((ContinuousLinearMap.snd ℝ E E - ContinuousLinearMap.fst ℝ E E).comp
+        (ContinuousLinearMap.snd ℝ ℝ (E × E)))) ((1 : ℝ), vα, vβ)) (Set.Ici T₀) T₀ :=
+    hD'.comp_hasDerivWithinAt (l := fun p : ℝ × E × E => Φ p.1 p.2.2 - Φ p.1 p.2.1) T₀ hγ
+  simpa using h
+
+/-- **Theorem B′ (b) under `DiffY`: the derivative just after the change, with no derivative in
+the moment asked** (`doc5\derive\ATONCE_GENERAL.md` section 3, Theorem B′; REV-11, R11-06).
+
+For every number `n` of parts, every real normed space `E` of places, every set `L` of parts (`L`:
+the set of the parts of body `l`, not the length L; there is no difference between inside and
+outside L), every `Φ` and every list `D` of continuous linear maps: with the hypotheses of conjunct
+(b) of `delayed_law_breaks_momentum` (R on the window, A4, the total momentum the same at every
+moment in `α` and in `β`, the histories the same at a moment before the change, the parts outside
+`l` with the same momenta in both on the window, the places equal at `T₀`, and the one-sided
+velocities `v₀` in `α` and `v₀ + u` in `β` just after `T₀`), and with `DiffY (Φ a) (D a) T₀
+(x^α_a(T₀))` for every part `a` of `l` in the place of the joint derivative:
+`Σ_{a∈L} D_a(u_a) = 0`.
+
+Hypotheses and labels (as in (b)):
+* `hτ`, the window has positive length.
+* `hR`, R: `F_a(T) = Φ_a(T, x_a(T))` with the same `Φ_a` in `α` and `β`: HYPOTHESIS, UNTRACED (its
+  inputs, the other parts' histories up to the light-times, are histories before `T₀` on the
+  window: the class 𝔇, the premise under test).
+* `hp`, `dp_a/dT = F_a` on the window: A4 (IMPORT).
+* `hPα`, `hPβ`, the total momentum the same at every moment in each history: A3.4's conservation
+  clause (DEFINITION) with HOLD-P (HYPOTHESIS; the session's form; hint msg_611, conditional), H5
+  and COL.
+* `hbefore`, the histories the same at a moment before the change: D7 (DEFINITION).
+* `hout`, the parts outside `l` with the same momenta in both on the window: Lemma W (D5 with U).
+* `hΦ`, `DiffY`: R's regularity, with no derivative in the moment (HYPOTHESIS, UNTRACED with R).
+* `hplace`, `hxα`, `hxβ`, the places do not jump and the outcome `u` changes the velocities: D7
+  with COL.
+
+Conjunct (b) of `delayed_law_breaks_momentum` is its instance through `diffY_of_joint`, with
+`D_a h = DΦ_a(0, h)` (checked by the `example` below). Class: GENERAL with R (every `n`, every `L`
+(`L`: the set of the parts of `l`, not the length L; there is no difference between inside and
+outside L), every `Φ`, every history, every window). Which of Einstein's objects it tests: the
+premise of a front at the speed of light, together with HOLD-P; not his test, his one fixed number
+or a solution of his equations. Gate: G1 R5, EP-9 (the momentum), Document 3 result 3, as Theorem
+B′ (b); G2 (b)
+does not give it (it asks a derivative in `T`), and is its instance; G3 GENERAL with R; G4 pass;
+G5 pass (it answers no objection); G6 stronger than (b), and it covers the regularity of the
+corrected derivation (`diffY_of_cont_partial`); G7 needed: without it (b) is proved only for laws
+with a derivative in the moment at `T₀`, not under the derivation's regularity; G8 N; G9 the
+physics proof of Theorem B′ (the derivation's section 3, with CHECK-B2 correction 3): no new physics
+proof. -/
+theorem momentum_b_diffY {n : ℕ} (L : Finset (Fin n)) (T₀ τ : ℝ)
+    (Φ : Fin n → ℝ → E → E) (D : Fin n → E →L[ℝ] E)
+    (xα xβ pα pβ Fα Fβ : Fin n → ℝ → E) (v₀ u : Fin n → E) (hτ : 0 < τ)
+    (hR : ∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ a ∈ L, Fα a T = Φ a T (xα a T) ∧ Fβ a T = Φ a T (xβ a T))
+    (hp : ∀ a, ∀ T ∈ Set.Ioo T₀ (T₀ + τ),
+      HasDerivAt (pα a) (Fα a T) T ∧ HasDerivAt (pβ a) (Fβ a T) T)
+    (hPα : ∀ T T' : ℝ, ∑ a, pα a T = ∑ a, pα a T')
+    (hPβ : ∀ T T' : ℝ, ∑ a, pβ a T = ∑ a, pβ a T')
+    (hbefore : ∃ T₁, ∀ a, pβ a T₁ = pα a T₁)
+    (hout : ∀ a ∉ L, ∀ T ∈ Set.Ioo T₀ (T₀ + τ), pβ a T = pα a T)
+    (hΦ : ∀ a ∈ L, DiffY (Φ a) (D a) T₀ (xα a T₀))
+    (hplace : ∀ a, xβ a T₀ = xα a T₀)
+    (hxα : ∀ a, HasDerivWithinAt (xα a) (v₀ a) (Set.Ici T₀) T₀)
+    (hxβ : ∀ a, HasDerivWithinAt (xβ a) (v₀ a + u a) (Set.Ici T₀) T₀) :
+    ∑ a ∈ L, D a (u a) = 0 := by
+  have hW := (delayed_law_breaks_momentum (E := E) (n := n)).1 L T₀ τ Φ xα xβ pα pβ Fα Fβ hR hp
+    hPα hPβ hbefore hout
+  have hterm : ∀ a ∈ L, HasDerivWithinAt (fun T => Φ a T (xβ a T) - Φ a T (xα a T))
+      (D a (u a)) (Set.Ici T₀) T₀ := by
+    intro a haL
+    have h := diffY_along (Φ a) (D a) T₀ (xα a) (xβ a) (v₀ a) (v₀ a + u a) (hΦ a haL) (hplace a)
+      (hxα a) (hxβ a)
+    rwa [add_sub_cancel_left] at h
+  have hsum := HasDerivWithinAt.sum (u := L) hterm
+  have hsum' : HasDerivWithinAt (fun T => ∑ a ∈ L, (Φ a T (xβ a T) - Φ a T (xα a T)))
+      (∑ a ∈ L, D a (u a)) (Set.Ici T₀) T₀ := by
+    convert hsum using 1
+    funext s
+    simp [Finset.sum_apply]
+  exact rightDeriv_eq_zero_of_vanish hτ hsum' (by simp [hplace]) hW
+
+/-! Conjunct (b) of `delayed_law_breaks_momentum`, word for word (its type, taken from the library),
+as the instance of `momentum_b_diffY` through `diffY_of_joint`. The check is elaborated at every
+build and adds no name to the library. -/
+
+example {n : ℕ} : type_of% (delayed_law_breaks_momentum (E := E) (n := n)).2.1 := by
+  intro L T₀ τ Φ DΦ xα xβ pα pβ Fα Fβ v₀ u hτ hR hp hPα hPβ hbefore hout hΦ hplace hxα hxβ
+  simpa using momentum_b_diffY L T₀ τ Φ (fun a => (DΦ a).comp (ContinuousLinearMap.inr ℝ ℝ E))
+    xα xβ pα pβ Fα Fβ v₀ u hτ hR hp hPα hPβ hbefore hout
+    (fun a ha => diffY_of_joint (Φ a) (DΦ a) T₀ (xα a T₀) (hΦ a ha)) hplace hxα hxβ
+
+end Regularity
+
+section RegularityInner
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **Theorem B2 (ii) under `DiffY`: among the parts of a body, with R, with no derivative in the
+moment asked** (`doc5\derive\ATONCE_GENERAL.md` section 3, Theorem B2 (ii), with the corrections of
+CHECK-B2; REV-11, R11-06).
+
+The statement of (ii) of `delayed_law_leaves_no_potential_coupling`, word for word, but for the
+regularity of R: in the place of a derivative `DΦ_a` of `(T, y) ↦ Φ_a(T, y)` at `(T₀, x_a(T₀))`,
+jointly in the moment and the place, it asks `DiffY (Φ a) (D a) T₀ (x^α_a(T₀))` for every part `a`
+of `l` (`L`: the set of the parts of `l`, not the length L; there is no difference between inside
+and outside L), and `DΦ_a(0, u_a)` becomes `D_a(u_a)`. For every number `n` of parts, every real
+inner-product space `E` and every `𝒰`: for every part `a` of `l`, every list `u` in the span of
+`Sl` and every direction `q`, `⟪q, D_a u_a⟫ + D²𝒰(x(T₀))(u, Pi.single a q) = 0`, and so
+`H_ab = D²𝒰(x(T₀))(Pi.single b p, Pi.single a q) = 0` for every two distinct parts `a`, `b` of `l`.
+Proof: as (ii), with `diffY_along` for the one-sided derivative at `T₀`.
+
+Hypotheses and labels (as in (ii)):
+* the delayed class (the premise under test, general relativity's, in words: a change of `l` acts
+  on the other parts only after the light-time), through Lemma W: the same `Φ_a` in `α` and `β u` (R
+  with 𝔇: its inputs are histories before `T₀`) and, for the second change of `l` at `T`, what acts
+  just after `T` unchanged (`hsame`: for `l`'s parts R gives V0, for the other parts 𝔇 gives it).
+* the rates zero: A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints RL-586,
+  msg_611), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED).
+* the outcome sets and their spans: COL with H4, full spans (HYPOTHESIS): the span of `Sl` holds
+  every list on `L` (`L`: the set of the parts of `l`, not the length L; there is
+  no difference between inside and outside L); at every moment of the window, the spans of the
+  outcomes of `l`'s second change in `α` and in each `β u` hold every list on `L`.
+* the places do not jump and the outcome changes the velocities just after `T₀`: D7 with COL; the
+  second derivative of `𝒰` at the arrangement of `T₀`: D2 (H2).
+* R: HYPOTHESIS, UNTRACED; its regularity `DiffY`, with no derivative in the moment (HYPOTHESIS,
+  UNTRACED with R).
+
+(ii) of `delayed_law_leaves_no_potential_coupling` is its instance through `diffY_of_joint`, with
+`D_a h = DΦ_a(0, h)` (checked by the `example` below). Without H1 none of this follows. Class:
+GENERAL (every `n`, every `L` (`L`: the set of the parts of `l`, not the length L; there is
+no difference between inside and outside L), every delayed law with R, every history, every
+window, every outcome set with the stated spans). Which of Einstein's objects it tests: the premise
+of a front at the speed of light, together with H1; no solution of his equations. Gate: G1
+Document 3 result 3 and CE-3, as Theorem B2 (ii); G2 (ii) does not give it (it asks a derivative
+in `T`), and is its instance; G3 GENERAL; G4 pass; G5 pass (it answers no objection); G6 stronger
+than (ii), and it covers the regularity of the corrected derivation (`diffY_of_cont_partial`): at
+least as strong as the derivation in its regularity; G7 needed: without it (ii) is proved only for
+laws with a derivative in the moment at `T₀`, not under the derivation's regularity, which holds
+laws of the delayed class with a kink in `T` at `T₀`; G8 N; G9 the physics proof of Theorem B2 (the
+derivation's section 3, with CHECK-B2 correction 3): no new physics proof. -/
+theorem noPotentialCoupling_ii_diffY {n : ℕ} (𝒰 : (Fin n → E) → ℝ) :
+    (∀ (L : Finset (Fin n)) (T₀ τ : ℝ) (xα : ℝ → Fin n → E) (v₀ : Fin n → E)
+      (Sl : Set (Fin n → E)) (xβ : (Fin n → E) → ℝ → Fin n → E)
+      (Zα : ℝ → Set (Fin n → E)) (Zβ : (Fin n → E) → ℝ → Set (Fin n → E))
+      (vα : ℝ → Fin n → E) (vβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fα : ℝ → Fin n → E) (Fβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fα' : ℝ → (Fin n → E) → Fin n → E) (Fβ' : (Fin n → E) → ℝ → (Fin n → E) → Fin n → E)
+      (Φ : Fin n → ℝ → E → E) (D : Fin n → E →L[ℝ] E),
+      0 < τ →
+      DifferentiableAt ℝ (fderiv ℝ 𝒰) (xα T₀) →
+      HasDerivWithinAt xα v₀ (Set.Ici T₀) T₀ →
+      (∀ u ∈ Sl, (∀ c ∉ L, u c = 0) ∧
+        xβ u T₀ = xα T₀ ∧ HasDerivWithinAt (xβ u) (v₀ + u) (Set.Ici T₀) T₀) →
+      (∀ u : Fin n → E, (∀ c ∉ L, u c = 0) → u ∈ Submodule.span ℝ Sl) →
+      (∀ a ∈ L, DiffY (Φ a) (D a) T₀ (xα T₀ a)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ a ∈ L, Fα T a = Φ a T (xα T a) ∧
+        ∀ u ∈ Sl, Fβ u T a = Φ a T (xβ u T a)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), (∀ z ∈ Zα T, ∀ c ∉ L, z c = 0) ∧
+        ∀ u ∈ Sl, ∀ z ∈ Zβ u T, ∀ c ∉ L, z c = 0) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ z : Fin n → E, (∀ c ∉ L, z c = 0) →
+        z ∈ Submodule.span ℝ (Zα T) ∧ ∀ u ∈ Sl, z ∈ Submodule.span ℝ (Zβ u T)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), (∀ z ∈ Zα T, Fα' T z = Fα T) ∧
+        ∀ u ∈ Sl, ∀ z ∈ Zβ u T, Fβ' u T z = Fβ u T) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ),
+        mismatchPower (Fα T) (fderiv ℝ 𝒰 (xα T)) (vα T) = 0 ∧
+        (∀ z ∈ Zα T, mismatchPower (Fα' T z) (fderiv ℝ 𝒰 (xα T)) (vα T + z) = 0) ∧
+        ∀ u ∈ Sl, mismatchPower (Fβ u T) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T) = 0 ∧
+          ∀ z ∈ Zβ u T, mismatchPower (Fβ' u T z) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T + z) = 0) →
+      (∀ a ∈ L, ∀ u ∈ Submodule.span ℝ Sl, ∀ q : E,
+        inner ℝ q (D a (u a)) + fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a q) = 0) ∧
+      ∀ a ∈ L, ∀ b ∈ L, a ≠ b → ∀ p q : E,
+        fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) (Pi.single b p) (Pi.single a q) = 0) := by
+  intro L T₀ τ xα v₀ Sl xβ Zα Zβ vα vβ Fα Fβ Fα' Fβ' Φ D hτ hU2 hxα hβ hspanL hΦ hR hZ
+    hspanZ hsame hE
+  have hidSl : ∀ a ∈ L, ∀ u ∈ Sl, ∀ q : E,
+      inner ℝ q (D a (u a)) + fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a q) = 0 := by
+    intro a ha u hu q
+    -- Theorem A for body `l` at every moment of the window, in `α` and in `β`
+    have hA : ∀ T ∈ Set.Ioo T₀ (T₀ + τ),
+        inner ℝ q (Φ a T (xα T a)) = -fderiv ℝ 𝒰 (xα T) (Pi.single a q) ∧
+        inner ℝ q (Φ a T (xβ u T a)) = -fderiv ℝ 𝒰 (xβ u T) (Pi.single a q) := by
+      intro T hT
+      have h2α := at_once_from_energy L (Fα T) (Fα' T) (vα T) (fderiv ℝ 𝒰 (xα T))
+        (Zα T) (hZ T hT).1 (hsame T hT).1 ⟨(hE T hT).1, (hE T hT).2.1⟩
+      have h2β := at_once_from_energy L (Fβ u T) (Fβ' u T) (vβ u T)
+        (fderiv ℝ 𝒰 (xβ u T)) (Zβ u T) ((hZ T hT).2 u hu) ((hsame T hT).2 u hu)
+        ⟨((hE T hT).2.2 u hu).1, ((hE T hT).2.2 u hu).2⟩
+      have hα := (h2α.2 (fun z hz => (hspanZ T hT z hz).1)).1 a ha q
+      have hβ' := (h2β.2 (fun z hz => (hspanZ T hT z hz).2 u hu)).1 a ha q
+      rw [(hR T hT a ha).1, real_inner_comm] at hα
+      rw [(hR T hT a ha).2 u hu, real_inner_comm] at hβ'
+      exact ⟨hα, hβ'⟩
+    -- the one-sided derivative at the change
+    have hplace : xβ u T₀ = xα T₀ := (hβ u hu).2.1
+    have hxa : HasDerivWithinAt (fun T => xα T a) (v₀ a) (Set.Ici T₀) T₀ :=
+      hasDerivWithinAt_pi.1 hxα a
+    have hxb : HasDerivWithinAt (fun T => xβ u T a) (v₀ a + u a) (Set.Ici T₀) T₀ :=
+      hasDerivWithinAt_pi.1 (hβ u hu).2.2 a
+    have hdiff : HasDerivWithinAt (fun T => Φ a T (xβ u T a) - Φ a T (xα T a))
+        (D a (u a)) (Set.Ici T₀) T₀ := by
+      have h := diffY_along (Φ a) (D a) T₀ (fun T => xα T a) (fun T => xβ u T a) (v₀ a)
+        (v₀ a + u a) (hΦ a ha) (congrFun hplace a) hxa hxb
+      rwa [add_sub_cancel_left] at h
+    have hinner : HasDerivWithinAt (fun T => inner ℝ q (Φ a T (xβ u T a) - Φ a T (xα T a)))
+        (inner ℝ q (D a (u a))) (Set.Ici T₀) T₀ := by
+      have h1 : HasDerivWithinAt
+          (fun T => innerSL ℝ q (Φ a T (xβ u T a) - Φ a T (xα T a)))
+          (innerSL ℝ q (D a (u a))) (Set.Ici T₀) T₀ :=
+        (innerSL ℝ q).hasFDerivAt.comp_hasDerivWithinAt T₀ hdiff
+      simpa only [innerSL_apply_apply] using h1
+    have hcoup := (coupling_eq_mixed_deriv 𝒰 xα (xβ u) T₀ v₀ u (Pi.single a q) hU2 hplace hxα
+      (hβ u hu).2.2).1
+    have hsum := hinner.add hcoup
+    refine rightDeriv_eq_zero_of_vanish hτ hsum ?_ ?_
+    · simp [hplace]
+    · intro T hT
+      obtain ⟨h1, h2⟩ := hA T hT
+      simp only [Pi.add_apply]
+      rw [inner_sub_right, h1, h2]
+      ring
+  -- linear in the outcome: every list in the span
+  have hidentity : ∀ a ∈ L, ∀ u ∈ Submodule.span ℝ Sl, ∀ q : E,
+      inner ℝ q (D a (u a)) + fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a q) = 0 := by
+    intro a ha u hu q
+    set ℓ : (Fin n → E) →L[ℝ] ℝ := (innerSL ℝ q).comp ((D a).comp
+        (ContinuousLinearMap.proj a)) +
+      (fderiv ℝ (fderiv ℝ 𝒰) (xα T₀)).flip (Pi.single a q) with hℓ
+    have hℓu : ∀ v : Fin n → E, ℓ v =
+        inner ℝ q (D a (v a)) + fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) v (Pi.single a q) := by
+      intro v
+      simp [hℓ]
+    have h := clm_zero_on_span ℓ Sl (fun v hv => by rw [hℓu]; exact hidSl a ha v hv q) u hu
+    rw [hℓu] at h
+    exact h
+  refine ⟨hidentity, fun a ha b hb hab p q => ?_⟩
+  have hu : ∀ c ∉ L, (Pi.single b p : Fin n → E) c = 0 := by
+    intro c hc
+    have hcb : c ≠ b := fun h => hc (h ▸ hb)
+    simp [hcb]
+  have h := hidentity a ha (Pi.single b p) (hspanL _ hu) q
+  have hab' : a ≠ b := hab
+  simp only [Pi.single_eq_of_ne hab', map_zero, inner_zero_right, zero_add] at h
+  exact h
+
+/-! (ii) of `delayed_law_leaves_no_potential_coupling`, word for word (its type, taken from the
+library), as the instance of `noPotentialCoupling_ii_diffY` through `diffY_of_joint`. The check is
+elaborated at every build and adds no name to the library. -/
+
+example {n : ℕ} (𝒰 : (Fin n → E) → ℝ) :
+    type_of% (delayed_law_leaves_no_potential_coupling 𝒰).2 := by
+  intro L T₀ τ xα v₀ Sl xβ Zα Zβ vα vβ Fα Fβ Fα' Fβ' Φ DΦ hτ hU2 hxα hβ hspanL hΦ hR hZ
+    hspanZ hsame hE
+  have h := noPotentialCoupling_ii_diffY 𝒰 L T₀ τ xα v₀ Sl xβ Zα Zβ vα vβ Fα Fβ Fα' Fβ' Φ
+    (fun a => (DΦ a).comp (ContinuousLinearMap.inr ℝ ℝ E)) hτ hU2 hxα hβ hspanL
+    (fun a ha => diffY_of_joint (Φ a) (DΦ a) T₀ (xα T₀ a) (hΦ a ha)) hR hZ hspanZ hsame hE
+  refine ⟨fun a ha u hu q => ?_, h.2⟩
+  simpa using h.1 a ha u hu q
+
+end RegularityInner
+
 end Proofs.General.AtOnce
 
 /-! ## 9. The axioms of every theorem -/
@@ -1763,3 +2296,9 @@ end Proofs.General.AtOnce
 #print axioms Proofs.General.AtOnce.delayed_law_leaves_no_potential_coupling
 #print axioms Proofs.General.AtOnce.momentum_window_step
 #print axioms Proofs.General.AtOnce.delayed_law_breaks_momentum
+#print axioms Proofs.General.AtOnce.circumstance_one_partner_no_motion
+#print axioms Proofs.General.AtOnce.diffY_of_joint
+#print axioms Proofs.General.AtOnce.diffY_of_cont_partial
+#print axioms Proofs.General.AtOnce.diffY_along
+#print axioms Proofs.General.AtOnce.momentum_b_diffY
+#print axioms Proofs.General.AtOnce.noPotentialCoupling_ii_diffY

@@ -50,11 +50,14 @@ equations, and none uses them.
   members; (ii) the integral form, for members at one moment: `I` is the integral of f · dr between
   the places minus the net force's f · dr per unit energy, and `J` is their sum; (iii) the pair
   form, exact; (iv) the number fixed at infinite distance, with the integral of f · dr out to
-  infinite distance (it has a limit, and `I(O, A) = −ln f_O`); (v) the number fixed in the units of
+  infinite distance (it has a limit `I∞`, and `I∞ + ln γ(u_O) = −ln f_O`: CIRC_I_GENERAL's
+  `I(O, A)`, A not an observer of the statement); (v) the number fixed in the units of
   a member; (v′) any one number; (vi) with the frame's own observers on platforms at the members'
   places among the members (the session's reading of msg_1248), `I = 0` between every two members
   holds exactly when `J = 0` between every two members holds, and exactly when no member moves
-  relative to the frame and the clock rates at all their places agree; (vi′) for members at one
+  relative to the frame and the clock rates at all their places agree; with the number fixed at
+  infinite distance, exactly when no member moves relative to the frame and the clock rate at every
+  member's place is 1 (`fixed_at_infinity_with_platforms`); (vi′) for members at one
   moment, the clock rates at their places agree exactly when the integral of f · dr between the
   places is zero; (vii) without that hypothesis, for every set: `I = 0` and `J = 0` between every
   two members hold together exactly when the clock rates at all the members' places agree and all
@@ -199,10 +202,10 @@ theorem conservedAmong_fixed_iff {ι : Type*} (S : Setting) (fO : ι → ℝ) (D
       -- the number fixed in the units of a member
       (∀ i₀ ∈ D, ConservedAmong S fO (fun _ => S.M / fO i₀) D ↔
           ∀ i ∈ D, ∀ j ∈ D, Real.log (fO j) - Real.log (fO i) = 0) ∧
-      -- any one number (E3′; CHECK-C1, correction 5)
+      -- any one number
       ((∃ X : ℝ, ConservedAmong S fO (fun _ => X) D) ↔
           ∀ i ∈ D, ∀ j ∈ D, Real.log (fO j) - Real.log (fO i) = 0) ∧
-      -- and then that number is `𝓜/f_i` for every member (E3′)
+      -- and then that number is `𝓜/f_i` for every member
       (∀ X : ℝ, ConservedAmong S fO (fun _ => X) D → ∀ i ∈ D, X = S.M / fO i)) := by
   have hM : S.M ≠ 0 := S.hM.ne'
   refine ⟨⟨fun h i hi => ?_, fun h i hi => ?_⟩, fun hpos => ?_⟩
@@ -342,16 +345,26 @@ member's place at its moment (`hpos`) and every member's speed below `C` (`hu`);
   `μ > 0` from `O`'s velocity to `O′`'s, with speeds below `C`, the energy `En = μ C² γ(v)` that the
   observers on platforms read, its change `P` per step (the net force's f · dr) and `P/En`
   continuous: `I` is the integral of f · dr between the places minus `∫ P/En`, and `J` is their
-  sum.
+  sum. The path and the history are taken independently (they share no parameter, and the history
+  need not be that of a body following the path): the statement holds for every pair. Each integral
+  depends only on its ends: the first is `ln(f(O′'s place)/f(O's place))` for every such path, the
+  second `ln(γ(u_{O′})/γ(u_O))` for every such history.
 * **(iii) The pair form, exact**: `f_O · (𝓜/f_{O₀}) − 𝓜 = 𝓜(e^{I(O₀, O)} − 1)`; the number fixed in
   `O₀`'s units is the amount in `O`'s law exactly when `I(O₀, O) = 0`.
 * **(iv) The number fixed at infinite distance**: `𝓜` is the amount in every member's law exactly
   when every member's clock rate in A's units is 1; and, at the member's own moment, along every
   path from its place out to infinite distance with the clock step, a positive clock rate and a
   continuous integrand, and `f → 1` at infinite distance: the integral of f · dr along it has a
-  limit, and for that limit `I∞`, `I(O, A) = I∞ + ln γ(u_O) = −ln f_O`, so `f_O = 1` exactly when
-  `I(O, A) = 0`. The number fixed at infinite distance is thus the number fixed in A's units: the
-  instance of (v) in which A, with clock rate 1 and at rest, is the member `O₀` (CIRC_I_GENERAL F2).
+  limit, and for that limit `I∞`, `I∞ + ln γ(u_O) = −ln f_O`, so `f_O = 1` exactly when
+  `I∞ + ln γ(u_O) = 0`. CIRC_I_GENERAL D4 calls `I∞ + ln γ(u_O)` the integral `I(O, A)` to A, the
+  observer at infinite distance; A is not an observer of this statement (no place of `E` is at
+  infinite distance), so `I(O, A)` is named here only. The number fixed at infinite distance is the
+  number fixed in A's units; in the statement it is (v) with `O₀` any member whose clock rate in A's
+  units is 1, where one exists (CIRC_I_GENERAL F2). `cocompact E` is "at infinite distance",
+  `‖y‖ → ∞`, in every space with finitely many distance coordinates, any number of them
+  (`Metric.cobounded_eq_cocompact`). In a space with infinitely many, every compact set has empty
+  interior, so `f → 1` along `cocompact E` with the clock step along the path makes `f = 1` at every
+  point of the path; the conjunct then holds with `I∞ = 0`.
 * **(v) The number fixed in the units of a member**: `𝓜/f_{O₀}` is the amount in every member's
   law exactly when `I = 0` between every two members.
 * **(v′) Any one number**: some number is the amount in every member's law exactly when `I = 0`
@@ -361,14 +374,21 @@ member's place at its moment (`hpos`) and every member's speed below `C` (`hu`);
   the amount in every member's law exactly when no member moves relative to the frame and the clock
   rates at all the members' places agree; `J = 0` between every two members exactly when `I = 0`
   between every two members; and `I = 0` between every two members exactly when no member moves
-  relative to the frame and the clock rates at all the members' places agree. So `I = 0` and
+  relative to the frame and the clock rates at all the members' places agree; and `𝓜`, the number
+  fixed at infinite distance, is the amount in every member's law exactly when no member moves
+  relative to the frame and the clock rate at every member's place is 1
+  (`fixed_at_infinity_with_platforms`, which extends (vi) by this; by (iv), along every path out to
+  infinite distance that meets (iv)'s hypotheses, exactly when the integral of f · dr from every
+  member's place out to infinite distance is zero; CIRC_I_GENERAL G2). So `I = 0` and
   `J = 0` hold together, and the result does not depend on which of the two his requirement names.
 * **(vi′)** For members at one moment and every path between their places with the clock step, a
   positive clock rate and a continuous integrand: the clock rates at their places agree exactly when
   the integral of f · dr between the places is zero (by CS-2, `fdr_integral_eq_log_ratio`: the
   statement of `same_clock_iff_fdr_integral_zero` along a path at that moment). With (vi), for
-  members at one moment: no member moves relative to the frame and the integral of f · dr between
-  all their places is zero.
+  members at one moment, and with a path between the places of every two members that meets these
+  hypotheses: `I = 0` between every two members exactly when no member moves relative to the frame
+  and the integral of f · dr along each of those paths is zero. Where no such path joins the places
+  of some members, (vi′) says nothing of them and (vi) speaks of their clock rates only.
 * **(vii) Without the hypothesis of (vi)**, for every set: `I = 0` and `J = 0` between every two
   members hold together exactly when the clock rates at all the members' places agree and all the
   members' speeds agree (`I` follows `f/γ`, `J` follows `γ f`, and `γ` depends only on the speed).
@@ -445,12 +465,12 @@ theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
     (∀ O₀ ∈ D,
       ConservedAmong S (obsClock S f) (fun _ => S.M / obsClock S f O₀) D ↔
         ∀ O ∈ D, ∀ O' ∈ D, fdrBetween S f O O' = 0) ∧
-    -- (v′) any one number (section 5, (iv′); CHECK-C1, correction 5)
+    -- (v′) any one number
     ((∃ X : ℝ, ConservedAmong S (obsClock S f) (fun _ => X) D) ↔
         ∀ O ∈ D, ∀ O' ∈ D, fdrBetween S f O O' = 0) ∧
     -- (vi) with the frame's own observers on platforms at the members' places among the members
     -- (the author's sentence, under our reading of it): the amount; I and J are zero
-    -- together (CHECK-C1, correction 4); and exactly when no member moves relative to the frame
+    -- together; and exactly when no member moves relative to the frame
     -- and the clock rates at all the members' places agree
     ((∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D) →
       (∀ O₀ ∈ D,
@@ -690,9 +710,86 @@ theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
         rw [(hγspeed O hO O' hO').2 (h O hO O' hO').2, (h O hO O' hO').1]
       · rw [hJeq O hO O' hO', (hγspeed O hO O' hO').2 (h O hO O' hO').2, (h O hO O' hO').1]
 
+/-! ## 3a. Conjunct (vi) with the number fixed at infinite distance (added after the independent
+review REV-11B, R11B-02)
+
+Added by LEAN-FIX-11 on 4 December 2026, after the existing declarations, so that the lines the
+documents link move as little as possible. No existing name and no existing statement is changed. -/
+
+/-- **(vi) of `fixed_amount_conserved_iff_fdr_zero`, extended to the number fixed at infinite
+distance** (CIRC_I_GENERAL G2 and section 5 (v): "to infinite distance, with the number fixed
+there"; REV-11B, R11B-02).
+
+For every real inner-product space `E` of places, every setting, every clock rate `f` of the moment
+and the place, and every set `D` of observers with `f > 0` at every member's place and every speed
+below `C`: if the observer on the platform at every member's place and moment is a member (the
+hypothesis of (vi)), then `𝓜`, the number fixed at infinite distance, is the amount in every
+member's law exactly when no member moves relative to the frame and the clock rate at every
+member's place is 1. With (iv), along every path out to infinite distance that meets (iv)'s
+hypotheses, the clock rate at a member's place on a platform is 1 exactly when the integral of
+f · dr from that place out to infinite distance is zero.
+
+It extends conjunct (vi) of `fixed_amount_conserved_iff_fdr_zero`, which says the same for the
+number fixed in a member's units (with "the clock rates at all the members' places agree" where
+this says "is 1"); it is proved from that theorem's (iv) and from M-4 (`moving_observer_reads`).
+
+Hypotheses and labels, as in (vi): `S` DEFINITION; `hpos` mathematics (the places where an observer
+can be on a platform); `hu` the class; `obsClock` and `ConservedAmong` as their docstrings say
+(special relativity at a place, IMPORT reduced; A3 item 3 for an observer in motion, DEFINITION);
+`hK`, the frame's own observers at the members' places are members: the session's reading of
+msg_1248 (HINT for his sentence; the reading is the session's), a hypothesis of this statement only.
+
+Class: every space of places, every clock rate of the moment and the place (any arrangement, N
+bodies of arbitrary shape; none is named), every set of observers at any moments with velocities
+below `C`. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a
+region named by `L`; there is no difference between inside and outside `L`. The 1 is the clock rate
+of A, the conversion to A's units. GENERAL under G3. Which of Einstein's objects it tests: his one
+fixed number, fixed by the source and the values at infinite distance. Gate: G1 Document 3,
+circumstance (i) (CIRC_I_GENERAL G2, with the number fixed at infinite distance); G2 not given by
+`fixed_amount_conserved_iff_fdr_zero` (its (vi) speaks of the number fixed in a member's units and
+its (iv) does not carry (vi)'s hypothesis), which it calls; G3 GENERAL; G4 pass; G5 pass (it
+answers no objection); G6 it adds to (vi) and weakens nothing; G7 needed: without it the statement
+of CIRC_I_GENERAL G2 with the number fixed at infinite distance has no Lean statement; G8 N; G9 the
+physics proof of circumstance (i) (`Circumstances.md`, second section): no new physics proof. -/
+theorem fixed_at_infinity_with_platforms (S : Setting) (f : ℝ × E → ℝ)
+    (D : Set (ℝ × E × E)) (hpos : ∀ O ∈ D, 0 < f (O.1, O.2.1))
+    (hu : ∀ O ∈ D, ‖O.2.2‖ ^ 2 < S.c ^ 2)
+    (hK : ∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D) :
+    ConservedAmong S (obsClock S f) (fun _ => S.M) D ↔
+      (∀ O ∈ D, O.2.2 = 0) ∧ ∀ O ∈ D, f (O.1, O.2.1) = 1 := by
+  obtain ⟨-, -, -, hA, -⟩ := fixed_amount_conserved_iff_fdr_zero S f D hpos hu
+  rw [hA]
+  have hγ0 : energyFactor S.c (0 : E) = 1 := by
+    unfold energyFactor
+    rw [norm_zero]
+    exact Proofs.SR.FromConservation.gam_zero _
+  have hplat : ∀ O ∈ D, obsClock S f (O.1, O.2.1, (0 : E)) = f (O.1, O.2.1) := by
+    intro O _
+    change f (O.1, O.2.1) / energyFactor S.c (0 : E) = f (O.1, O.2.1)
+    rw [hγ0, div_one]
+  have hrest : ∀ O ∈ D, (O.2.2 = 0 ↔ 1 / energyFactor S.c O.2.2 = 1) := by
+    intro O hO
+    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, h0, -⟩ :=
+      moving_observer_reads S 1 S.M one_pos (by ring) O.2.2 (hu O hO)
+    exact h0
+  constructor
+  · intro h
+    have hf : ∀ O ∈ D, f (O.1, O.2.1) = 1 := fun O hO => by
+      have e := h _ (hK O hO)
+      rwa [hplat O hO] at e
+    refine ⟨fun O hO => ?_, hf⟩
+    have e : f (O.1, O.2.1) / energyFactor S.c O.2.2 = 1 := h O hO
+    rw [hf O hO] at e
+    exact (hrest O hO).2 e
+  · rintro ⟨hu0, hf⟩ O hO
+    change f (O.1, O.2.1) / energyFactor S.c O.2.2 = 1
+    rw [hf O hO]
+    exact (hrest O hO).1 (hu0 O hO)
+
 end Proofs.General.Circumstances
 
 /-! ## 4. The axioms of every theorem -/
 
 #print axioms Proofs.General.Circumstances.conservedAmong_fixed_iff
 #print axioms Proofs.General.Circumstances.fixed_amount_conserved_iff_fdr_zero
+#print axioms Proofs.General.Circumstances.fixed_at_infinity_with_platforms
