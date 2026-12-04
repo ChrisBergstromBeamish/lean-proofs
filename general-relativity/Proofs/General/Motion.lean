@@ -39,7 +39,11 @@ The author (2 December 2026, msg_1096): "Both using the same logic."
   the probe's rest amount; premise P6; a clock rate that does not change in time alone is not
   enough). `free_amount_constant_derived` and `bridge_between_two_places_derived` call B3 and the
   bridge's release at rest (`bridge_between_two_places_at_rest`) with the work step discharged by
-  T1.
+  T1. Added by LEAN-6E after REV-10: `free_amount_constant_from_entries` writes the class into the
+  hypotheses (the complete amount split into the probe's part and every other entry, every other
+  entry with the same derivative in the probe's rest amount at zero at every point of the path);
+  `bridge_between_two_places_derived_full` states the derived bridge for every starting energy
+  factor and the release at rest with every conjunct of `bridge_between_two_places_at_rest`.
 * **M-2, `free_amount_rate`.** For every clock rate `f(T, x)` with a derivative in the moment and
   the place, and every path of an observer in free motion on which the work step in its moving form
   holds: `d/dT (γ f) = γ ∂_T f`, and `d/dT ln(γ f) = ∂_T ln f` wherever `γ ≠ 0`.
@@ -56,7 +60,8 @@ The author (2 December 2026, msg_1096): "Both using the same logic."
   and the three conclusions of B2 at `v` (the split, with the clock rate `√F = 1/Γ` of the
   observer on the platform in the carrier's time; `h v = Γ² v`; `h w = w` across). With a path
   at the moment, `√F = exp(W/C²)` (CB-L1). No free path, no work step and no still arrangement
-  are used.
+  are used. `carrier_any_start` (added by LEAN-6E after REV-10) is T2 for a carrier that passes `p`
+  with any energy factor `γ_P`: it covers every `f_q ≤ γ_P f_p`, so places with `f_q > f_p` too.
 * **M-6, `torques_sum_zero` and `angular_momentum_conserved`.** For every number of bodies and
   every amount `B` of their places that is differentiable and unchanged by every common rotation of
   the places about every point, with the force on each body minus `C²` times the derivative of `B`
@@ -108,8 +113,14 @@ General relativity: no statement of it is a premise, and none is used or compare
 * M-3 and M-5 (the clocks and rulers of a distribution in motion, and the curvature of a
   description with a term that joins the time and a place): not writable until that derivation
   exists (AUDIT-6-D, section 4, target 6).
-* Which rulers `h` the places have, as lengths between places: not yet understood (BRIDGE_PROOF
-  section 9, item 1); T2 and M-4 hold for every rulers.
+* Which rulers `h` the places have, as lengths between places: the rods of the observers on
+  platforms follow from f · dr through the bridge (`bridge_between_two_places`) for every family
+  of observers in free motion with the bridge's speed and a time shared with the platforms
+  (`joined_rods_from_bridge`: `h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family
+  carries one flat grid at a place, for an arbitrary distribution, is not yet understood
+  (RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5). At the centre of a body:
+  The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
+  T2 and M-4 hold for every rulers.
 * The route of both momenta from the Collapse and Granularity (the author's route, R-7): it lives in
   the collapse library; M-6 carries its imports as labelled hypotheses.
 -/
@@ -149,7 +160,9 @@ rest amount `μ`:
   of the clock-step derivation; "at every moment": STUB-AT-ONCE; BRIDGE_PROOF D1, CLOCKSTEP Step
   3). A clock rate that does not change in time is not enough for `hentry`: an arrangement whose
   clock rates stay the same while parts of it move (a body that turns, a steady current of energy)
-  is not covered (REV-9, section 6).
+  is not covered (REV-9, section 6). In this statement the class is carried by the form of
+  `hentry` (the derivative is `γ f` with no term from the other entries);
+  `free_amount_constant_from_entries` writes it as a hypothesis of its own.
 
 Then (i) `γ(t) f(x(t)) = γ(a) f(x(a))` for every `t ∈ I`; and (ii) at every `s` where `I` is a
 neighbourhood of `s`, with the velocity `x′(s)`, the clock step `∇f = g/C²` at `x(s)` (`hstep`:
@@ -193,6 +206,48 @@ theorem free_amount_constant_from_conservation (C : ℝ) (f : E → ℝ) (g : E 
   · simp [hC]
   · field_simp
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
+/-- **T1 with the class written in the hypotheses** (REV-10, R10-07; added by LEAN-6E, 3 December
+2026). For every real normed space `E` of places, every clock rate `f` of the place alone, every
+path `x` of a probe with energy factor `γ`, every set `I` of the path's parameter containing `a`,
+every complete amount `M t μ` of the closed system at the point `t` of the path with the probe of
+rest amount `μ`, every split of it into the probe's part `Probe t μ` and every other entry
+`Rest t μ`, and every value `r`:
+
+* `hsplit`: `M t μ = Probe t μ + Rest t μ` (A3.1, DEFINITION: every entry included once);
+* `hcons`: the complete amount is the same at every point of the path, `M t μ = M a μ` (A3.1,
+  DEFINITION);
+* `hprobe`: the probe's part has the derivative `γ(t) f(x(t))` in the probe's rest amount at zero
+  (A3.2, DEFINITION: the probe's entry enters A's amount at `f` times its reading `γ μ`);
+* `hrest`: every other entry has the same derivative `r` in the probe's rest amount at zero at
+  every point of the path (the class: every part of the arrangement is still, so no other entry
+  changes while the probe moves; premise P6 of the clock-step derivation; "at every moment":
+  STUB-AT-ONCE).
+
+Then `γ(t) f(x(t)) = γ(a) f(x(a))` for every `t ∈ I`. T1 (`free_amount_constant_from_conservation`)
+is the instance `Rest = 0`, whose `hentry` carries the class in its form. Class: every space of
+places, every clock rate of the place alone, every path, every probe, every split of the complete
+amount whose other entries meet `hrest`; no body, centre, number of bodies, chosen clock or region
+is named. -/
+theorem free_amount_constant_from_entries (f : E → ℝ) (x : ℝ → E) (γ : ℝ → ℝ)
+    (M Probe Rest : ℝ → ℝ → ℝ) (I : Set ℝ) (a : ℝ) (ha : a ∈ I) (r : ℝ)
+    (hsplit : ∀ t ∈ I, ∀ μ : ℝ, M t μ = Probe t μ + Rest t μ)
+    (hcons : ∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ)
+    (hprobe : ∀ t ∈ I, HasDerivAt (Probe t) (γ t * f (x t)) 0)
+    (hrest : ∀ t ∈ I, HasDerivAt (Rest t) r 0) :
+    ∀ t ∈ I, γ t * f (x t) = γ a * f (x a) := by
+  intro t ht
+  have hM : ∀ s ∈ I, HasDerivAt (M s) (γ s * f (x s) + r) 0 := by
+    intro s hs
+    have e : M s = fun μ => Probe s μ + Rest s μ := funext (hsplit s hs)
+    rw [e]
+    exact (hprobe s hs).add (hrest s hs)
+  have e : M t = M a := funext (hcons t ht)
+  have h1 := hM t ht
+  rw [e] at h1
+  have := h1.unique (hM a ha)
+  linarith
+
 /-- **B3 with the work step derived** (B3, `free_amount_constant`, called with its `hwork`
 discharged by T1). The hypotheses of B3 except `hwork`, and in its place A3.1 (`hcons`) and A3.2
 with the class (`hentry`) on a set `I` of the path's parameter that is a neighbourhood of every
@@ -233,7 +288,9 @@ relativity at a place (`γ_Q²(1 − |v_Q|²/C²) = 1`: DERIVED in SR-1 on its a
 reduced by SR-L19) only. Its conjunct (iii) covers exactly the arrangements of T1: every part of
 the arrangement is still (premise P6; "at every moment": STUB-AT-ONCE); a clock rate that does not
 change in time alone is not enough. Conjuncts (0), (i), (ii), (iv), (v) need only the clock rate of
-the place alone. Class: as the bridge. -/
+the place alone. Class: as the bridge. Its conjunct (iii) states the release at rest only and
+keeps `v_Q = 0 → h = 1`; `bridge_between_two_places_derived_full` states every starting energy
+factor, `h = 1 ↔ W = 0` and `W ≤ 0`. -/
 theorem bridge_between_two_places_derived (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
     (x x' : ℝ → E) (a b : ℝ) (I : Set ℝ)
     (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
@@ -267,6 +324,83 @@ theorem bridge_between_two_places_derived (S : Setting) (f m : E → ℝ) (g : E
       (hstep s hs) (hpos s hs).ne') hγv
   exact ⟨k1, k2, k3, k4, k5, fun hv0 => k6.mpr (k5.mpr hv0)⟩
 
+/-- **The bridge with the work step derived, at full strength** (REV-10, R10-09; added by LEAN-6E,
+3 December 2026). The hypotheses of `bridge_between_two_places_derived`, with the same labels:
+`hx`, `hpos`, `hk`, `hI` mathematics; `hstep` DERIVED from A3.1 and A3.2 (CLOCKSTEP_DERIVATION,
+CS-H; `clockStep_from_conservation`, `Proofs\General\Clock.lean`); `hmP`, `hmQ` DEFINITION (axiom
+A3 item 3). Conclusions:
+
+* (0), (i), (ii), (iv), (v) of `bridge_between_two_places`;
+* (iii) for every observer in free motion with any energy factor `γ_P = γ(a)` at `P`, with A3.1
+  (`hcons`) and A3.2 with the class (`hentry`; labels as in T1) in place of the work step, and the
+  energy factor at `Q` that of its speed there (`γ(b)²(1 − |v_Q|²/C²) = 1`: DERIVED in SR-1 on its
+  anchors, IMPORT CS-P11 reduced by SR-L19; a hypothesis here): `γ_Q = γ_P·Γ`,
+  `|v_Q|² = C²(1 − (γ_PΓ)⁻²)`, `h v_Q = (γ_PΓ)² v_Q`, the rulers unchanged across the motion,
+  `v_Q = 0 ↔ (γ_PΓ)² = 1`, and the rulers unchanged exactly when `v_Q = 0`;
+* (iii) for the release at rest at `P` (`γ_P = 1`, `P`'s own units) with every conjunct of
+  `bridge_between_two_places_at_rest`: `γ_Q = Γ`, `|v_Q|² = C²(1 − Γ⁻²)`, `h v_Q = Γ² v_Q`, the
+  rulers unchanged across the motion, `W = 0 ↔ v_Q = 0`, the rulers unchanged exactly when
+  `W = 0`, and `W ≤ 0`.
+
+Part (iii) covers exactly the arrangements of T1: every part of the arrangement is still (premise
+P6; "at every moment": STUB-AT-ONCE). It is not weaker than `bridge_between_two_places` or
+`bridge_between_two_places_at_rest`: it states every conjunct of both, with the work step derived.
+Class: every space of places, every clock rate and amount of the place alone, every path with a
+velocity at each point, a positive clock rate and a continuous integrand, every place `R`, every
+starting energy factor; no body, centre, number of bodies, chosen clock or region is named. -/
+theorem bridge_between_two_places_derived_full (S : Setting) (f m : E → ℝ)
+    (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ) (I : Set ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 < f (x s))
+    (hk : ContinuousOn (fun s => g (x s) (x' s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M)
+    (hI : ∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x' a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x' a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x' a b = 0 ↔ m (x b) = m (x a)) ∧
+      (∀ (γ : ℝ → ℝ) (vQ : E) (M : ℝ → ℝ → ℝ),
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ t * f (x t)) 0) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E) (M : ℝ → ℝ → ℝ), γ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ t * f (x t)) 0) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = bridgeFactor f (x a) (x b) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (fdrIntegral S.c f g x x' a b = 0 ↔ vQ = 0) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ fdrIntegral S.c f g x x' a b = 0) ∧
+          fdrIntegral S.c f g x x' a b ≤ 0 := by
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ :=
+    bridge_between_two_places S f m g x x' a b hx hstep hpos hk hmP hmQ
+  obtain ⟨-, -, -, -, -, -, h7⟩ :=
+    bridge_between_two_places_at_rest S f m g x x' a b hx hstep hpos hk hmP hmQ
+  have hf : ∀ s ∈ Set.uIcc a b, f (x s) ≠ 0 := fun s hs => (hpos s hs).ne'
+  -- the work step from T1 on `[a, b]`, for every energy factor and complete amount
+  have hwork : ∀ (γ : ℝ → ℝ) (M : ℝ → ℝ → ℝ), (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+      (∀ t ∈ I, HasDerivAt (M t) (γ t * f (x t)) 0) →
+      ∀ s ∈ Set.uIcc a b,
+        HasDerivAt γ (-(γ s * (g (x s) (x' s) / (S.c ^ 2 * f (x s))))) s :=
+    fun γ M hcons hentry s hs => (free_amount_constant_from_conservation S.c f g x x' γ M I a
+      (mem_of_mem_nhds (hI a Set.left_mem_uIcc)) hcons hentry).2 s (hI s hs) (hx s hs)
+      (hstep s hs) (hf s hs)
+  refine ⟨h0, h1, h2, h3, h4, h5, fun γ vQ M hcons hentry hγv => ?_,
+    fun γ vQ M hγ0 hcons hentry hγv => ?_⟩
+  · exact h6 γ vQ (hwork γ M hcons hentry) hγv
+  · exact h7 γ vQ hγ0 (hwork γ M hcons hentry) hγv
+
 end T1Bridge
 
 /-! ## 2. M-2: the free body's amount while the distribution moves -/
@@ -287,13 +421,15 @@ motion with energy factor `γ`:
 * `hstep`: `f` has a derivative in the moment and the place at `(T, x(T))`, with the part in the
   moment `∂_T f` and the part in the place `∇ₓf = g/C²` (the clock step at each moment): the
   derivative is mathematics; the clock step at each moment is DERIVED from A3.1 and A3.2 at each
-  moment (CLOCKSTEP, CS-H; P-04, "not yet checked by a second reader"; in the library
+  moment (CLOCKSTEP, CS-H; the Lean statement read by REV-10, which found the balance assumed in
+  the form `BalanceOn` and adds its derivation from A3.1, `clockStep_from_closed_total`; the
+  derivation itself has no independent check on file; in the library
   `clockStep_from_conservation`, `Proofs\General\Clock.lean`, at every moment and place of its
   set);
 * `hf`: the clock rate is not zero on the path: mathematics (every positive clock rate is in the
   class);
 * `hwork`, **the work step in its moving form** (AUDIT-6-D, M-2 and section 2.2: the force acts on
-  the amount as it is at that moment, `d ln γ = −g·dℓ/C²` along the path, with `g·dℓ = g(dx)/f`):
+  the amount as it is at that moment, `d ln γ = −g(dx)/(C² f) = −w(dx)/C²` along the path):
   UNTRACED for an arrangement that changes in time (SPEC P-12), carried here as an explicit
   hypothesis.
 
@@ -596,7 +732,9 @@ No free path, no work step and no arrangement that does not change in time are u
 reading of the carrier's energy (C1, C2) and of its clock and rods (C4 to C7) is special relativity
 at a place (IMPORT CS-P11, reduced by SR-L18 and SR-L19 to their anchors) with A3.2 (DEFINITION);
 the mathematics is B2's. Class: every space of places, every moment, every clock rate, every
-direction, every pair of positive clock rates with `f_q ≤ f_p` (exchange `p` and `q` otherwise). -/
+direction, every places `p` and `q` whose clock rates are positive with `f_q ≤ f_p`: the carrier's
+energy factor at `q`, `f_p/f_q`, is at least one, so `hv` holds only there; a carrier that passes
+`p` with any energy factor `γ_P` is `carrier_any_start`. -/
 theorem carrier_at_place (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (p q : E)
     (hq : 0 < f (T, q)) (hqp : f (T, q) ≤ f (T, p)) (v : E)
     (hv : ‖v‖ ^ 2 = S.c ^ 2 * (1 - (f (T, q) / f (T, p)) ^ 2)) :
@@ -644,6 +782,49 @@ theorem carrier_at_place (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (p q : E
         field_simp) T x x' a b (hpos a Set.left_mem_uIcc) (hpos b Set.right_mem_uIcc) hx hstep
       hpos hk
     rw [hsqrt, ← hcb.1, hxa, hxb]
+
+/-- **T2 for every starting energy factor: the carrier at a place** (REV-10, R10-11; added by
+LEAN-6E, 3 December 2026). For every real inner-product space `E` of places, every setting `S`,
+every value `f_p` of the clock rate at a place `p`, every value `f_q > 0` at a place `q`, every
+energy factor `γ_P > 0` of a carrier as it passes `p`, with `f_q ≤ γ_P f_p` (mathematics), and
+every velocity `v` of the carrier passing the observer on the platform at `q` with
+`|v|² = C²(1 − (f_q/(γ_P f_p))²)` (`hv`; every direction):
+
+* `F = 1 − |v|²/C² = (f_q/(γ_P f_p))²`;
+* the carrier's energy factor `(√F)⁻¹` times `f_q` is `γ_P f_p`: it carries `γ_P f_p`, the value
+  it had as it passed `p`;
+* the rulers along the relative motion `h v = (γ_P f_p/f_q)² v`, and across it `h w = w` (B2,
+  `faller_split_place`).
+
+`carrier_at_place` is the instance `γ_P = 1`; this form covers `f_q > f_p` (every `γ_P` with
+`γ_P f_p ≥ f_q`). Labels: the reading of the carrier's energy and of its rods is special
+relativity at a place (IMPORT CS-P11, reduced by SR-L18 and SR-L19 to their anchors) with A3.2
+(DEFINITION); `hq`, `hγ`, `hqp` mathematics; the mathematics is B2's. Class: every space of
+places, every value of the clock rate at `p` and at `q` with `f_q ≤ γ_P f_p`, every starting
+energy factor, every direction; no body, centre, number of bodies, chosen clock or region is
+named. -/
+theorem carrier_any_start (S : Setting) (fp fq γP : ℝ) (hq : 0 < fq) (hγ : 0 < γP)
+    (hqp : fq ≤ γP * fp) (v : E) (hv : ‖v‖ ^ 2 = S.c ^ 2 * (1 - (fq / (γP * fp)) ^ 2)) :
+    fallerF S.c v = (fq / (γP * fp)) ^ 2 ∧
+      (Real.sqrt (fallerF S.c v))⁻¹ * fq = γP * fp ∧
+      fallerH S.c v v = (γP * fp / fq) ^ 2 • v ∧
+      (∀ w : E, inner ℝ v w = 0 → fallerH S.c v w = w) := by
+  have hc := S.hc
+  have hC : S.c ≠ 0 := hc.ne'
+  have hp : 0 < γP * fp := lt_of_lt_of_le hq hqp
+  have hr : 0 < fq / (γP * fp) := div_pos hq hp
+  have hF : fallerF S.c v = (fq / (γP * fp)) ^ 2 := by
+    unfold fallerF
+    rw [hv]
+    field_simp
+    ring
+  have hFne : fallerF S.c v ≠ 0 := by rw [hF]; positivity
+  have hsqrt : Real.sqrt (fallerF S.c v) = fq / (γP * fp) := by rw [hF, Real.sqrt_sq hr.le]
+  obtain ⟨-, halong, hacross⟩ := faller_split_place hC v hFne
+  refine ⟨hF, ?_, ?_, hacross⟩
+  · rw [hsqrt]
+    field_simp
+  · rw [halong, hF, ← inv_pow, inv_div]
 
 end Reads
 
@@ -845,13 +1026,16 @@ end Proofs.General.Motion
 /-! ## The axioms of every theorem -/
 
 #print axioms Proofs.General.Motion.free_amount_constant_from_conservation
+#print axioms Proofs.General.Motion.free_amount_constant_from_entries
 #print axioms Proofs.General.Motion.free_amount_constant_derived
 #print axioms Proofs.General.Motion.bridge_between_two_places_derived
+#print axioms Proofs.General.Motion.bridge_between_two_places_derived_full
 #print axioms Proofs.General.Motion.free_amount_rate
 #print axioms Proofs.General.Motion.free_amount_rate_still
 #print axioms Proofs.General.Motion.energyFactor_facts
 #print axioms Proofs.General.Motion.moving_observer_reads
 #print axioms Proofs.General.Motion.carrier_at_place
+#print axioms Proofs.General.Motion.carrier_any_start
 #print axioms Proofs.General.Motion.rotAbout_dist
 #print axioms Proofs.General.Motion.torques_sum_zero
 #print axioms Proofs.General.Motion.angular_momentum_conserved

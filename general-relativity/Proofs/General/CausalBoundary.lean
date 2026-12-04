@@ -19,43 +19,59 @@ The author (3 December 2026): "Every lean proof must prove that it is general."
 
 `length_between_observers`. At any moment `T`, for any observer `P` and any observer `Q` on
 platforms at places joined at that moment by a path along which the clock rate `f` is positive and
-the clock step holds, with `W` the integral of f · dr along the path from `P` to `Q`:
+the clock step holds, with `W` the integral of f · dr along the path from `P` to `Q` (the Lean
+integral `∫ g(x′)/(C² f) ds` is `W/C²`, as `Scale.lean` and the pages write it):
 
-* `f_Q / f_P = exp(W)` (SameClock:47, with the derivative of the clock rate taken along the path);
+* `f_Q / f_P = exp(W/C²)` (SameClock:47, with the derivative of the clock rate taken along the
+  path);
 * the length `Λ = 2G·m/C²` of the amount of energy `m = 𝓜/f` that each observer's law holds
-  satisfies `Λ_Q = Λ_P · exp(−W)`;
+  satisfies `Λ_Q = Λ_P · exp(−W/C²)`;
 * `f_P · Λ_P = f_Q · Λ_Q = L`, with `L = 2G𝓜/C²`;
 * at every moment and place of the set `D` on which conservation holds, `Λ = L` exactly where
   `f = 1`;
-* the amounts each observer reads: `m_Q = m_P · exp(−W)`;
-* `W = ln f_Q − ln f_P`: so `W` depends only on the ends, and is the same along every path with
+* the amounts each observer reads: `m_Q = m_P · exp(−W/C²)`;
+* `W/C² = ln f_Q − ln f_P`: so `W` depends only on the ends, and is the same along every path with
   the same ends that meets the hypotheses;
 * at every moment and place of `D`, `Λ = L / f`.
 
-The sign, derived here and not copied: `W` runs from `P` to `Q`, so `f_Q = f_P · exp(W)`, and
-`Λ = 2G𝓜/(C² f)` gives `Λ_Q = Λ_P · f_P / f_Q = Λ_P · exp(−W)`. The audit AUDIT-6-C writes
+The sign, derived here and not copied: `W` runs from `P` to `Q`, so `f_Q = f_P · exp(W/C²)`, and
+`Λ = 2G𝓜/(C² f)` gives `Λ_Q = Λ_P · f_P / f_Q = Λ_P · exp(−W/C²)`. The audit AUDIT-6-C writes
 `W_T(P, x_Q)` for the integral from `Q` to `P`, which is `−W`; with that convention the same result
-reads `Λ_Q = Λ_P · exp(W_T(P, x_Q))`. The two forms are one statement.
+reads `Λ_Q = Λ_P · exp(W_T(P, x_Q)/C²)`. The two forms are one statement.
 
 **It converts a length between observers; it places nothing.** No statement here says where the
-length `Λ` lies, which places it bounds, or what any observer observes. Where the causal boundary
-lies is result 6.6 (CB-L3), which waits for the field equations of 6.5.
+length `Λ` lies, which places it bounds, or what any observer observes. The surface where an
+observer's own length for the amount inside a clock surface reaches that surface's area radius is
+`own_length_surface_of_every_observer`; reading it as the causal boundary of the observer in whose
+frame the calculation is done is the author's HINT (msg_625, msg_1119, msg_1240, msg_1243, quoted
+there).
 
 ## The registration edge and the own-length surface (LEAN-6D, 3 December 2026)
 
 * `registration_edge_of_every_observer` (R6.6 of `GR-Dec 3\doc6\derive\BOUNDARY_DERIVATION.md`,
   its sections Q7 and 9, with CHECK-BOUNDARY C12), with CB-L2 as its conjunct (Z): the edge of what
-  an observer registers, on the registration statement (HINT), at `W_T(P, x) = ln(E₀/ε)` for a
+  an observer registers, on the registration statement (HINT), at `W_T(P, x)/C² = ln(E₀/ε)` for a
   quantum of one own energy `E₀` (no largest energy needed) and at `κ = ln(E_cap/ε)` for every
-  quantum together (`E_cap`, whose finiteness is not derived: STOP 2); each moves one-for-one with
-  the f · dr between observers; and every test of the zero kind (where a clock rate reaches zero)
-  gives every observer joined by a finite integral the same set.
+  quantum together (`E_cap` the energy of the largest own amount of energy of a quantum, a defined
+  symbol; the statement holds for every finite value of it, msg_1247, quoted at the theorem); each
+  moves one-for-one with the f · dr between observers; and every test of the zero kind (where a
+  clock rate reaches zero) gives every observer joined by a finite integral the same set.
+  The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
+  manuscript about them is to be released in the near future.
+  The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
 * `own_length_surface_of_every_observer` (CHECK-BOUNDARY section 3 (i)): the surface where the
   length of the amount an observer reads inside a clock surface reaches that surface's area radius,
   one condition on a finite value of the integral of f · dr between the observer and the surface,
   derived; reading it as the observer's causal boundary is the author's HINT.
-* Neither is called the causal boundary in this module: which surface the author's words name is
-  his to say. CB-L1 above still places nothing.
+  `own_length_surface_equality` (added by LEAN-6E after REV-10, R10-24): on that surface the
+  observer's own law, written with the amount it reads, gives `2·G·m_P/(C²·R) = 1` and
+  `2·ā_P·R/C² = 1`, and it is `ln f_P − ln f_x = ln(Λ_x/R)` exactly.
+* No statement here calls either surface the causal boundary. The registration edge need not be
+  defined there.
+  The author (3 December 2026, msg_1240): "There's a chance it's not defined at the casual boundary. That's fine. The definition of the causual boundary is where the math breaks down. So, this result is expected"
+  The author (3 December 2026, msg_1243), asked which surface is where the mathematics breaks down: "The causal boudary of the frame of reference we're doing the calculations in."
+  Reading the own-length surface as that observer's causal boundary is HINT (msg_625, msg_1119,
+  msg_1240, msg_1243). CB-L1 above still places nothing.
 
 ## The class it covers
 
@@ -76,9 +92,10 @@ there is no difference between inside and outside `L` (PROOF_GATE, point 4).
 
 * `Setting` (`G > 0`, `C > 0`, `𝓜 > 0`): DEFINITION (Basic.lean, D1).
 * `lengthOf S m = 2G·m/C²`: DEFINITION (the length that goes with an amount of energy `m`). Its
-  reading as the size of an observer's causal boundary is not made here; on file that reading is
-  UNTRACED (AUDIT-6-C, row 1: from paper 1, not a source). What the causal boundary is, is result
-  6.6.
+  reading as the size of an observer's causal boundary is not made here. Set against the area
+  radius of a clock surface it gives the surface of `own_length_surface_of_every_observer`, whose
+  reading as the observer's causal boundary is the author's HINT (msg_625, msg_1119, msg_1240,
+  msg_1243); the reading on file from paper 1 (AUDIT-6-C, row 1) is not a source.
 * `hcons`, `f p · m p = 𝓜` at every moment and place of `D`: DEFINITION (axiom A3, item 3). With
   `E` the three distance coordinates it is `ConservedOn S f m D` (ConservationGeneral.lean:117),
   and `m = 𝓜/f` is `conservedOn_iff_law_holds_amountRead` (ConservationGeneral.lean:158).
@@ -96,8 +113,10 @@ General relativity: no statement of it is a premise, and none is used.
 
 ## What this module does not show
 
-* Where the length `Λ` lies, and what the causal boundary is: result 6.6 (CB-L3), which needs the
-  condition on a finite value of the integral of f · dr that 6.5 gives.
+* Where the length `Λ` of CB-L1 lies: CB-L1 places nothing. Where an observer's own length for the
+  amount inside a clock surface reaches that surface's area radius is
+  `own_length_surface_of_every_observer`; where that surface lies on the rods of an arrangement
+  that is not round waits on which family's rods hold there (BRIDGE_PROOF section 9, item 1).
 * What `f_P` and `m_P` are for an observer that is not on a platform (AUDIT-6-C, D5).
 * The moment `T` itself, and that `f` and `g` at `T` are set by the energy at `T`: stubs to the
   document "Conservation Requires That Changes Are Instantaneous" (STUB-AT-ONCE-1, -2). The
@@ -112,8 +131,10 @@ open Proofs.KnownFalse.HiddenStaticConstant
 open Proofs.FieldEquations
 
 /-- The length that goes with an amount of energy `m`: `Λ = 2G·m/C²`. A definition. Its reading
-as the size of an observer's causal boundary is not made here; on file that reading is UNTRACED
-(AUDIT-6-C, row 1: from paper 1, not a source). What the causal boundary is, is result 6.6. -/
+as the size of an observer's causal boundary is not made here. Set against the area radius of a
+clock surface it gives the surface of `own_length_surface_of_every_observer`, whose reading as the
+observer's causal boundary is the author's HINT (msg_625, msg_1119, msg_1240, msg_1243); the
+reading on file from paper 1 (AUDIT-6-C, row 1) is not a source. -/
 noncomputable def lengthOf (S : Setting) (m : ℝ) : ℝ := 2 * S.G * m / S.c ^ 2
 
 /-- A step of CB-L1. An observer whose law holds an amount `m` with `f · m = 𝓜` (axiom A3, item 3,
@@ -171,16 +192,16 @@ the observer `Q` at the moment `T`, with both ends in `D`: if the clock step `�
 the places of the path (DERIVED from A3.1 and A3.2: CLOCKSTEP_DERIVATION, CS-H;
 `clockStep_from_conservation`, `Proofs\General\Clock.lean`; with `g = f·w`, `w` the work per unit
 rest amount that the observer on the platform reads; no ruler enters), the clock rate is positive
-there and the integrand is continuous (mathematics), then, with `W = ∫ₐᵇ g(x′)/(C² f) ds` the
-integral of f · dr from `P` to `Q`:
+there and the integrand is continuous (mathematics), then, with `W/C² = ∫ₐᵇ g(x′)/(C² f) ds`, `W`
+the integral of f · dr from `P` to `Q`:
 
-* `f_Q / f_P = exp(W)`;
-* `Λ_Q = Λ_P · exp(−W)`, where `Λ = 2G·m/C²` is the length of the amount `m` each observer's law
-  holds;
+* `f_Q / f_P = exp(W/C²)`;
+* `Λ_Q = Λ_P · exp(−W/C²)`, where `Λ = 2G·m/C²` is the length of the amount `m` each observer's
+  law holds;
 * `f_P · Λ_P = L` and `f_Q · Λ_Q = L`, with `L = 2G𝓜/C²`;
 * at every moment and place of `D`, `Λ = L` exactly when `f = 1`;
-* the amounts read: `m_Q = m_P · exp(−W)`;
-* `W = ln f_Q − ln f_P`, so `W` depends only on the ends of the path: every path with the same
+* the amounts read: `m_Q = m_P · exp(−W/C²)`;
+* `W/C² = ln f_Q − ln f_P`, so `W` depends only on the ends of the path: every path with the same
   ends that meets the hypotheses gives the same `W`;
 * at every moment and place of `D`, `Λ = L / f`.
 
@@ -258,7 +279,10 @@ observer with clock rate `fP` and a place with clock rate `fx` (both in A's unit
 `E_cap·fx ≤ ε·fP`, that is: the most energetic quantum the observer at the place can send, `E_cap`
 in its own units, reaches the observer with the energy `E_cap·fx/fP`, at most `ε`
 (BOUNDARY_DERIVATION D9). A definition (DEFINITION); its reading as the edge of what the observer
-registers rests on the registration statement (HINT: the author's msg_151, msg_139, msg_175). -/
+registers rests on the registration statement (HINT: the author's msg_151, msg_139, msg_175).
+The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
+manuscript about them is to be released in the near future.
+The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future" -/
 def onOrBeyond (ε Ecap fP fx : ℝ) : Prop := Ecap * fx ≤ ε * fP
 
 /-- **The edge of what an observer registers, for a quantum of one own energy and for every
@@ -267,36 +291,45 @@ CB-L2 as its conjunct (Z).**
 
 What it is: the edge of what an observer registers, on the registration statement (a quantum
 registers at an observer exactly when its energy in that observer's units is at least `ε`; HINT,
-the author's msg_151, msg_139, msg_175). For a quantum of one own energy `E₀` the edge lies at
-`W_T(P, x) = ln(E₀/ε)` and needs no largest energy; for every quantum together it lies at
-`κ = ln(E_cap/ε)` and needs `E_cap`. It is not called the causal boundary here: the field equations
-themselves give a surface at a finite value of the integral of f · dr
-(`own_length_surface_of_every_observer`, CHECK-BOUNDARY section 3 (i)), and which surface the
-author's words name is his to say. Each is one condition on a finite value of the integral of
-f · dr between the observer and the place, the form of the author's sentence on the causal
-boundary; to that sentence:
-The author (3 December 2026, msg_1215): "This statement is true."
+the author's msg_151, msg_139, msg_175).
+The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
+manuscript about them is to be released in the near future.
+The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
+For a quantum of one own energy `E₀` the edge lies at
+`W_T(P, x)/C² = ln(E₀/ε)` and needs no largest energy; for every quantum together it lies at
+`κ = ln(E_cap/ε)` and needs `E_cap`. It is not called the causal boundary here, and nothing here
+requires it to be defined at the causal boundary.
+The author (3 December 2026, msg_1240): "There's a chance it's not defined at the casual boundary. That's fine. The definition of the causual boundary is where the math breaks down. So, this result is expected"
+The field equations give the surface of `own_length_surface_of_every_observer` at a finite value of
+the integral of f · dr; its reading as the causal boundary of the observer in whose frame the
+calculation is done is the author's HINT (msg_625, msg_1119, msg_1240, msg_1243).
+
+The largest own amount of energy of a quantum is a defined symbol, `𝓜_max`, and `E_cap = 𝓜_max·C²`
+is its energy: the statement holds for every finite value of it (every real `E_cap` with
+`ε ≤ E_cap`), and the edge for a quantum of one own energy, (E₀), needs none.
+The author (3 December 2026, msg_1247): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite."
 
 For every real normed space `E` of places, every setting `S`, every clock rate `f` on moments and
 places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
-`W_T(P, x) = ln(f_P/f_x)` the integral of f · dr from `x` up to `P` per unit rest energy:
+`W_T(P, x)/C² = ln(f_P/f_x)`, `W_T(P, x)` the integral of f · dr from `x` up to `P`:
 
 * (R) for all places `p`, `x` with positive clock rates: `x` lies on or beyond the edge of what the
-  observer at `p` registers from every quantum exactly when `κ ≤ W_T(P, x)`; and, in the law each
+  observer at `p` registers from every quantum exactly when `κ ≤ W_T(P, x)/C²`; and, in the law each
   observer writes (`f·m = 𝓜` at both places, A3 item 3), exactly when `m_x ≥ (E_cap/ε)·m_P`;
 * (reg) for every set `A` of admissible own energies, each positive and at most `E_cap`, with
   `E_cap` in `A` (`E_cap` attained): the observer at `p` registers a quantum of some own energy in
   `A` sent from `x` (its energy at `p`, `E₀·f_x/f_P`, at least `ε`) exactly when
   `ε·f_P ≤ E_cap·f_x`;
 * (E₀) for a quantum of one own energy `E₀ > 0`: it registers at `p` exactly when
-  `W_T(P, x) ≤ ln(E₀/ε)`; and at `q` exactly when `W_T(P, x) ≤ ln(E₀/ε) + W_T(P, Q)`: the edge of
+  `W_T(P, x)/C² ≤ ln(E₀/ε)`; and at `q` exactly when
+  `W_T(P, x)/C² ≤ ln(E₀/ε) + W_T(P, Q)/C²`: the edge of
   one energy moves between observers by the integral of f · dr between them, with no largest
   energy needed;
 * (I1) observers with the same clock rate (joined by a path of zero f · dr: `SameClock`) have the
   same edge;
 * (I2) observers with different clock rates (a net force is needed between them) share no place of
   their edges; and for positive clock rates the edge of `q`, read by `p`, is
-  `κ + W_T(P, Q) ≤ W_T(P, x)`: it moves one-for-one with the f · dr between the observers;
+  `κ + W_T(P, Q)/C² ≤ W_T(P, x)/C²`: it moves one-for-one with the f · dr between the observers;
 * (I3) the observer at infinite distance (`f = 1`): `E_cap·f_x ≤ ε`;
 * (own) where `ε < E_cap`, no observer with a positive clock rate has its own place on or beyond its
   edge;
@@ -319,14 +352,20 @@ places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
   `D = γ c`.
 
 Labels, as BOUNDARY_DERIVATION has them. The registration statement: HINT (the author's msg_151,
-msg_139, msg_175), on the law list. `ε > 0`: Granularity's smallest transition, an anchor
-(OBSERVED, used as the anchor: Planck's constant, msg_874). `E_cap`, the largest own energy of a
-quantum: a positive real hypothesis whose finiteness is NOT derived (BOUNDARY_DERIVATION STOP 2):
-the value `κ = ln(E_cap/ε)` is finite exactly because the statement takes `E_cap` as a real number;
+msg_139, msg_175; and msg_1241 for the smallest transition), on the law list. `ε > 0`:
+Granularity's smallest transition, an anchor (OBSERVED, used as the anchor: Planck's constant,
+msg_874).
+The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
+manuscript about them is to be released in the near future.
+The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
+`E_cap`, the energy of the largest own amount of energy of a quantum, `E_cap = 𝓜_max·C²`: `𝓜_max`
+is a defined symbol (msg_1247, quoted above), and the statement holds for every finite value of
+it, every real `E_cap` with `ε ≤ E_cap` (`hcap`); the value `κ = ln(E_cap/ε)` is finite for each.
 (E₀) needs no `E_cap`. `ε` and `E_cap` are own readings, the same number in every observer's own
-units (DEFINITION, SA-4, for `ε` through Planck's constant; for `E_cap` part of STOP 2,
-CHECK-BOUNDARY C5). The share `f_x/f_P` of what the observer receives from `x`: DERIVED
-(BOUNDARY_DERIVATION D1, D2: the bridge's factor `Γ(P, x) = f_P/f_x = exp(W_T(P, x))`, B4 to B6
+units (DEFINITION, SA-4, for `ε` through Planck's constant; for `E_cap` by its definition as one
+symbol for every observer's own units, CHECK-BOUNDARY C5). The share `f_x/f_P` of what the observer
+receives from `x`: DERIVED (BOUNDARY_DERIVATION D1, D2: the bridge's factor
+`Γ(P, x) = f_P/f_x = exp(W_T(P, x)/C²)`, B4 to B6
 and D1 of BRIDGE_PROOF, from A3.1 and A3.2, in an arrangement every part of which is still);
 `bridge_between_two_places` (`Proofs\General\Scale.lean`) imports this module and is not called
 here; its factor is CB-L1's first conjunct, called in (path). `onOrBeyond`: DEFINITION. The clock
@@ -589,16 +628,17 @@ a place `x` (a real number in A's units; positive where a conjunct says so) and 
 `R > 0` of that surface; with `Λ_P = 2G·(𝓜_in/f_P)/C²` (`lengthOf`) the length of the amount the
 observer at `p` reads inside, `𝓜_in/f_P`, and `Λ_x` likewise with `f_x`:
 
-* (i) `Λ_P = Λ_x·exp(−W)` with `W = ln f_P − ln f_x`; and along every path at `T` from the surface
-  (`x a`) to the observer (`x b`) with the clock step, a positive clock rate and a continuous
-  integrand, `W` is the integral of f · dr along it, from the surface to the observer (the sign
-  convention of `length_between_observers`, which is called: `W` runs from the first end to the
-  second, `f_second/f_first = exp(W)`), and `Λ_P = Λ_x·exp(−W)` with that integral;
+* (i) `Λ_P = Λ_x·exp(−W/C²)` with `W/C² = ln f_P − ln f_x`; and along every path at `T` from the
+  surface (`x a`) to the observer (`x b`) with the clock step, a positive clock rate and a
+  continuous integrand, `W/C²` is the Lean integral along it (`W` the integral of f · dr), from the
+  surface to the observer (the sign convention of `length_between_observers`, which is called: `W`
+  runs from the first end to the second, `f_second/f_first = exp(W/C²)`), and
+  `Λ_P = Λ_x·exp(−W/C²)` with that integral;
 * (ii) with `ā·R² = G·𝓜_in/f_x` (the law each observer writes, on the clock surface, with `ā` the
   mean holding acceleration over it: a hypothesis, DERIVED in `LAW_DERIVATION.md` D0-S from the
   hint H-P and the observation at infinite distance): `Λ_x/R = 2·ā·R/C²`;
-* (iii) for `𝓜_in > 0`: `R ≤ Λ_P` exactly when `W ≤ ln(Λ_x/R)`: one condition on a finite value of
-  the integral between the observer and the surface;
+* (iii) for `𝓜_in > 0`: `R ≤ Λ_P` exactly when `W/C² ≤ ln(Λ_x/R)`: one condition on a finite value
+  of the integral between the observer and the surface;
 * (iv) observers with the same clock rate have the same condition; and for `𝓜_in ≠ 0`, observers
   whose surfaces meet (`R = Λ_P` and `R = Λ_Q`) have the same clock rate: observers between whom the
   integral is not zero share no surface;
@@ -610,11 +650,22 @@ observer at `p` reads inside, `𝓜_in/f_P`, and `Λ_x` likewise with `f_x`:
 
 What is derived and what is read. The surface and its dependence on the integral of f · dr are
 derived: (i) from A3.2 (`m = 𝓜/f`) and CB-L1; (ii) from law (T) (D0-S); (iii) to (vi) by
-mathematics. Reading this surface as the observer's causal boundary is the author's HINT:
+mathematics; on the surface the observer's own law, written with the amount it reads, gives
+`2·G·m_P/(C²·R) = 2·ā_P·R/C² = 1` (`own_length_surface_equality`). Reading this surface as the
+causal boundary of the observer in whose frame the calculation is done is the author's HINT; it
+is not made in this theorem. The author's words, each read in the archive:
 The author (25 November 2026, msg_625): "yes (as long as this is what conservation laws and the math say)"
-and msg_1119; it is not made in this theorem. The area radius `R` is read on the rulers, which for
-an arrangement that is not round are not yet joined into one geometry of the places (BRIDGE_PROOF
-section 9, item 1; LAW_DERIVATION section 9, item 2). No statement names Einstein's equations.
+The author (3 December 2026, msg_1119): "The general rule is that if a net force is required to move from one frame of reference to another, then they have different event horizons."
+The author (3 December 2026, msg_1240): "The definition of the causual boundary is where the math breaks down."
+The author (3 December 2026, msg_1243): "The causal boudary of the frame of reference we're doing the calculations in."
+The area radius `R` is read on the rulers. The rods of the observers on platforms follow from
+f · dr through the bridge (`bridge_between_two_places`) for every family of observers in free
+motion with the bridge's speed and a time shared with the platforms (`joined_rods_from_bridge`:
+`h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family carries one flat grid at a
+place, for an arbitrary distribution, is not yet understood (RULERS_FROM_CYCLES section 7, item 1;
+CHECK-DERIV section 5). At the centre of a body:
+The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
+No statement names Einstein's equations.
 
 Labels: `lengthOf`: DEFINITION; the amount read, `𝓜_in/f`: DEFINITION (A3.2, A3 item 3); the clock
 step in (i): DERIVED (`clockStep_from_conservation`); `ā·R² = G·𝓜_in/f_x`: DERIVED in
@@ -748,6 +799,75 @@ theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
       rw [le_div_iff₀ hc2] at h
       nlinarith
 
+/-- **On the own-length surface: the equality case** (REV-10, R10-24; added by LEAN-6E,
+3 December 2026). For every real normed space `E` of places, every setting `S`, every clock rate
+`f` on moments and places, every moment `T`, every amount `𝓜_in` inside the clock surface (a real
+number in A's units), every area radius `R > 0` (`hR`, mathematics) and every observer at `p` with
+`f_P > 0` (`hp`, mathematics), with `m_P = 𝓜_in/f_P` the amount it reads inside (DEFINITION, A3.2,
+A3 item 3) and `Λ_P = 2G·m_P/C²` (`lengthOf`, DEFINITION):
+
+* `R = Λ_P` exactly when `2·G·m_P/(C²·R) = 1`;
+* for every `ā_P` with `ā_P·R² = G·m_P` (the observer's own law on the clock surface, in its own
+  units: law (T), DERIVED in LAW_DERIVATION D0-S from H-P, HINT, and D12, OBSERVED; a hypothesis
+  here): `R = Λ_P` exactly when `2·ā_P·R/C² = 1`;
+* for `𝓜_in > 0` and every place `x` with `f_x > 0`: `R = Λ_P` exactly when
+  `ln f_P − ln f_x = ln(Λ_x/R)` (the equality case of conjunct (iii) of
+  `own_length_surface_of_every_observer`, which is called).
+
+It places nothing where a clock rate reaches zero, and its reading as the observer's causal
+boundary is the author's HINT, as `own_length_surface_of_every_observer` says; it is not made
+here. Class (G3): every space of places, every moment, every clock rate, every amount inside, every
+area radius, every observer; no body, centre, chosen clock, power or value; the numerals `2` and
+`1` are the mathematics' own (the `2` of `Λ = 2G·m/C²`; `= 1` is the equality itself).
+There is no difference between inside and outside L: no hypothesis or conclusion names `L`. -/
+theorem own_length_surface_equality {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 < R)
+    (p : E) (hp : 0 < f (T, p)) :
+    (R = lengthOf S (Min / f (T, p)) ↔ 2 * S.G * (Min / f (T, p)) / (S.c ^ 2 * R) = 1) ∧
+      (∀ aP : ℝ, aP * R ^ 2 = S.G * (Min / f (T, p)) →
+        (R = lengthOf S (Min / f (T, p)) ↔ 2 * aP * R / S.c ^ 2 = 1)) ∧
+      (0 < Min → ∀ x : E, 0 < f (T, x) →
+        (R = lengthOf S (Min / f (T, p)) ↔
+          Real.log (f (T, p)) - Real.log (f (T, x)) =
+            Real.log (lengthOf S (Min / f (T, x)) / R))) := by
+  have hc2 : 0 < S.c ^ 2 := by have := S.hc; positivity
+  have hRne := hR.ne'
+  have h1 : R = lengthOf S (Min / f (T, p)) ↔
+      2 * S.G * (Min / f (T, p)) / (S.c ^ 2 * R) = 1 := by
+    unfold lengthOf
+    rw [div_eq_one_iff_eq (mul_ne_zero hc2.ne' hRne), eq_div_iff hc2.ne']
+    constructor <;> intro h <;> linarith
+  refine ⟨h1, fun aP haP => ?_, fun hM x hx => ?_⟩
+  · have e : 2 * S.G * (Min / f (T, p)) / (S.c ^ 2 * R) = 2 * aP * R / S.c ^ 2 := by
+      rw [mul_assoc 2 S.G, ← haP]
+      field_simp
+    rw [h1, e]
+  · have hΛx : 0 < lengthOf S (Min / f (T, x)) := by
+      unfold lengthOf; have := S.hG; positivity
+    have hΛp : 0 < lengthOf S (Min / f (T, p)) := by
+      unfold lengthOf; have := S.hG; positivity
+    have hi := (own_length_surface_of_every_observer S f T Min R hR).1 p x hp hx
+    have hex : Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x)))) =
+        f (T, x) / f (T, p) := by
+      rw [neg_sub, ← Real.log_div hx.ne' hp.ne', Real.exp_log (div_pos hx hp)]
+    constructor
+    · intro hReq
+      rw [hReq, hi, hex, ← Real.log_div hp.ne' hx.ne']
+      congr 1
+      field_simp
+    · intro hW
+      have h2 : f (T, p) / f (T, x) = lengthOf S (Min / f (T, x)) / R := by
+        rw [← Real.log_div hp.ne' hx.ne'] at hW
+        exact Real.log_injOn_pos (div_pos hp hx) (div_pos hΛx hR) hW
+      have hΛx0 := hΛx.ne'
+      have hR' : R = lengthOf S (Min / f (T, x)) / (f (T, p) / f (T, x)) := by
+        rw [h2]
+        field_simp
+      rw [hi, hex, hR']
+      have := hp.ne'
+      have := hx.ne'
+      field_simp
+
 end Proofs.General.CausalBoundary
 
 /-! ## The axioms of every theorem -/
@@ -757,3 +877,4 @@ end Proofs.General.CausalBoundary
 #print axioms Proofs.General.CausalBoundary.length_between_observers
 #print axioms Proofs.General.CausalBoundary.registration_edge_of_every_observer
 #print axioms Proofs.General.CausalBoundary.own_length_surface_of_every_observer
+#print axioms Proofs.General.CausalBoundary.own_length_surface_equality

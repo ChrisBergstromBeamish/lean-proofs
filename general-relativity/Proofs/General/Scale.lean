@@ -57,7 +57,12 @@ The author (3 December 2026): "Every lean proof must prove that it is general."
   `h = 1 + (Γ² − 1) n n`, `n` the direction of the motion (`Γ` along the motion, unchanged across
   it), by B2. For the family along the force the shared time exists exactly where `|∇F_P|` is the
   same along every clock surface (LAW_DERIVATION, D0-R): round arrangements meet it; for an
-  arbitrary distribution it is a further relation on the clock rates.
+  arbitrary distribution it is a further relation on the clock rates. Added by LEAN-6E after
+  REV-10: `joined_rods_inverse`, the inverse of the joined rods is `joinedRods (f/f_P) n`, so
+  `h⁻¹(n, n) = (f/f_P)²`, and `h⁻¹(n, n) = f²` with the observer at infinite distance as the
+  reference (`joined_rods_inverse_reference_A`); `joined_rods_needs_f_le`, the speed of the
+  bridge holds only where `f ≤ f_P`; `joined_rods_member`, for every function `ω` with a
+  derivative, the family along `∇ω` meets every hypothesis (its force is along `∇|∇ω|`).
 * **RC-2, `joined_rods_scale_free`** (RULERS_FROM_CYCLES, sections 3 and 6, steps 4 and 5). The
   joined rods are the same when every clock and the reference value are multiplied by one factor
   `N > 0`; and the map `β² Γ² n n + β (1 − n n)` of them is of the joined form for some factor in
@@ -97,7 +102,7 @@ there is no difference between inside and outside `L`.
   `g = f·w`, `w` the work per unit rest amount that the observer on the platform reads; no ruler
   enters (for any real normed space of places, at a moment and place:
   `balance_iff_clockStep_anySpace`, the same file). **The work step** (`hwork`),
-  `d ln γ = −g·dℓ/C²` along the path: DERIVED from A3.1 and
+  `d ln γ = −g(dx)/(C² f) = −w(dx)/C²` along the path: DERIVED from A3.1 and
   A3.2 (BRIDGE_PROOF D1, D2; T1 `free_amount_constant_from_conservation`,
   `Proofs\General\Motion.lean`), with the clock step, for an arrangement every part of which is
   still: every entry other than the free body's keeps its value in A's units at the order of its
@@ -121,12 +126,13 @@ General relativity: no statement of it is a premise, and none is used or compare
 
 ## What this module does not show
 
-* The rulers at every place of an arrangement of N bodies (B4, `rulers_every_place`): which
-  observers in free motion keep A's rulers at a place is not yet understood (AUDIT-6-B, the ALARM
-  of section 2.1). B2 holds for every velocity field; it does not say that one family with A's flat
-  grid exists for every arrangement. The joined rods hold for every such family once the reference
-  value `f_P` is named; which reference's free observers carry one flat grid at a place is not yet
-  understood where no order of building exists (RULERS_FROM_CYCLES, section 7, item 1).
+* The rulers at every place of an arrangement of N bodies (B4): the rods of the observers on
+  platforms follow from f · dr through the bridge (`bridge_between_two_places`) for every family of
+  observers in free motion with the bridge's speed and a time shared with the platforms
+  (`joined_rods_from_bridge`: `h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family
+  carries one flat grid at a place, for an arbitrary distribution, is not yet understood
+  (RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5). At the centre of a body:
+  The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
 * B3 and part (iii) of the bridge for an arrangement whose parts move (STUB-AT-ONCE); for an
   arrangement that changes in time, (i), (ii) and (iv) at each moment are CB-L1
   (`length_between_observers`).
@@ -309,8 +315,8 @@ observers in free motion share):
   enters (`ClockStepOn`, ConservationGeneral.lean:131);
 * `hf`: the clock rate is not zero on the path: mathematics;
 * `hwork`, **the work step**: the energy factor `γ` of the free body, as the observer on a platform
-  at its place reads it, changes along the path by `d ln γ = −g·dℓ/C²` with the step
-  `g·dℓ = g(dx)/f` of the clock step: DERIVED from A3.1 and A3.2 (BRIDGE_PROOF D1, D2; T1
+  at its place reads it, changes along the path by `d ln γ = −g(dx)/(C² f) = −w(dx)/C²`: DERIVED
+  from A3.1 and A3.2 (BRIDGE_PROOF D1, D2; T1
   `free_amount_constant_from_conservation`, `Proofs\General\Motion.lean`), with the clock step, for
   an arrangement every part of which is still: every entry other than the free body's keeps its
   value in A's units at the order of its rest amount (premise P6 of the clock-step derivation; "at
@@ -342,7 +348,7 @@ theorem free_amount_constant {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   exact product_constant (fun s => f (x s)) γ (fun s => g (x s) (x' s) / (C ^ 2 * f (x s))) a b
     hφ hwork
 
-/-! ## 3. The bridge between two places: clocks, amounts and rulers from the integral of f · dr -/
+/-! ## 3. The bridge between any places: clocks, amounts and rulers from the integral of f · dr -/
 
 section Bridge
 
@@ -352,7 +358,9 @@ open Proofs.General.CausalBoundary
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The integral of f · dr along the path `x` from `x a` to `x b`, per unit of `C²`:
-`∫ g(x′)/(C² f) ds = ∫ g·dℓ / C²` with `dℓ = dr/f` (SameClock's integrand). A definition. -/
+`∫ g(x′)/(C² f) ds`, which with `g = f·w` (`clockStep_from_conservation`) is `∫ w(x′)/C² ds`, `w`
+the work per unit rest amount that the observers on platforms read (SameClock's integrand; no ruler
+enters). A definition. -/
 noncomputable def fdrIntegral (C : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E)
     (a b : ℝ) : ℝ :=
   ∫ s in a..b, g (x s) (x' s) / (C ^ 2 * f (x s))
@@ -360,14 +368,11 @@ noncomputable def fdrIntegral (C : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] �
 /-- The one factor between the places `P` and `Q`: `Γ(P, Q) = f_P / f_Q`. A definition. -/
 noncomputable def bridgeFactor (f : E → ℝ) (P Q : E) : ℝ := f P / f Q
 
-/-- **The bridge between two places** (the author's request of 3 December 2026).
+/-- **The bridge between any places `P` and `Q`** (the author's request of 3 December 2026).
 
-The author (3 December 2026, msg_1229): "I feel like we need to make the proof that shows how the
-curvature of two points derived from f dot dr lets us calculate the change in rulers, mass and
-scale. This was intuitive to me, but maybe not to the agents."
+The author (3 December 2026, msg_1229): "I feel like we need to make the proof that shows how the curvature of two points derived from f dot dr lets us calculate the change in rulers, mass and scale. This was intuitive to me, but maybe not to the agents."
 
-The author (26 November 2026, msg_657): "The bridge is f dot dr and the energy required to go from
-one frame of reference to another."
+The author (26 November 2026, msg_657): "The bridge is f dot dr and the energy required to go from one frame of reference to another."
 
 For every real inner-product space `E` of places, every setting `S`, every clock rate `f` and amount
 `m` of the place alone (the clock rate does not change in time), every acceleration `g` that holds
@@ -376,8 +381,9 @@ the clock step on it (`hstep`: DERIVED from A3.1 and A3.2, CLOCKSTEP_DERIVATION,
 `clockStep_from_conservation`, `Proofs\General\Clock.lean`; with `g = f·w`, `w` the work per unit
 rest amount that the observer on the platform reads; no ruler enters), a positive clock rate
 (`hpos`) and a continuous integrand (`hk`) (mathematics), and conservation at `P` and `Q`,
-`f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION, axiom A3 item 3); with `W/C² = ∫ g·dℓ/C²` the integral of
-f · dr from `P` to `Q` per unit of `C²` (`fdrIntegral`) and the one factor `Γ = f_P/f_Q`:
+`f · m = 𝓜` (`hmP`, `hmQ`: DEFINITION, axiom A3 item 3); with
+`W/C² = ∫ g(x′)/(C² f) ds = ∫ w(x′)/C² ds` (`fdrIntegral`), `W` the integral of f · dr from `P` to
+`Q`, and the one factor `Γ = f_P/f_Q`:
 
 * `Γ = exp(−W/C²)` (the sign derived from `clock_ratio_eq_fdr_integral`, SameClock:47:
   `ln(f_Q/f_P) = W/C²`);
@@ -662,11 +668,16 @@ B2, `faller_split`).
 For every real inner-product space `E` of places (its inner product: the one flat grid of the rods
 that the observers in free motion carry; premise 4 for the free observers: HINT, as B2's reading),
 every `C ≠ 0`, every set `U` of places, every clock rate `f` positive on `U`, every reference value
-`f_P > 0` (any observer's clock rate; no reference is chosen), every field `v` of velocities of
+`f_P > 0` (any observer's clock rate; no reference is chosen), read as the family's energy factor
+in A's units, `γ·f`, the same for every member (the clock rate of the place where its members are
+at rest, if they pass one; with the bridge for every starting energy factor, any value); the speed
+`hv` can hold only where `f ≤ f_P` (`joined_rods_needs_f_le`), so the family's grid holds no place
+where `f > f_P`; every field `v` of velocities of
 observers in free motion whose speed is the bridge's, `|v|² = C²(1 − Γ⁻²)` with `Γ = f_P/f` at every
 place of `U` (`hv`; the bridge, `bridge_between_two_places_at_rest`: the speed of an observer let go
-at rest where the clock rate is `f_P`), in any direction (not only along the force), and every
-function `w` of the place with
+at rest where the clock rate is `f_P`), in any direction (not only along the force), (for every
+function `ω` the family along `∇ω` is a member, `joined_rods_member`; its force is along
+`∇|∇ω|`) and every function `w` of the place with
 
 * `hw`, **the time the family shares with the observers on platforms**: `∇w = v/(C²F)` at every
   place of `U`, written exactly as `faller_split` writes its condition (B2: the time `T = t + w` is
@@ -755,6 +766,177 @@ theorem joined_rods_from_bridge {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → 
   congr 1
   ring
 
+/-- A step of `joined_rods_inverse` (REV-10, R10-13; added by LEAN-6E, 3 December 2026): for every
+`Γ ≠ 0` and every unit direction `n`, the joined rods of `Γ` and of `Γ⁻¹` are inverse to each other,
+and the joined rods of `Γ⁻¹` have the value `Γ⁻²` on `n`. Mathematics (algebra). Class: every
+space, every `Γ ≠ 0`, every unit direction, every vector. -/
+theorem joinedRods_inverse (Γ : ℝ) (hΓ : Γ ≠ 0) (n : E) (hn : ‖n‖ = 1) (ξ : E) :
+    joinedRods Γ n (joinedRods Γ⁻¹ n ξ) = ξ ∧ joinedRods Γ⁻¹ n (joinedRods Γ n ξ) = ξ ∧
+      inner ℝ n (joinedRods Γ⁻¹ n n) = Γ⁻¹ ^ 2 := by
+  have hnn : inner ℝ n n = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hn, one_pow]
+  have key : ∀ A B : ℝ, A * B = 1 → joinedRods A n (joinedRods B n ξ) = ξ := by
+    intro A B hAB
+    unfold joinedRods
+    rw [inner_add_right, real_inner_smul_right, hnn, add_assoc, ← add_smul]
+    have h2 : A ^ 2 * B ^ 2 = 1 := by rw [← mul_pow, hAB, one_pow]
+    have : (B ^ 2 - 1) * inner ℝ n ξ + (A ^ 2 - 1) * (inner ℝ n ξ + (B ^ 2 - 1) * inner ℝ n ξ * 1)
+        = 0 := by
+      linear_combination (inner ℝ n ξ) * h2
+    rw [this, zero_smul, add_zero]
+  refine ⟨key Γ Γ⁻¹ (mul_inv_cancel₀ hΓ), key Γ⁻¹ Γ (inv_mul_cancel₀ hΓ), ?_⟩
+  unfold joinedRods
+  rw [inner_add_right, real_inner_smul_right, hnn]
+  ring
+
+/-- **The inverse of the joined rods** (REV-10, R10-13; added by LEAN-6E, 3 December 2026). Under
+the hypotheses of `joined_rods_from_bridge`, with their labels (`hf`, `hfP`, `C ≠ 0` mathematics;
+`hv` the bridge's speed, the bridge's labels; `hw` the class, a family with a time shared with the
+platforms), at every place `y` of `U` and for every unit direction `n` of the family's motion
+(`v y = |v y| n`): the rods of the observers on platforms, `h = joinedRods (f_P/f) n`, have the
+inverse `joinedRods (f/f_P) n` (`h ∘ joinedRods (f/f_P) n` and `joinedRods (f/f_P) n ∘ h` are the
+identity), and `h⁻¹(n, n) = (f/f_P)²`. With the observer at infinite distance as the reference
+(`f_P = 1`, A's units: a conversion to one observer's units) this is `h⁻¹(n, n) = f²`
+(`joined_rods_inverse_reference_A`): for the family moving along the force, the condition for
+reading `g` as the accelerometer reading laid on the grid's ruler along the force. Class: every
+space of places, every clock rate, every reference value, every family with the bridge's speed and
+a shared time, every place of `U`; no body, centre, number of bodies or region is named. -/
+theorem joined_rods_inverse {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) (w : E → ℝ)
+    (hw : ∀ y ∈ U, HasFDerivAt w ((C ^ 2 * fallerF C (v y))⁻¹ • innerSL ℝ (v y)) y)
+    (y : E) (hy : y ∈ U) (n : E) (hn : ‖n‖ = 1) (hvn : v y = ‖v y‖ • n) :
+    (∀ ξ : E, fallerH C (v y) (joinedRods (f y / fP) n ξ) = ξ) ∧
+      (∀ ξ : E, joinedRods (f y / fP) n (fallerH C (v y) ξ) = ξ) ∧
+      inner ℝ n (joinedRods (f y / fP) n n) = (f y / fP) ^ 2 := by
+  obtain ⟨-, -, -, -, -, -, -, hrods⟩ := joined_rods_from_bridge hC U f fP hf hfP v hv w hw y hy
+  have hΓ : fP / f y ≠ 0 := (div_pos hfP (hf y hy)).ne'
+  have hinv : (fP / f y)⁻¹ = f y / fP := inv_div fP (f y)
+  have k := fun ξ => joinedRods_inverse (fP / f y) hΓ n hn ξ
+  refine ⟨fun ξ => ?_, fun ξ => ?_, ?_⟩
+  · rw [hrods n hn hvn]
+    have := (k ξ).1
+    rwa [hinv] at this
+  · rw [hrods n hn hvn]
+    have := (k ξ).2.1
+    rwa [hinv] at this
+  · have := (k n).2.2
+    rwa [hinv] at this
+
+/-- **With the observer at infinite distance as the reference, `h⁻¹(n, n) = f²`** (REV-10,
+R10-13; added by LEAN-6E, 3 December 2026). The instance `f_P = 1` (A's units: a conversion to one
+observer's units) of `joined_rods_inverse`: under the hypotheses of `joined_rods_from_bridge` with
+`f_P = 1`, with their labels, at every place of `U` and for the unit direction `n` of the family's
+motion, the rods of the observers on platforms have the inverse `joinedRods f n`
+(`h ∘ joinedRods f n` is the identity), and its value on `n` is `f²`. For the family moving along
+the force, this is the condition `h⁻¹(n, n) = f²` for reading `g` as the accelerometer reading laid
+on the grid's ruler along the force. Class: as `joined_rods_inverse`. -/
+theorem joined_rods_inverse_reference_A {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (1 / f y)⁻¹ ^ 2)) (w : E → ℝ)
+    (hw : ∀ y ∈ U, HasFDerivAt w ((C ^ 2 * fallerF C (v y))⁻¹ • innerSL ℝ (v y)) y)
+    (y : E) (hy : y ∈ U) (n : E) (hn : ‖n‖ = 1) (hvn : v y = ‖v y‖ • n) :
+    (∀ ξ : E, fallerH C (v y) (joinedRods (f y) n ξ) = ξ) ∧
+      inner ℝ n (joinedRods (f y) n n) = f y ^ 2 := by
+  obtain ⟨h1, -, h3⟩ := joined_rods_inverse hC U f 1 hf one_pos v hv w hw y hy n hn hvn
+  have e : f y / 1 = f y := div_one (f y)
+  rw [e] at h1 h3
+  exact ⟨h1, h3⟩
+
+omit [InnerProductSpace ℝ E] in
+/-- **The hypotheses of `joined_rods_from_bridge` hold only where `f ≤ f_P`** (REV-10, R10-14 (a);
+added by LEAN-6E, 3 December 2026; CHECK-DERIV L-5). For every `C ≠ 0`, every set `U`, every
+clock rate `f` positive on `U` (`hf`, mathematics), every reference value `f_P > 0` (`hfP`,
+mathematics) and every field `v` with the bridge's speed `|v|² = C²(1 − (f_P/f)⁻²)` on `U` (`hv`,
+the bridge's labels): `f ≤ f_P` at every place of `U`. So the family's grid holds no place where
+`f > f_P`. Mathematics. Class: every space, every clock rate, every reference value, every field of
+velocities, every set of places. -/
+theorem joined_rods_needs_f_le {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) :
+    ∀ y ∈ U, f y ≤ fP := by
+  intro y hy
+  have hfy := hf y hy
+  have hC2 : 0 < C ^ 2 := by positivity
+  have h0 : 0 ≤ C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2) := by rw [← hv y hy]; positivity
+  have h1 : (fP / f y)⁻¹ ^ 2 ≤ 1 := by
+    have := (mul_nonneg_iff_of_pos_left hC2).mp h0
+    linarith
+  have h2 : (fP / f y)⁻¹ = f y / fP := inv_div fP (f y)
+  rw [h2] at h1
+  have h3 : f y / fP ≤ 1 := by
+    have hpos : 0 ≤ f y / fP := by positivity
+    nlinarith
+  rwa [div_le_one hfP] at h3
+
+/-- The clock share of the family whose shared time has the gradient `u`:
+`F(u) = 2/(1 + √(1 + 4C²|u|²))`, the root in `(0, 1]` of `C²|u|²F² + F = 1`. A definition (REV-10,
+R10-14 (b); added by LEAN-6E). -/
+noncomputable def shareOf (C : ℝ) (u : E) : ℝ := 2 / (1 + Real.sqrt (1 + 4 * C ^ 2 * ‖u‖ ^ 2))
+
+omit [InnerProductSpace ℝ E] in
+/-- A step of `joined_rods_member`: the share is positive. Mathematics. -/
+theorem shareOf_pos (C : ℝ) (u : E) : 0 < shareOf C u := by
+  unfold shareOf
+  positivity
+
+omit [InnerProductSpace ℝ E] in
+/-- A step of `joined_rods_member`: the share is a root of `C²|u|²F² + F = 1`. Mathematics. -/
+theorem shareOf_eq (C : ℝ) (u : E) :
+    C ^ 2 * ‖u‖ ^ 2 * shareOf C u ^ 2 + shareOf C u = 1 := by
+  unfold shareOf
+  set s := Real.sqrt (1 + 4 * C ^ 2 * ‖u‖ ^ 2) with hs
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
+  have hs2 : s ^ 2 = 1 + 4 * C ^ 2 * ‖u‖ ^ 2 := Real.sq_sqrt (by positivity)
+  have h1 : (1 + s) ≠ 0 := by positivity
+  field_simp
+  nlinarith [hs2]
+
+/-- **The class of `joined_rods_from_bridge` has a member for every function `ω` with a derivative,
+every reference value `f_P > 0` and every `C ≠ 0`** (REV-10, R10-14 (b); added by LEAN-6E,
+3 December 2026; CHECK-DERIV section 5). With `u = ∇ω` on `U` (`hω`, mathematics),
+`F = F(u) = 2/(1 + √(1 + 4C²|u|²))`, `v = C²F·u` and `f = f_P·√F`: `f > 0` on `U`; the speed is
+the bridge's, `|v|² = C²(1 − (f_P/f)⁻²)`; `F` is the share `1 − |v|²/C²` of `v`; and `ω` is the
+time shared with the platforms, `∇ω = v/(C²F)` (the hypothesis `hw` of `joined_rods_from_bridge`).
+The family moves along `∇ω`; its clock rate is a function of `|∇ω|`, so its force is along
+`∇|∇ω|`, which need not be the direction of `∇ω`: a family that does not move along the force.
+That its members are straightest paths of the 4-metric is not stated here. Class: every space of
+places, every function `ω` with a derivative on `U`, every reference value, every `C ≠ 0`; no
+body, centre, number of bodies or region is named. -/
+theorem joined_rods_member {C : ℝ} (hC : C ≠ 0) (U : Set E) (ω : E → ℝ) (u : E → E)
+    (hω : ∀ y ∈ U, HasFDerivAt ω (innerSL ℝ (u y)) y) (fP : ℝ) (hfP : 0 < fP) :
+    (∀ y ∈ U, 0 < fP * Real.sqrt (shareOf C (u y))) ∧
+      (∀ y ∈ U, ‖(C ^ 2 * shareOf C (u y)) • u y‖ ^ 2 =
+        C ^ 2 * (1 - (fP / (fP * Real.sqrt (shareOf C (u y))))⁻¹ ^ 2)) ∧
+      (∀ y ∈ U, fallerF C ((C ^ 2 * shareOf C (u y)) • u y) = shareOf C (u y)) ∧
+      ∀ y ∈ U, HasFDerivAt ω ((C ^ 2 * fallerF C ((C ^ 2 * shareOf C (u y)) • u y))⁻¹ •
+        innerSL ℝ ((C ^ 2 * shareOf C (u y)) • u y)) y := by
+  have hC2 : 0 < C ^ 2 := by positivity
+  have hFfaller : ∀ y, fallerF C ((C ^ 2 * shareOf C (u y)) • u y) = shareOf C (u y) := by
+    intro y
+    have hq := shareOf_eq C (u y)
+    unfold fallerF
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    field_simp
+    linear_combination (-1 : ℝ) * hq
+  refine ⟨fun y _ => by have := shareOf_pos C (u y); positivity, fun y _ => ?_,
+    fun y _ => hFfaller y, fun y hy => ?_⟩
+  · have hF := shareOf_pos C (u y)
+    have hq := shareOf_eq C (u y)
+    have hsq : Real.sqrt (shareOf C (u y)) ^ 2 = shareOf C (u y) := Real.sq_sqrt hF.le
+    have hsq0 : 0 < Real.sqrt (shareOf C (u y)) := Real.sqrt_pos.mpr hF
+    have e : (fP / (fP * Real.sqrt (shareOf C (u y))))⁻¹ = Real.sqrt (shareOf C (u y)) := by
+      field_simp
+    rw [e, hsq, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    linear_combination (C ^ 2) * hq
+  · rw [hFfaller y]
+    have hF := shareOf_pos C (u y)
+    have hk : C ^ 2 * shareOf C (u y) ≠ 0 := by positivity
+    convert hω y hy using 1
+    ext z
+    simp only [smul_apply, innerSL_apply_apply, real_inner_smul_left,
+      smul_eq_mul]
+    field_simp
+
 /-- Every unit direction `n` in a space of two or more distance coordinates has a nonzero direction
 across it (mathematics: the orthogonal complement of `n` is not zero). -/
 theorem exists_across [FiniteDimensional ℝ E] (hE : 2 ≤ Module.finrank ℝ E) (n : E) :
@@ -821,5 +1003,12 @@ end Proofs.General.Scale
 #print axioms Proofs.General.Scale.bridge_between_two_places
 #print axioms Proofs.General.Scale.bridge_between_two_places_at_rest
 #print axioms Proofs.General.Scale.joined_rods_from_bridge
+#print axioms Proofs.General.Scale.joinedRods_inverse
+#print axioms Proofs.General.Scale.joined_rods_inverse
+#print axioms Proofs.General.Scale.joined_rods_inverse_reference_A
+#print axioms Proofs.General.Scale.joined_rods_needs_f_le
+#print axioms Proofs.General.Scale.shareOf_pos
+#print axioms Proofs.General.Scale.shareOf_eq
+#print axioms Proofs.General.Scale.joined_rods_member
 #print axioms Proofs.General.Scale.exists_across
 #print axioms Proofs.General.Scale.joined_rods_scale_free

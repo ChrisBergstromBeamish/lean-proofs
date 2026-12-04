@@ -44,7 +44,9 @@ the covariant second derivative of the clock rate (a derivative, not a curvature
   `4πG` minus `𝓜(B)`; (iv) conservation through every box in the open set holds exactly when the
   curvature totals `(C²/4πG)∫_B √(det h)·h^{ab}∇_a∇_b f d³x` equal the amount totals `𝓜(B)` on every
   box, and exactly when they are equal on every bounded Borel region whose closure lies in the open
-  set.
+  set. `conserved_iff_ricci_totals` (added by LEAN-6E after REV-10, R10-19) states (iv) with the
+  library's `ricci` itself: `(1/4πG)∫ (R₀₀/f)·√(det h) d³x = 𝓜` on every box and on every such
+  region.
 * **The divergence form of the Laplacian on the rulers, `laplacian_divergence_form`** (LAW-2's new
   step): `(1/√det h)·Σᵢ ∂ᵢ(√det h · Σⱼ hⁱʲ ∂ⱼ f) = h^{ab}∇_a∇_b f`, for every rulers and every clock
   rate of the class, at every place; and so `lapBeltrami h f = h^{ab}∇_a∇_b f`. This closes the item
@@ -98,17 +100,27 @@ author allows.
   DERIVED in PATHS_DERIVATION from A3.1, A3.2, A3.4 and special relativity at a place (IMPORT,
   reduced), for arrangements in which every part is still; that it has no part odd in the velocity
   rests on the premise R (in an arrangement that is the same with every velocity of its entries
-  reversed, the reversal of a free path is a free path): UNTRACED, on the law list (CHECK-DERIV
-  P-1).
-* No HINT, no UNTRACED and no OBSERVED premise in LAW-2: it is an identity for every clock and every
-  rulers, and conservation is equivalent to its vanishing. Where the curvature totals are called
-  the law, the hint H-P enters through `law_from_point_amount` (`Proofs\General\Source.lean`), not
-  here. No statement of general relativity is a premise, and nothing is compared with it.
+  reversed, the reversal of a free path is a free path): HINT.
+  The author (3 December 2026, msg_1243): "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case."
+  The conservation laws as used do not exclude a part of the force odd in the velocity
+  (CHECK-DERIV P-1).
+* No HINT, no UNTRACED and no OBSERVED premise is a hypothesis of LAW-2: given the reading
+  `amountReadBox`, it is an identity for every clock and every rulers, and conservation is
+  equivalent to its vanishing. That reading, the amount inside read through the boundary as
+  `K/(G f_p)`, is law (T) read on the boundary (LAW_DERIVATION Step 7), DERIVED by
+  `law_from_point_amount` (`Proofs\General\Source.lean`) from the hint H-P (HINT) and D12
+  (OBSERVED); so the hint enters through the reading, not through a hypothesis. No statement of
+  general relativity is a premise, and nothing is compared with it.
 
 ## What this module does not show
 
-* Which `f` and `h` an arrangement has: results 6.1 and 6.3 (which lengths the rulers give between
-  places is BRIDGE_PROOF section 9, item 1).
+* Which `f` and `h` an arrangement has: results 6.1 and 6.3. The rods of the observers on
+  platforms follow from f · dr through the bridge (`bridge_between_two_places`) for every family
+  of observers in free motion with the bridge's speed and a time shared with the platforms
+  (`joined_rods_from_bridge`: `h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family
+  carries one flat grid at a place, for an arbitrary distribution, is not yet understood
+  (RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5). At the centre of a body:
+  The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
 * Arrangements that change in time and metrics with a time–space part: outside B1's class; their
   metric is not yet derived (P-09, STUB-AT-ONCE).
 * Where the rest-energy equivalent of a potential energy sits: the statement uses totals only.
@@ -367,14 +379,16 @@ noncomputable def boxReadings (C : ℝ) (f : E3 → ℝ) (h : E3 → Matrix (Fin
 
 /-- **The amount the observer on a platform at `p` reads inside the box**, in its own units, through
 the readings on the boundary: `m_B(p) = K(B)/(G f_p) = boxReadings/(4π G f_p)` (LAW_DERIVATION
-section 6). A definition. -/
+section 6). A definition. Its reading as the amount inside is law (T) on the boundary
+(`law_from_point_amount`; H-P, HINT). -/
 noncomputable def amountReadBox (C : ℝ) (f : E3 → ℝ) (h : E3 → Matrix (Fin 3) (Fin 3) ℝ)
     (G : ℝ) (a b : E3) (fp : ℝ) : ℝ :=
   boxReadings C f h a b / (4 * π * G * fp)
 
 /-- **Conservation through the box `Icc a b`** (A3.3 for this closed surface; LAW_DERIVATION section
 7): for every observer on a platform, with clock rate `f_p > 0`, the amount it reads inside,
-converted into A's units, is the complete amount inside, `f_p·m_B(p) = 𝓜(B)`. A definition. -/
+converted into A's units, is the complete amount inside, `f_p·m_B(p) = 𝓜(B)`. A definition.
+`f_p` cancels in `f_p·m_B(p)`, so the condition is the same for every observer by construction. -/
 def ConservedThroughBox (C : ℝ) (f : E3 → ℝ) (h : E3 → Matrix (Fin 3) (Fin 3) ℝ) (G : ℝ)
     (M : MeasureTheory.SignedMeasure E3) (a b : E3) : Prop :=
   ∀ fp : ℝ, 0 < fp → fp * amountReadBox C f h G a b fp = M (Set.Icc a b)
@@ -618,8 +632,10 @@ and every clock rate `f_p > 0` of an observer on a platform:
   the observer reads inside through the readings on the boundary (`amountReadBox`), in its own
   units: the same number for every observer;
 * (iv) conservation through every box in `V` (`ConservedThroughBox`: A3.3 for each box, for every
-  observer) holds exactly when, on every box in `V`, the curvature total
-  `(C²/4πG)∫_B √(det h)·h^{ab}∇_a∇_b f d³x` equals the amount total `𝓜(B)`;
+  observer) holds exactly when, on every box in `V`, the total
+  `(C²/4πG)∫_B √(det h)·h^{ab}∇_a∇_b f d³x` (at every place `C²·h^{ab}∇_a∇_b f = R₀₀/f`, the
+  time–time Ricci component, `laplacian_divergence_form`; the form with `ricci` itself is
+  `conserved_iff_ricci_totals`) equals the amount total `𝓜(B)`;
 * (iv), every region: and exactly when the same equality holds on every bounded Borel set `S`
   whose closure lies in `V`: the curvature totals and the amount totals are the same measure on
   `V` (LAW_DERIVATION section 7, "Every region in boxes": the uniqueness of measures on a
@@ -632,7 +648,9 @@ every finite signed measure of the totals, every moment, every observer on a pla
 `boxReadings`, `amountReadBox`, `ConservedThroughBox`: DEFINITION (A3.2, A3.3; the clock step
 DERIVED, `clockStep_from_conservation`); the totals `M`: DEFINITION (A3 item 1 for a continuum);
 the class: mathematics; the divergence theorem: mathematics (Mathlib). No HINT, no UNTRACED and no
-OBSERVED premise. The totals are used, never a placement of a potential energy. -/
+OBSERVED premise is a hypothesis; the hint H-P enters through the reading `amountReadBox` (law (T)
+on the boundary, `law_from_point_amount`). The totals are used, never a placement of a potential
+energy. -/
 theorem conserved_iff_clock_curvature_totals {C : ℝ} {f : E3 → ℝ}
     {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3} (D : StillArrangement C f h V)
     (M : MeasureTheory.SignedMeasure E3) {G : ℝ} (hG : G ≠ 0) :
@@ -708,6 +726,60 @@ theorem conserved_iff_clock_curvature_totals {C : ℝ} {f : E3 → ℝ}
     · intro hc a b _ hB
       exact hc _ measurableSet_Icc (Metric.isBounded_Icc a b)
         (by rw [isClosed_Icc.closure_eq]; exact hB)
+
+/-- **LAW-2 (iv) with the curvature itself** (REV-10, R10-19; added by LEAN-6E, 3 December 2026).
+For every arrangement of the class `StillArrangement C f h V`, every finite signed measure `M` of
+the totals on the places, every `G ≠ 0` and every moment `t`: conservation through every box in
+`V` (`ConservedThroughBox`: A3.3 for each box, for every observer) holds exactly when
+`(1/4πG)∫_B (R₀₀/f)·√(det h) d³x = 𝓜(B)` on every box `B` in `V`, and exactly when the same holds
+on every bounded Borel set whose closure lies in `V`; `R₀₀` is the time–time component of the
+library's `ricci` of `−C²f²dT² + h` (from `riemann`: the author, msg_1223, the mathematical
+definition of curvature on M3,1). By `laplacian_divergence_form` at every place of `V` and LAW-2
+(`conserved_iff_clock_curvature_totals`).
+
+Hypotheses, with their labels: `D` (the class: mathematics); `M` (the totals: DEFINITION, A3 item
+1 for a continuum); `hG` (mathematics). `ConservedThroughBox` and `amountReadBox`: DEFINITION
+(A3.2, A3.3), with the reading of `amountReadBox` as the amount inside law (T) on the boundary
+(`law_from_point_amount`; H-P, HINT), as LAW-2. Class (G3): every clock rate and every rulers of
+B1's class, every finite signed measure of the totals, every `G ≠ 0`, every moment, every box and
+every bounded Borel region with closure in `V`; no body, centre, number of bodies, chosen clock,
+power, value or special place. The totals are used, never a placement of a potential energy. -/
+theorem conserved_iff_ricci_totals {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
+    {V : Set E3} (D : StillArrangement C f h V) (M : MeasureTheory.SignedMeasure E3) {G : ℝ}
+    (hG : G ≠ 0) (t : ℝ) :
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+        ∫ x in Set.Icc a b, ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x *
+          Real.sqrt (h x).det / (4 * π * G) = M (Set.Icc a b)) ∧
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ S : Set E3, MeasurableSet S → Bornology.IsBounded S → closure S ⊆ V →
+        ∫ x in S, ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x *
+          Real.sqrt (h x).det / (4 * π * G) = M S) := by
+  have hpt : ∀ x ∈ V, ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x *
+      Real.sqrt (h x).det / (4 * π * G) =
+        C ^ 2 / (4 * π * G) * (Real.sqrt (h x).det * lapRulers h f x) := by
+    intro x hx
+    rw [(laplacian_divergence_form D hx t).2.2.2]
+    have := D.f_ne hx
+    field_simp
+  obtain ⟨-, h4, h5⟩ := conserved_iff_clock_curvature_totals D M hG
+  constructor
+  · rw [h4]
+    constructor
+    · intro H a b hab hB
+      rw [MeasureTheory.setIntegral_congr_fun measurableSet_Icc fun x hx => hpt x (hB hx)]
+      exact H a b hab hB
+    · intro H a b hab hB
+      rw [← MeasureTheory.setIntegral_congr_fun measurableSet_Icc fun x hx => hpt x (hB hx)]
+      exact H a b hab hB
+  · rw [h5]
+    constructor
+    · intro H S hS hSb hSV
+      rw [MeasureTheory.setIntegral_congr_fun hS fun x hx => hpt x (hSV (subset_closure hx))]
+      exact H S hS hSb hSV
+    · intro H S hS hSb hSV
+      rw [← MeasureTheory.setIntegral_congr_fun hS fun x hx => hpt x (hSV (subset_closure hx))]
+      exact H S hS hSb hSV
 
 /-! ## 6. The free paths: law (F) on a path exactly when it is a straightest path of the metric -/
 
@@ -904,10 +976,11 @@ amount, or light):
   (`straightestAcc`): the straightest-path equation of `−C²f²dT² + h` with A's time as the
   variable along the path, written with the library's `christoffel` (and `christoffel_blocks`);
 * (ii) on a straightest path, `h(v, v) − C²f²` has the derivative `4(∂_l f vˡ/f)(h(v, v) − C²f²)`:
-  a ray (`h(v, v) = C²f²`: light at `C` on the clock and rulers of every observer on a platform)
-  stays a ray, and a body stays below `C`; and where `h(v, v) < C²f²`, the energy factor
-  `f²/√(f² − h(v, v)/C²) = γf` has derivative zero (the bridge's energy law is the time part of the
-  straightest-path equation).
+  the rate is proportional to `h(v, v) − C²f²`, so, integrated along a straightest path (not a
+  statement here), a ray (`h(v, v) = C²f²`: light at `C` on the clock and rulers of every observer
+  on a platform) stays a ray and a body stays below `C`; and where `h(v, v) < C²f²`, the energy
+  factor `f²/√(f² − h(v, v)/C²) = γf` has derivative zero (the bridge's energy law is the time
+  part of the straightest-path equation).
 
 `light_path` is the instance `h(v, v) = C²f²`.
 
@@ -916,13 +989,16 @@ PATHS_DERIVATION (Steps 1 to 3: the bridge's energy law, `free_amount_constant_f
 in `Proofs\General\Motion.lean`, and the held box, from A3.1, A3.2, A3.4 and special relativity at
 a place, IMPORT reduced by SR-L18 and SR-L19) for arrangements in which every part is still; that it
 has no part odd in the velocity rests on a premise of its own, R: in an arrangement that is the same
-with every velocity of its entries reversed, the reversal of a free path is a free path (UNTRACED,
-on the law list; CHECK-DERIV P-1). Law (F) does not follow from the conservation laws alone. In this
+with every velocity of its entries reversed, the reversal of a free path is a free path (HINT; the
+conservation laws as used do not exclude an odd part, CHECK-DERIV P-1).
+The author (3 December 2026, msg_1243): "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case."
+Law (F) does not follow from the conservation laws alone. In this
 theorem law (F) is not assumed: it is one side of the equivalence, and the theorem is mathematics
 about the metric for every clock rate and every rulers. `christoffel`, `arrangementMetric`,
 `carrierMomentum`, `lawForce`, `straightestAcc`, `rulerForm`: mathematics, DEFINITION; the class
 and the path: mathematics. No statement of general relativity is a premise, and nothing is compared
-with it: "free particles follow the straightest paths" is not used; here it is a result.
+with it: "free particles follow the straightest paths" is not used; here it is a result of law (F)
+through this equivalence, and rests on (F)'s labels.
 
 Class (G3): every clock rate and every rulers of B1's class, every path with a velocity and an
 acceleration at the moment, every moment, every carrier energy `E ≠ 0`; no body, centre, number of
@@ -1070,6 +1146,7 @@ end Proofs.General.FieldEquations
 #print axioms Proofs.General.FieldEquations.totals_on_regions_of_boxes
 #print axioms Proofs.General.FieldEquations.totals_on_open_of_boxes
 #print axioms Proofs.General.FieldEquations.conserved_iff_clock_curvature_totals
+#print axioms Proofs.General.FieldEquations.conserved_iff_ricci_totals
 #print axioms Proofs.General.FieldEquations.energy_factor_const
 #print axioms Proofs.General.FieldEquations.straightestAcc_blocks
 #print axioms Proofs.General.FieldEquations.hmul_hinv_sum

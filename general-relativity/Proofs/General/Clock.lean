@@ -34,10 +34,15 @@ derivation); every statement holds for every probe, and no probe is chosen.
   places holds exactly when the clock step holds on `D` with `g = f·w`;
   `balance_iff_clockStep_anySpace`: the same at a moment and a place for every real normed space
   of places (the three distance coordinates are one instance; Step 10 of the derivation);
+* `balance_at_from_closed_total`, `clockStep_from_closed_total` (REV-10, R10-01): the balance, and
+  so the clock step, from A3.1 written as the constancy of the complete amount (the probe's entry,
+  the holder's store and every other entry add to one total for every place of the probe at the
+  moment), A3.2 for the store's converted work, and every other entry with derivative zero in the
+  probe's place (P6; the moment: STUB-AT-ONCE);
 * `clockStep_from_conservation`, the headline: (i) the clock step on `D` with `g = f·w`; (ii) at
   every moment `T`, along every path inside the places of `D` at `T` with a positive clock rate and
   a continuous integrand, the integral of f · dr, `∫ w(x′)/C² ds`, is `ln(f(T, x b)/f(T, x a))`;
-* `clock_paths_from_conservation`: so the integral of f · dr between two places at a moment is the
+* `clock_paths_from_conservation`: so the integral of f · dr between any places at a moment is the
   same along every path; it is zero around every closed loop; and along a chain of observers the
   clock rates multiply (the transitive argument, written out).
 * `clock_response_symmetric` (RC-1, added by LEAN-6C): where the clock is the derivative of the
@@ -81,12 +86,15 @@ of it is a premise, and none is used.
 
 ## What this module does not yet hold
 
-* The clock from the distribution: which clock rate `f` a given distribution of energy gives, and
-  its uniqueness. That waits on the rulers (result 6.3) and on the law from the closed surfaces
-  (result 6.1-C).
+* The clock from the distribution: the law each observer writes is `law_from_point_amount`
+  (`Proofs\General\Source.lean`, from the hint H-P), and the condition on the curvature that is
+  equivalent to conservation is `conserved_iff_clock_curvature_totals`
+  (`Proofs\General\FieldEquations.lean`); that a given distribution fixes its clock rate
+  (LAW_DERIVATION D0-K) is a physics proof, not a statement of this library.
 * The rulers. Reading `g = f·w` as the accelerometer reading laid on the grid along the force
   needs `h⁻¹(n, n) = f²` (the own distance between neighbouring surfaces of equal clock rate is
-  `1/f` times their grid distance), which is not derived here; nothing in this module needs it.
+  `1/f` times their grid distance); `ConservationGeneral.lean`, `ClockStepOn`, says where it holds
+  (`joined_rods_from_bridge`, `joined_rods_inverse`). Nothing in this module needs it.
 * The derivative of `f` in time: the balance fixes the derivative in the place at each moment, not
   `∂_T f`.
 * The value of `f` anywhere: the clock step fixes ratios along paths.
@@ -113,7 +121,11 @@ noncomputable def probeEntry (S : Setting) (f : ℝ × E3 → ℝ) (μ : ℝ) (p
 /-- **The balance for a probe on a platform (axiom A3.1 with A3.2).** At every moment and place
 `p` of `D`, the probe's entry in A's amount changes, along every displacement `v` of the probe at
 the moment of `p`, by the work that the observer at `p` reads for that displacement, `μ · w p v`,
-converted into A's units by `f p`. A definition. The comparison at the moment of `p` rests on the
+converted into A's units by `f p`. A definition. Written out, it is `∇ₓ(μC²f) = (f μ)·w`: the
+clock step `∇ₓf = (f·w)/C²` multiplied by `μC²`; what makes it a statement of A3.1 and A3.2 is
+CLOCKSTEP Steps 1 to 3 (the probe's entry `μC²f`, and its change equal to the holder's converted
+work at the moment), which `clockStep_from_closed_total` states with A3.1 as the constancy of the
+complete amount. The comparison at the moment of `p` rests on the
 document "Conservation Requires That Changes Are Instantaneous" (STUB-AT-ONCE). -/
 def BalanceOn (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ) (μ : ℝ)
     (D : Set (ℝ × E3)) : Prop :=
@@ -155,6 +167,71 @@ theorem balanceOn_iff_clockStepOn (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ
     simp only [smul_smul]
     congr 1
     field_simp
+
+/-- **The balance at a moment and place, from A3.1 as the constancy of the complete amount**
+(REV-10, R10-01; added by LEAN-6E, 3 December 2026). For every setting, every clock rate `f`, every
+work reading `w`, every rest amount `μ` of the probe, every moment and place `p`, every store
+`store y` (the holder's store's entry in A's units, with the probe at `y` at the moment of `p`),
+every other entry `rest y` (every other energy of the closed system, in A's units) and every total
+`Mtot`: the probe's entry changes along every displacement of the probe at the moment of `p` by the
+work read at `p` converted by `f p`, that is, `BalanceOn` holds at `p`.
+
+Hypotheses, with their labels:
+* `htotal`: the probe's entry, the store and every other entry add to the same total `Mtot` for
+  every place `y` of the probe at the moment of `p` (A3.1, DEFINITION: every energy included once,
+  the complete amount the same for every place of the probe at the moment);
+* `hstore`: the store's derivative in the probe's place is minus the work read at `p` converted by
+  `f p` (A3.2, DEFINITION, with CLOCKSTEP Step 2: the store's loss in A's units is the converted
+  work, wherever the store sits);
+* `hrest`: every other entry has derivative zero in the probe's place (P6; the comparison at the
+  moment of `p`: STUB-AT-ONCE, the document "Conservation Requires That Changes Are
+  Instantaneous").
+
+Class: every setting, clock rate, work reading, probe, moment and place, every store and every
+other entry; the distribution of energy enters only through `f`, `w`, the store and the other
+entries. No body, centre, shape, number of bodies, power, chosen clock or region is named. -/
+theorem balance_at_from_closed_total (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (p : ℝ × E3) (store rest : E3 → ℝ) (Mtot : ℝ)
+    (htotal : ∀ y, probeEntry S f μ (p.1, y) + store y + rest y = Mtot)
+    (hstore : HasFDerivAt store (-((f p * μ) • w p)) p.2)
+    (hrest : HasFDerivAt rest (0 : E3 →L[ℝ] ℝ) p.2) :
+    HasFDerivAt (fun y => probeEntry S f μ (p.1, y)) ((f p * μ) • w p) p.2 := by
+  have e : (fun y => probeEntry S f μ (p.1, y)) = fun y => Mtot - store y - rest y := by
+    funext y
+    have := htotal y
+    linarith
+  rw [e]
+  have h := ((hasFDerivAt_const Mtot p.2).sub hstore).sub hrest
+  convert h using 1
+  simp
+
+/-- **The clock step from A3.1 as the constancy of the complete amount, and A3.2** (REV-10,
+R10-01; added by LEAN-6E, 3 December 2026). For every setting, every clock rate `f`, every work
+reading `w`, every probe (every rest amount `μ ≠ 0`), every set `D` of moments and places, every
+store `store p y` and every other entry `rest p y` (in A's units, with the probe at `y` at the
+moment of `p`) and every total `Mtot p`: the balance `BalanceOn` holds on `D`, and the clock step
+`∇ₓf = g/C²` holds on `D` with `g = f·w` (`ClockStepOn`). With it, the clock step is concluded in
+Lean from A3.1 written as the constancy of the complete amount, not assumed in the form
+`BalanceOn`.
+
+Hypotheses, with their labels, at every `p` of `D`: `htotal` (A3.1, DEFINITION: the probe's entry,
+the store and every other entry add to the same total for every place of the probe at the moment
+of `p`); `hstore` (A3.2, DEFINITION, with CLOCKSTEP Step 2: the store's derivative in the probe's
+place is minus the work read at `p` converted by `f p`, wherever the store sits); `hrest` (P6:
+every other entry has derivative zero in the probe's place; the moment: STUB-AT-ONCE); `μ ≠ 0`
+mathematics. Class: every distribution of energy, every moment, every place of `D`, every
+direction, every probe; no body, centre, shape, number of bodies, power, chosen clock or region is
+named. -/
+theorem clockStep_from_closed_total (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (store rest : ℝ × E3 → E3 → ℝ) (Mtot : ℝ × E3 → ℝ)
+    (htotal : ∀ p ∈ D, ∀ y, probeEntry S f μ (p.1, y) + store p y + rest p y = Mtot p)
+    (hstore : ∀ p ∈ D, HasFDerivAt (store p) (-((f p * μ) • w p)) p.2)
+    (hrest : ∀ p ∈ D, HasFDerivAt (rest p) (0 : E3 →L[ℝ] ℝ) p.2) :
+    BalanceOn S f w μ D ∧ ClockStepOn S f (fun p => f p • w p) D := by
+  have hbal : BalanceOn S f w μ D := fun p hp =>
+    balance_at_from_closed_total S f w μ p (store p) (rest p) (Mtot p) (htotal p hp)
+      (hstore p hp) (hrest p hp)
+  exact ⟨hbal, (balanceOn_iff_clockStepOn S f w μ hμ D).1 hbal⟩
 
 /-- **CS-1 for every real normed space of places** (the three distance coordinates are one
 instance; any other number of them is another). For every `C ≠ 0`, every clock rate, every work
@@ -275,8 +352,9 @@ theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : �
 every work reading `w`, every probe (every `μ ≠ 0`), every set `D` of moments and places with the
 balance and every moment `T`:
 
-* (a) the integral of f · dr, `∫ w(x′)/C² ds`, between two places is the same along every path
-  at `T` inside the places of `D` with a positive clock rate and a continuous integrand;
+* (a) the integral of f · dr, `∫ w(x′)/C² ds`, between any places at the moment `T` is the same
+  along every path at `T` inside the places of `D` with a positive clock rate and a continuous
+  integrand;
 * (b) it is zero around every such closed path;
 * (c) along every chain of observers on platforms at the places `P 0, P 1, …, P N`, the link `k`
   being a path at `T` from `P k` to `P (k + 1)` inside the places of `D` with a positive clock rate
@@ -382,6 +460,8 @@ end Proofs.General.Clock
 /-! ## 6. The axioms of every theorem -/
 
 #print axioms Proofs.General.Clock.balanceOn_iff_clockStepOn
+#print axioms Proofs.General.Clock.balance_at_from_closed_total
+#print axioms Proofs.General.Clock.clockStep_from_closed_total
 #print axioms Proofs.General.Clock.balance_iff_clockStep_anySpace
 #print axioms Proofs.General.Clock.fdr_integrand_eq_work
 #print axioms Proofs.General.Clock.fdr_integral_eq_log_ratio

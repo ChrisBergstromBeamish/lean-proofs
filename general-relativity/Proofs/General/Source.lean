@@ -315,8 +315,9 @@ inductive DividesSmall {R : Type*} (Div : R → R → R → Prop) (M : R → ℝ
       DividesSmall Div M ε V
 
 /-- **LAW-1. The law each observer writes, from the author's point-amount hint: the curvature
-total of every region is `G` times the complete amount inside it, with one `G` for every observer;
-and only the first power of the clock rate keeps `G` the same for every observer.**
+total of every region that divides into pieces of small total (every bounded region of a
+distribution with a density) is `G` times the complete amount inside it, with one `G` for every
+observer; and only the first power of the clock rate keeps `G` the same for every observer.**
 
 How the documents read it (`GR-Dec 3\doc6\derive\LAW_DERIVATION.md`, Steps 1 to 6 and section 8):
 `R` is any type of regions of places at a moment (it may hold the regions of every arrangement at
@@ -348,7 +349,9 @@ Hypotheses, with their labels:
 * `hHP`, the hint H-P: the curvature total of every region is a function of the complete amount
   inside it, by one function `φ` for every arrangement and every bounded region (CHECK-DERIV L-2
   (i); with `R` holding the regions of every arrangement, one region `V₀` of one arrangement then
-  fixes `G` for every region of every arrangement, zero totals included). HINT, in the reading of
+  fixes `G` for every region of every arrangement, zero totals included; with `R` holding the
+  regions of an arrangement alone the statement is L-2 (ii), and `V₀` must be a region of that
+  arrangement). HINT, in the reading of
   LAW_DERIVATION Step 3 (an assistant's reading of a hint is the assistant's). It uses the totals
   only and places nothing.
   The author (24 November 2026, msg_534): "In our model, we can represent the gravitational curvature in a gausian surface by a point mass."

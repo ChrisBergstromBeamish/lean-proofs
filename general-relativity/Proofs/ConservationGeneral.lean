@@ -73,8 +73,19 @@ restatement of the first result asks
   `Proofs\General\Clock.lean`), with `g` read as `f` times the work reading `w` converted into A's
   units (`g = f·w`). Premise 3's clock step, `∇ₓf = g/C²`, as SeveralBodies.lean writes it at one
   moment, here at every moment and only on `D`. Reading `g` as the accelerometer reading laid on
-  the grid's ruler along the force needs `h⁻¹(n, n) = f²`, which is not derived (that reading stays
-  premise 3, HINT); no statement here needs it.
+  the grid's ruler along the force needs `h⁻¹(n, n) = f²`. The bridge gives the change of the
+  rulers between any observers along their relative motion (`bridge_between_two_places`,
+  `Proofs\General\Scale.lean`: the factor `γ_P·Γ`, `Γ = f_P/f_Q = exp(−W/C²)`, and none across
+  it); `joined_rods_from_bridge` gives the rods of the observers on platforms,
+  `h = 1 + (Γ² − 1) n n` along the motion `n` of a family of observers in free motion with the
+  bridge's speed, wherever that family has a time shared with the platforms; with the observer at
+  infinite distance as the reference (`Γ = 1/f`) and the family moving along the force,
+  `h⁻¹(n, n) = f²` there (`joined_rods_inverse`).
+  The author (3 December 2026, msg_1228): "We already showed this, it's just f dot dr."
+  For the family along the force the shared time exists exactly where `|∇F_P|` is the same along
+  every clock surface (LAW_DERIVATION D0-R); where it does not, which family carries one flat grid
+  is not yet understood (RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5). No
+  statement here needs it.
 * `ClockStepSpaceTime`: the same clock step, with `f` differentiable in the moment and the place
   together; no premise of this module fixes its derivative in time, which is carried as a free
   function `τ`.
@@ -113,7 +124,7 @@ open Proofs.FieldEquations
 /-- **Conservation, axiom A3 item 3, for any arrangement and every moment.** At every moment and
 place `p = (T, x)` of `D`, the amount of energy `m p` that the law of gravity of the observer at
 `p` holds, converted into the units of the observer A at infinite distance (`f p · m p`), is the
-one amount `𝓜`. A definition only. -/
+complete amount `𝓜`, the same for every observer. A definition only. -/
 def ConservedOn (S : Setting) (f m : ℝ × E3 → ℝ) (D : Set (ℝ × E3)) : Prop :=
   ∀ p ∈ D, f p * m p = S.M
 
@@ -126,8 +137,11 @@ noncomputable def amountRead (S : Setting) (f : ℝ × E3 → ℝ) (p : ℝ × E
 `g p / C²`, where `g p` is the acceleration that holds an observer on a platform at `p`. DERIVED
 from A3.1 and A3.2 (`clockStep_from_conservation`, `Proofs\General\Clock.lean`) with `g` read as
 `f` times the work reading `w` converted into A's units (`g = f·w`); reading `g` as the
-accelerometer reading laid on the grid's ruler along the force (premise 3, HINT) needs
-`h⁻¹(n, n) = f²`, which is not derived. A definition; the label is of its use as a hypothesis. -/
+accelerometer reading laid on the grid's ruler along the force needs `h⁻¹(n, n) = f²`, which holds
+wherever the rods are those of `joined_rods_from_bridge` with the observer at infinite distance as
+the reference and the family moving along the force (`joined_rods_inverse`; the module text above
+says where that family has a shared time). A definition; the label is of its use as a
+hypothesis. -/
 def ClockStepOn (S : Setting) (f : ℝ × E3 → ℝ) (g : ℝ × E3 → E3 →L[ℝ] ℝ)
     (D : Set (ℝ × E3)) : Prop :=
   ∀ p ∈ D, HasFDerivAt (fun y : E3 => f (p.1, y)) ((1 / S.c ^ 2) • g p) p.2

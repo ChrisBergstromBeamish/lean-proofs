@@ -46,7 +46,16 @@ constant.
 
 These carry only that the two classes (that of `fails_every_kappa_lambda` and that of
 `kappa_zero_refutes_class`) are not empty. The members are not the general statements; the general
-statements are in `DoesNotImply.lean`.
+statements are in `DoesNotImply.lean`, and section 4 below (REV-10, R10-05; added by LEAN-6E) holds
+the class statement for every still arrangement:
+
+* `einstein_multiple_iff`: for every still arrangement of B1's class (`StillArrangement`: every
+  clock rate and every rulers of the class) and every place of `V`, the Einstein tensor is a
+  multiple of the metric there exactly when
+  `E_ij = Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Δ_h f) h_ij = 0` for all `i, j`;
+* `still_arrangement_fails_every_kappa_lambda`: every still arrangement of the class, at every
+  place where some `E_ij ≠ 0`, is in the class of `fails_every_kappa_lambda` there. The family
+  above is one instance.
 
 ## Premises, with their labels
 
@@ -61,8 +70,15 @@ statements are in `DoesNotImply.lean`.
 ## What this module does not show
 
 * It does not say which clock rate and rulers an arrangement has (results 6.1 and 6.3).
-* Whether metrics of still arrangements of N bodies of arbitrary shape lie in the class of
-  `fails_every_kappa_lambda` beyond this family is not shown here.
+* The family is a still arrangement with a force at every place, of one direction and with
+  `|∇ln f|` the same at every place, flat rulers and no place at infinite distance where `f → 1`:
+  it is not N bodies of arbitrary shape. For every still arrangement of B1's class, the Einstein
+  tensor at a place is a multiple of the metric exactly when
+  `Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Δ_h f) h_ij = 0` there (`einstein_multiple_iff`); every still
+  arrangement at every place where that tensor is not zero is in the class of
+  `fails_every_kappa_lambda` (`still_arrangement_fails_every_kappa_lambda`). For N bodies of
+  arbitrary shape that tensor needs their rulers, and which family's rods hold at a place is not
+  yet understood for an arbitrary distribution (RULERS_FROM_CYCLES section 7, item 1).
 * `flrwT2` is not removed from `DoesNotImply.lean`: that is decided after the review.
 -/
 
@@ -318,6 +334,119 @@ theorem members_refute_kappa_zero {C : ℝ} (hC : C ≠ 0) (ℓ : E3 →L[ℝ] �
     ⟨_, one_mem_U, hne _⟩
   exact ⟨hne, kappa_zero_refutes_class Λ hL.1 hU, kappa_zero_refutes_class_lorentzian Λ hL hU⟩
 
+/-! ## 4. The class statement for every still arrangement (REV-10, R10-05) -/
+
+/-- **For every still arrangement of the class, at every place: the Einstein tensor is a multiple
+of the metric exactly when `E_ij = Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Δ_h f) h_ij = 0`** (REV-10,
+R10-05; added by LEAN-6E, 3 December 2026). For every `C`, every clock rate `f` and every rulers
+`h` of B1's class on `V` (`StillArrangement`), and every point `x` whose place lies in `V`: there
+is an `l` with `G_{μν} = l·g_{μν}` for all `μ, ν` exactly when, for all `i, j`,
+`Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Σ_ab h^{ab}∇_a∇_b f) h_ij = 0` at `x` (then `l = −R(h)/2`).
+`Ric(h)` is the library's `ricci` of the rulers with unit clock rate, `∇∇f` the library's `covHess`
+of `−C²f²dT² + h`; both from `riemann` (the author, msg_1223: the mathematical definition of
+curvature on M3,1).
+
+Hypotheses, with their labels: `D` (the class: mathematics; the definitions DEFINITION, msg_1223);
+`hx` (the place lies in `V`: mathematics). Einstein's tensor is named on the comparison side only
+(IMPORT, in the conclusion). Class: every still arrangement of B1's class, every place of `V`; no
+body, centre, shape, number of bodies, chosen clock or region is named. -/
+theorem einstein_multiple_iff {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
+    {V : Set E3} (D : StillArrangement C f h V) {x : X4} (hx : placeOf x ∈ V) :
+    (∃ l : ℝ, ∀ μ ν : Fin 4,
+      einstein (arrangementMetric C f h) x μ ν = l * arrangementMetric C f h x μ ν) ↔
+      ∀ i j : Fin 3, ricci (arrangementMetric C (fun _ => 1) h) x i.succ j.succ -
+          (f (placeOf x))⁻¹ *
+            covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x i.succ j.succ +
+          (f (placeOf x))⁻¹ * (∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+            covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) *
+            h (placeOf x) i j = 0 := by
+  have hF : f (placeOf x) ≠ 0 := D.f_ne hx
+  have hC := D.hC
+  have h00 : ricci (arrangementMetric C f h) x 0 0 = C ^ 2 * f (placeOf x) *
+      ∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+        covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
+    rw [(still_metric_curvature D hx 0 0 0 0).2.2.2.1]
+    simp only [fun a b => (still_metric_curvature D hx a b 0 0).2.2.2.2.2.2.2.1]
+  have hscal := (still_metric_curvature D hx 0 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hss : ∀ i j : Fin 3, ricci (arrangementMetric C f h) x i.succ j.succ =
+      ricci (arrangementMetric C (fun _ => 1) h) x i.succ j.succ -
+        (f (placeOf x))⁻¹ *
+          covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x i.succ j.succ :=
+    fun i j => (still_metric_curvature D hx i j 0 0).2.2.2.2.2.2.1
+  have e00 : einstein (arrangementMetric C f h) x 0 0 =
+      (1 / 2) * C ^ 2 * f (placeOf x) ^ 2 * scalarCurv (arrangementMetric C (fun _ => 1) h) x := by
+    unfold einstein
+    rw [h00, hscal, arrangementMetric_zero_zero]
+    field_simp
+    ring
+  constructor
+  · rintro ⟨l, hl⟩ i j
+    have h0 := hl 0 0
+    rw [e00, arrangementMetric_zero_zero] at h0
+    have hk : C ^ 2 * f (placeOf x) ^ 2 ≠ 0 := by positivity
+    have hl' : l = -(1 / 2) * scalarCurv (arrangementMetric C (fun _ => 1) h) x := by
+      have : (C ^ 2 * f (placeOf x) ^ 2) *
+          (l + (1 / 2) * scalarCurv (arrangementMetric C (fun _ => 1) h) x) = 0 := by
+        linear_combination h0
+      have := (mul_eq_zero.mp this).resolve_left hk
+      linarith
+    have hij := hl i.succ j.succ
+    unfold einstein at hij
+    rw [hss, hscal, arrangementMetric_succ_succ, hl'] at hij
+    linear_combination hij
+  · intro hE
+    refine ⟨-(1 / 2) * scalarCurv (arrangementMetric C (fun _ => 1) h) x, fun μ ν => ?_⟩
+    refine Fin.cases ?_ (fun i => ?_) μ <;> refine Fin.cases ?_ (fun j => ?_) ν
+    · rw [e00, arrangementMetric_zero_zero]
+      ring
+    · unfold einstein
+      rw [D.ricci_0s hx j, arrangementMetric_zero_succ]
+      ring
+    · unfold einstein
+      rw [D.ricci_s0 hx i, arrangementMetric_succ_zero]
+      ring
+    · unfold einstein
+      rw [hss, hscal, arrangementMetric_succ_succ]
+      linear_combination hE i j
+
+/-- **Every still arrangement of the class, at every place where `E` is not zero, is in the class
+of `fails_every_kappa_lambda`** (REV-10, R10-05; added by LEAN-6E, 3 December 2026). For every
+still arrangement of B1's class on `V`, every point `x` whose place lies in `V` and at which some
+component `E_ij = Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Δ_h f) h_ij` is not zero, and every `c`, `κ`,
+`Λ`: the source `c·g⁻¹` (zero covariant divergence, `covDiv_c_metricInv`) fails Einstein's
+equations at `x` for every `κ` and every `Λ` at once. By `einstein_multiple_iff` and
+`fails_every_kappa_lambda`.
+
+Hypotheses, with their labels: `D` (the class: mathematics; DEFINITION, msg_1223); `hx`
+(mathematics); `hE` (some `E_ij ≠ 0` at `x`: the condition that names the place's membership,
+mathematics). Einstein's equations: IMPORT, comparison side, in the conclusion only. With flat
+rulers `E = 0` exactly where the second derivative of `f` is zero, so every clock rate that is not
+affine at a place is a member there; the family of section 1 is the instance `f = exp∘ℓ`. For N
+bodies of arbitrary shape, `E` at a place needs their rulers there. Class: every still arrangement
+of B1's class, every place of `V` with `E ≠ 0`, every `c`, `κ`, `Λ`. -/
+theorem still_arrangement_fails_every_kappa_lambda {C : ℝ} {f : E3 → ℝ}
+    {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3} (D : StillArrangement C f h V) {x : X4}
+    (hx : placeOf x ∈ V)
+    (hE : ∃ i j : Fin 3, ricci (arrangementMetric C (fun _ => 1) h) x i.succ j.succ -
+          (f (placeOf x))⁻¹ *
+            covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x i.succ j.succ +
+          (f (placeOf x))⁻¹ * (∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+            covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ) *
+            h (placeOf x) i j ≠ 0)
+    (c κ Λ : ℝ) :
+    ∃ μ ν, einstein (arrangementMetric C f h) x μ ν ≠
+      κ * lower (arrangementMetric C f h)
+        (fun y => c • metricInv (arrangementMetric C f h) y) x μ ν -
+      Λ * arrangementMetric C f h x μ ν := by
+  have hnp : ∀ l : ℝ, ∃ μ ν, einstein (arrangementMetric C f h) x μ ν ≠
+      l * arrangementMetric C f h x μ ν := by
+    intro l
+    by_contra hall
+    push Not at hall
+    obtain ⟨i, j, hij⟩ := hE
+    exact hij ((einstein_multiple_iff D hx).1 ⟨l, hall⟩ i j)
+  exact fails_every_kappa_lambda D.metricClass c hx hnp κ Λ
+
 end Proofs.General.Members
 
 /-! ## 4. The axioms of every theorem -/
@@ -334,3 +463,5 @@ end Proofs.General.Members
 #print axioms Proofs.General.Members.members_fail_every_kappa_lambda
 #print axioms Proofs.General.Members.member_isLorentzianOn
 #print axioms Proofs.General.Members.members_refute_kappa_zero
+#print axioms Proofs.General.Members.einstein_multiple_iff
+#print axioms Proofs.General.Members.still_arrangement_fails_every_kappa_lambda

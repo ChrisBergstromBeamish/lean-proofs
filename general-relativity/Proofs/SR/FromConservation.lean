@@ -26,11 +26,12 @@ of each theorem names the label of each hypothesis. The docstrings are narrative
 theorem proves is its statement.
 
 * A3-E. Energy: with nothing crossing a closed surface, the complete energy inside, every kind
-  counted once in one frame's units, is the same before and after a meeting. AXIOM A3, item 1.
+  added in once in one frame's units, is the same before and after a meeting. AXIOM A3, item 1.
 * A3-P. Momentum: the total momentum is the same before and after a meeting at one place. AXIOM A3,
   item 4. A3's clause on separated bodies is not used anywhere here.
-* A3-M. The count's momentum clause: a body's momentum is its complete energy times its velocity
-  times one constant `χ` for all bodies, `P = χ H V`. An unconfirmed reading of A3 (gap D-2).
+* A3-M. The momentum clause of the amount of energy: a body's momentum is its complete energy
+  times its velocity times one constant `χ` for all bodies, `P = χ H V`. An unconfirmed reading of
+  A3 (gap D-2).
 * The anchor, "every uniformly moving frame is valid" (msg_609), in three clauses. A-1: each
   state of uniform motion has a frame of clocks and rulers of one make. A-2: in each, the premises
   hold in the same form, with the same constants and the same body functions. A-3: no frame is
@@ -48,10 +49,10 @@ theorem proves is its statement.
 * Registry 3.2. `C` is the unit in which every speed is expressed: `κ = 1/c²` (SR-L19).
 * U-MOM. The unit of momentum, `χ = κ` (SR-L14). A choice of unit.
 * For OB-4's use (SR-L19 only): P4 (the falling frame keeps A's clock and rulers; F12, FOLLOWS
-  (PROSE ONLY)), BRIDGE (at the event of passing the held frame has the clock and rulers of the
-  uniformly moving frame that shares its velocity there; HINT), LOCAL (S-H and S-I hold in the
-  small around a place where the clock rate changes from place to place; UNTRACED). These three
-  are carried by the one hypothesis `hB` of SR-L19.
+  (PROSE ONLY)), BRIDGE (at the event of passing the observer on a platform has the clock and
+  rulers of the uniformly moving frame that shares its velocity there; HINT), LOCAL (S-H and S-I
+  hold in the small around a place where the clock rate changes from place to place; UNTRACED).
+  These three are carried by the one hypothesis `hB` of SR-L19.
 
 ## What it proves
 
@@ -60,9 +61,9 @@ theorem proves is its statement.
   row (SR-L4); the coefficient `A = 1/√(1 − κ v²)` (SR-L5); `κ < 0` excluded (SR-L6); composition
   stays inside and the factor composes (SR-L7); the moving clock and the moving ruler (SR-L8,
   SR-L9).
-* Part 3, the count excludes the Galilean case (SR-L10 to SR-L13): one meeting in two frames gives
-  one equation for the energy function (SR-L10); for `κ = 0` no energy of motion, so with O-MOTION
-  `κ ≠ 0` (SR-L11); for `κ > 0`, `H = γ E₀` (SR-L12); the premises are met (SR-L13).
+* Part 3, the amount of energy excludes the Galilean case (SR-L10 to SR-L13): one meeting in two
+  frames gives one equation for the energy function (SR-L10); for `κ = 0` no energy of motion, so
+  with O-MOTION `κ ≠ 0` (SR-L11); for `κ > 0`, `H = γ E₀` (SR-L12); the premises are met (SR-L13).
 * Part 5 (SR-L14 to SR-L18): the unit of momentum, `dH = (κ/χ) V dP` (SR-L14); `H² − K²P² = E₀²`
   (SR-L15); a balance kept in one frame is kept in every frame (SR-L16; msg_609); the one speed
   that composition leaves unchanged (SR-L17); the ruler factor is the energy factor (SR-L18).
@@ -71,11 +72,12 @@ theorem proves is its statement.
   (so that the headline does not hold by empty hypotheses).
 * SR-L20: the other form of the import, `γ² = 1 + (γv)²/c²`. SR-L21: the second route, the
   glancing meeting, `m(W) = m(0) γ(W)`.
-* Part 6, the test of the anchor (SR-L22 to SR-L26): the centre of the count moves uniformly
-  (SR-L22); in one frame every positive energy function keeps the laws, and the model function
-  `1 + w²/2` is neither `γ` for any `κ > 0` nor constant (SR-L23); held in every frame, the laws
-  fix the ratios of the coefficients (SR-L24); one scale stays open, and the clause that no frame
-  is marked closes it (SR-L25); one Planck's action in both frames would close it too (SR-L26).
+* Part 6, the test of the anchor (SR-L22 to SR-L26): the centre of the amount of energy moves
+  uniformly (SR-L22); in one frame every positive energy function keeps the laws, and the model
+  function `1 + w²/2` is neither `γ` for any `κ > 0` nor constant (SR-L23); held in every frame,
+  the laws fix the ratios of the coefficients (SR-L24); one scale stays open, and the clause that
+  no frame is marked closes it (SR-L25); one Planck's action in both frames would close it too
+  (SR-L26).
 
 ## What is not proved here
 
@@ -88,16 +90,16 @@ theorem proves is its statement.
 * Steps 1 and 2 of section 6.3 (the straight-line argument and the first-order equation) are not
   targets.
 
-No light cone and no metric is used (msg_988).
+No metric is used, and nothing is stated through the paths of light (msg_988).
 
 ## Where it parts from general relativity
 
 General relativity assumes its local clause A2 ("in a small freely falling laboratory special
 relativity holds"). Here the content of that clause for free bodies, meetings at one place, clocks
-and rulers follows from the anchor, the two readings of registry 1.0 and A3 with the count's
-momentum clause. The change of frame proved here joins two frames at one place; nothing here joins
-the readings of frames at different places into one object for every observer (general
-relativity's A1), and nothing here uses it.
+and rulers follows from the anchor, the two readings of registry 1.0 and A3 with the momentum
+clause of the amount of energy. The change of frame proved here joins two frames at one place;
+nothing here joins the readings of frames at different places into one object for every observer
+(general relativity's A1), and nothing here uses it.
 -/
 
 open Filter Topology
@@ -391,7 +393,7 @@ theorem moving_ruler (A v t x₁ x₂ ℓ₀ : ℝ) (hA : A ≠ 0)
   rw [eq_div_iff hA]
   linear_combination h₂ - h₁
 
-/-! ## Part 3 of the derivation: the count excludes the Galilean case -/
+/-! ## Part 3 of the derivation: the amount of energy excludes the Galilean case -/
 
 /-- **SR-L10.** One meeting in two frames gives one equation for the energy function (3.3), (FE):
 `H(u ⊕ v)(1 − κuv) = H((v − u)/(1 − κuv))(1 + κuv)` for `u ≠ 0`. It holds for `κ = 0` too.
@@ -400,8 +402,8 @@ theorem moving_ruler (A v t x₁ x₂ ℓ₀ : ℝ) (hA : A ≠ 0)
 S; in S′ the lump moves at `v`.
 
 * `hE`: A3-E in S′ (3.2; AXIOM A3).
-* `hP`: A3-P with A3-M in S′ (3.3; AXIOM A3, and the count's momentum clause, an unconfirmed
-  reading of A3, gap D-2).
+* `hP`: A3-P with A3-M in S′ (3.3; AXIOM A3, and the momentum clause of the amount of energy, an
+  unconfirmed reading of A3, gap D-2).
 * That the same `H` serves in S and in S′: the anchor, A-2 (msg_609). That the two bodies can stay
   together: O-MERGE (OBSERVED). The velocities in S′ are those of SR-L7's composition. -/
 theorem merge_FE (κ χ : ℝ) (hκ : 0 ≤ κ) (hχ : χ ≠ 0) (H : ℝ → ℝ) (Hb : ℝ → ℝ → ℝ)
@@ -455,9 +457,9 @@ theorem galilean_no_energy_of_motion (H : ℝ → ℝ)
   · have h := hFE (w / 2) (w / 2) (div_ne_zero hw two_ne_zero)
     rwa [add_halves, sub_self] at h
 
-/-- **SR-L11 (second).** The Galilean change of frame is excluded: with the count's momentum
-clause held in every frame of the Galilean change, a body has no energy of motion, against
-O-MOTION.
+/-- **SR-L11 (second).** The Galilean change of frame is excluded: with the momentum clause of
+the amount of energy held in every frame of the Galilean change, a body has no energy of motion,
+against O-MOTION.
 
 * `hE`, `hP`: A3-E, and A3-P with A3-M (AXIOM A3; A3-M an unconfirmed reading of A3, gap D-2), in
   every frame of the Galilean change (A-2 with `κ = 0`; the author's anchor, msg_609). O-MERGE
@@ -731,19 +733,20 @@ The hypotheses, at their labels:
 * `hκc`: `K = C`, registry 3.2, the author's anchor (Part 4).
 * `hApos`, `hinv`, `hD`: the change of frame, SR-L2 to SR-L5 (the anchor A-1 to A-3, msg_609;
   S-H and S-I, readings of registry 1.0, unconfirmed; REG).
-* `hFE`: SR-L10 (A3-E, A3-P; A3-M, the count's momentum clause, an unconfirmed reading of A3;
-  A-2; O-MERGE, OBSERVED). That `κ > 0`: SR-L6 and SR-L11 (O-MOTION, OBSERVED); here it is carried
-  by `hκc`.
+* `hFE`: SR-L10 (A3-E, A3-P; A3-M, the momentum clause of the amount of energy, an unconfirmed
+  reading of A3; A-2; O-MERGE, OBSERVED). That `κ > 0`: SR-L6 and SR-L11 (O-MOTION, OBSERVED);
+  here it is carried by `hκc`.
 * `hH0`: the rest energy is not zero.
 * `hv`: the relative speed of the two frames lies inside `(−C, C)` (2.8).
 * `hγ`: `γ` is the energy factor of a body at the relative speed `v r`. It is what `γ` means in
-  premise 3's count `e = γ f`.
-* `hB`: the held frame's ruler along the motion, against A's ruler, is the coefficient of the
-  change of frame at the relative speed. It rests on (2.12) and on three premises that stay
-  premises: P4 (the falling frame keeps A's clock and rulers; F12, FOLLOWS (PROSE ONLY)), BRIDGE
-  (at the event of passing, the held frame has the clock and rulers of the uniformly moving frame
-  that shares its velocity there; HINT) and LOCAL (S-H and S-I hold in the small around `r`, where
-  the clock rate changes from place to place; UNTRACED). -/
+  premise 3's amount of energy `e = γ f`.
+* `hB`: the ruler of the observer on a platform along the motion, against A's ruler, is the
+  coefficient of the change of frame at the relative speed. It rests on (2.12) and on three
+  premises that stay premises: P4 (the falling frame keeps A's clock and rulers; F12, FOLLOWS
+  (PROSE ONLY)), BRIDGE (at the event of passing, the observer on a platform has the clock and
+  rulers of the uniformly moving frame that shares its velocity there; HINT) and LOCAL (S-H and
+  S-I hold in the small around `r`, where the clock rate changes from place to place;
+  UNTRACED). -/
 theorem ob4_hypotheses_from_conservation (c : ℝ) (hc : 0 < c) (κ : ℝ) (hκc : κ = 1 / c ^ 2)
     (A D H : ℝ → ℝ) (γ v B : ℝ → ℝ) (r₀ : ℝ)
     (hApos : ∀ w, κ * w ^ 2 < 1 → 0 < A w)
@@ -772,8 +775,8 @@ theorem ob4_hypotheses_from_conservation (c : ℝ) (hc : 0 < c) (κ : ℝ) (hκc
 two parts of SR-L19 (a).
 
 * The hypotheses of SR-L19 (a), at the same labels (`hB`: P4, BRIDGE, LOCAL).
-* `hf`, `hcount`: OB-4's own (premise 3: the clock rate is positive; the count `γ f = 1` of a body
-  let go far away). -/
+* `hf`, `hcount`: OB-4's own (premise 3: the clock rate is positive; the amount of energy
+  `γ f = 1` of a body let go at infinite distance). -/
 theorem ruler_from_two_integrals_derived (c : ℝ) (hc : 0 < c) (κ : ℝ) (hκc : κ = 1 / c ^ 2)
     (A D H : ℝ → ℝ) (f γ v B : ℝ → ℝ) (r₀ : ℝ)
     (hApos : ∀ w, κ * w ^ 2 < 1 → 0 < A w)
@@ -938,9 +941,9 @@ theorem glancing_inertia (κ : ℝ) (hκ : 0 ≤ κ) (m : ℝ → ℝ) (hm : Con
 
 /-! ## Part 6 of the derivation: the test of the anchor -/
 
-/-- **SR-L22 (first).** The centre of the count (6.1): the first moment `Σ H i (x₀ i + u i s)` of
-bodies moving uniformly between meetings changes at the rate `Σ H i u i`. With A3-M,
-`Σ H i u i = P/χ`, which A3-P keeps. -/
+/-- **SR-L22 (first).** The centre of the amount of energy (6.1): the first moment
+`Σ H i (x₀ i + u i s)` of bodies moving uniformly between meetings changes at the rate
+`Σ H i u i`. With A3-M, `Σ H i u i = P/χ`, which A3-P keeps. -/
 theorem centre_of_count {ι : Type*} [Fintype ι] (H x₀ u : ι → ℝ) (t : ℝ) :
     HasDerivAt (fun s => ∑ i, H i * (x₀ i + u i * s)) (∑ i, H i * u i) t := by
   have h : ∀ i ∈ (Finset.univ : Finset ι),
@@ -950,12 +953,12 @@ theorem centre_of_count {ι : Type*} [Fintype ι] (H x₀ u : ι → ℝ) (t : �
     exact h'.congr_deriv (by ring)
   exact HasDerivAt.fun_sum h
 
-/-- **SR-L22 (second).** A meeting at the place `xm` keeps the first moment of the count.
+/-- **SR-L22 (second).** A meeting at the place `xm` keeps the first moment of the amount of energy.
 
 * `hE`: A3-E at a meeting at one place (AXIOM A3).
 
-Together with SR-L22 (first): (6.0), the centre of the count of an isolated arrangement moves
-uniformly. -/
+Together with SR-L22 (first): (6.0), the centre of the amount of energy of an isolated arrangement
+moves uniformly. -/
 theorem meeting_keeps_first_moment {ι ι' : Type*} [Fintype ι] [Fintype ι'] (H : ι → ℝ)
     (H' : ι' → ℝ) (xm : ℝ) (hE : ∑ i, H i = ∑ j, H' j) : ∑ i, H i * xm = ∑ j, H' j * xm := by
   rw [← Finset.sum_mul, ← Finset.sum_mul, hE]
@@ -1088,7 +1091,7 @@ theorem scale_closed_by_unmarked (lam : ℝ → ℝ) (hpos : ∀ v, 0 < lam v)
 factor by which the energy of light moving at `K` along the motion changes, and its frequency on
 the clock of S′ changing by `Dop / lam`, `ε′/ν′ = lam · ε/ν`: one constant in both frames exactly
 when `lam = 1`. The algebra only; the readings in this line (light at `K`, O-LIGHT; a quantum's
-energy read as a body's; the same crests counted; L4) are premises with their own labels and are
+energy read as a body's; the same number of crests; L4) are premises with their own labels and are
 not hypotheses here. -/
 theorem planck_fixes_scale (lam ε ν Dop : ℝ) (hν : ν ≠ 0) (hD : Dop ≠ 0) (hlam : lam ≠ 0) :
     (Dop * ε) / (Dop * ν / lam) = lam * (ε / ν) := by

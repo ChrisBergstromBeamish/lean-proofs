@@ -2,7 +2,7 @@ import Mathlib
 import Proofs.FieldEquations.SeveralBodies
 
 /-!
-# FIELD-1 · Moving: when the count moves
+# FIELD-1 · Moving: when the amount of energy moves
 
 Module `Proofs.FieldEquations.Moving` (FIELD-1, piece 4). Imports Mathlib and
 `Proofs.FieldEquations.SeveralBodies`.
@@ -20,15 +20,15 @@ and 22+ to 24+ (green):
 
 ## Contents
 
-1. `Premise6Law` (the frame's law at the moment `T` holds the places and counts at that `T`) and
-   `sum_every_moment`: `F(x, T) = 1 − Σₐ Lₐ(T)/|x − xₐ(T)|` at every `T`; `harmonic_every_moment`:
-   `∇²F = 0` between the bodies at every `T`.
+1. `Premise6Law` (the frame's law at the moment `T` holds the places and amounts of energy at that
+   `T`) and `sum_every_moment`: `F(x, T) = 1 − Σₐ Lₐ(T)/|x − xₐ(T)|` at every `T`;
+   `harmonic_every_moment`: `∇²F = 0` between the bodies at every `T`.
 2. The exact parting from a wave with the speed `c`: `instant_sum_not_wave`. For a body in uniform
    motion the sum at every moment has `∇²F = 0` and `∂²F/∂T² ≠ 0`, so
    `(∇² − c⁻²∂²/∂T²)F = 2Lv²/(c²(X₀ − vT)³) ≠ 0`: the one term `−(1/c²)∂²/∂T²` is the difference.
 3. CS-A23, the forces add up to zero at every moment, exactly, at every strength:
-   `forces_sum_zero` (from the count as one function of the places at one `T`, unchanged by a common
-   shift), `momentum_conserved`, `newton_forces_cancel` (the leading order).
+   `forces_sum_zero` (from the amount of energy as one function of the places at one `T`, unchanged
+   by a common shift), `momentum_conserved`, `newton_forces_cancel` (the leading order).
 4. Section 14, part 3: the body that comes apart with no light. `split_forces`: at the same moment
    the halves feel `−Kq` and the other body `+Kq`, `K = Gm₁m₂/d²`, `q = (1 + s²/d²)^{−3/2}`;
    `waiting_force_breaks_momentum`: a force that waited for light leaves `K(1 − q) > 0`.
@@ -45,8 +45,8 @@ open Proofs.KnownFalse.HiddenStaticConstant
 /-! ## 1. The sum at every moment -/
 
 /-- Premise 6, as it enters the law of gravity of the frame at `x` at the moment `T`: the gradient
-it holds is built from each body's place `X T a` and count `M T a` at that same `T`. A hypothesis
-form of the premise; the premise's own words are in the module header. -/
+it holds is built from each body's place `X T a` and amount of energy `M T a` at that same `T`. A
+hypothesis form of the premise; the premise's own words are in the module header. -/
 def Premise6Law {ι : Type*} [Fintype ι] (c G : ℝ) (M : ℝ → ι → ℝ) (X : ℝ → ι → E3)
     (f : ℝ → E3 → ℝ) (gHold : ℝ → E3 → E3 →L[ℝ] ℝ) : Prop :=
   ∀ T x, (∀ a, x ≠ X T a) →
@@ -87,8 +87,8 @@ theorem gridDist_axis (X₀ v T : ℝ) (h : v * T < X₀) :
   rw [Real.sqrt_sq (by linarith)]
 
 /-- **MV-3.** The sum at every moment is not a solution of the equation with the speed `c`. For one
-body with the count `L` in uniform motion at the speed `v ≠ 0`, at a place `(X₀, 0, 0)` ahead of
-it: `∇²F = 0` at every moment, `∂²F/∂T² = −2Lv²/(X₀ − vT)³`, and so
+body with the length `L` of its amount of energy in uniform motion at the speed `v ≠ 0`, at a place
+`(X₀, 0, 0)` ahead of it: `∇²F = 0` at every moment, `∂²F/∂T² = −2Lv²/(X₀ − vT)³`, and so
 `(∇² − c⁻²∂²/∂T²)F = 2Lv²/(c²(X₀ − vT)³) ≠ 0`. The difference between the two equations for the
 clock is the one term `−(1/c²)∂²F/∂T²`, which general relativity's first-order equations carry
 (comparison side) and the sum at every moment does not. -/
@@ -158,10 +158,10 @@ theorem instant_sum_not_wave (L v c X₀ T₀ : ℝ) (hL : L ≠ 0) (hv : v ≠ 
 
 /-! ## 3. CS-A23: the forces add up to zero at every moment, exactly -/
 
-/-- **MV-4.** The count `B` of the arrangement at the moment `T` is one function of where the
-bodies are at that `T`; nothing outside the closed surface acts, so shifting every body by the same
-step `u` does not change it. Then the forces `Fᵢ = −c² ∂B/∂xᵢ` add up to zero, in every direction,
-for any number of bodies, at every strength, whatever terms `B` has beyond Newton's. -/
+/-- **MV-4.** The amount of energy `B` of the arrangement at the moment `T` is one function of where
+the bodies are at that `T`; nothing outside the closed surface acts, so shifting every body by the
+same step `u` does not change it. Then the forces `Fᵢ = −c² ∂B/∂xᵢ` add up to zero, in every
+direction, for any number of bodies, at every strength, whatever terms `B` has beyond Newton's. -/
 theorem forces_sum_zero {n : ℕ} (c : ℝ) (B : (Fin n → E3) → ℝ) (P : Fin n → E3)
     (B' : (Fin n → E3) →L[ℝ] ℝ) (hB : HasFDerivAt B B' P)
     (hshift : ∀ u : E3, ∀ t : ℝ, B (P + t • fun _ => u) = B P) (u : E3) :
@@ -183,8 +183,10 @@ theorem forces_sum_zero {n : ℕ} (c : ℝ) (B : (Fin n → E3) → ℝ) (P : Fi
   rw [hsplit, map_sum] at h0
   rw [Finset.sum_neg_distrib, ← Finset.mul_sum, h0, mul_zero, neg_zero]
 
-/-- **MV-5.** Each body's momentum changes by the force on it, `dpᵢ/dT = Fᵢ(T)`; with
-`Σᵢ Fᵢ(T) = 0` at every moment, the total momentum `P = Σᵢ pᵢ` does not change. -/
+/-- **MV-5.** Each body's momentum changes by the force on it, `dpᵢ/dT = Fᵢ(T)` (`hp`: IMPORT,
+A4); with `Σᵢ Fᵢ(T) = 0` at every moment (`hF`: MV-4, `forces_sum_zero`, with forces as the
+derivative of an amount, IMPORT, msg_925; the amount at the moment `T`: STUB-D5-2), the total
+momentum `P = Σᵢ pᵢ` does not change, for every number of bodies. -/
 theorem momentum_conserved {n : ℕ} (p F : Fin n → ℝ → E3)
     (hp : ∀ i T, HasDerivAt (p i) (F i T) T) (hF : ∀ T, ∑ i, F i T = 0) (T₁ T₂ : ℝ) :
     ∑ i, p i T₁ = ∑ i, p i T₂ := by
@@ -239,10 +241,11 @@ theorem qSplit_eq_rpow (s d : ℝ) :
   rw [Real.rpow_neg hw.le, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hw,
     Real.rpow_one, ← Real.sqrt_eq_rpow, one_div]
 
-/-- **MV-7.** One body, the count `m₁`, at the origin; the other, `m₂`, at the distance `d`, comes
-apart with no light into halves at `(d, ±s)`. At the same moment `T` the forces on the halves from
-the body that did not change, at their present places, add up to `−Kq` along the line, their parts
-across the line cancel, and that body is acted on by `+Kq`: `K = Gm₁m₂/d²`. The sum is zero. -/
+/-- **MV-7.** One body, the amount of energy `m₁`, at the origin; the other, `m₂`, at the distance
+`d`, comes apart with no light into halves at `(d, ±s)`. At the same moment `T` the forces on the
+halves from the body that did not change, at their present places, add up to `−Kq` along the line,
+their parts across the line cancel, and that body is acted on by `+Kq`: `K = Gm₁m₂/d²`. The sum
+is zero. -/
 theorem split_forces (G m₁ m₂ d s : ℝ) (hd : 0 < d) :
     let K := G * m₁ * m₂ / d ^ 2
     let w := d ^ 2 + s ^ 2
@@ -290,10 +293,10 @@ theorem waiting_force_breaks_momentum (G m₁ m₂ d s : ℝ) (hG : 0 < G) (h₁
 
 /-! ## 5. CS-A24: the frame of the calculation -/
 
-/-- **MV-9.** A far observer moving at `−v` relative to the first reads the closed system's count as
-one point mass moving at `v`, with momentum `γ𝓜_enc v` (premise 2, special relativity where the
-two observers pass). With `𝓜_enc > 0` and `γ > 0` the momentum is zero only for `v = 0`: one far
-frame, and only one, has zero momentum. -/
+/-- **MV-9.** A far observer moving at `−v` relative to the first reads the closed system's amount
+of energy as one point mass moving at `v`, with momentum `γ𝓜_enc v` (premise 2, special relativity
+where the two observers pass). With `𝓜_enc > 0` and `γ > 0` the momentum is zero only for
+`v = 0`: one far frame, and only one, has zero momentum. -/
 theorem zero_momentum_frame_unique (γ M : ℝ) (v : E3) (hγ : 0 < γ) (hM : 0 < M) :
     (γ * M) • v = 0 ↔ v = 0 := by
   constructor

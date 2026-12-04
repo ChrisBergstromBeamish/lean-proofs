@@ -75,8 +75,13 @@ coordinate and three distance coordinates: the specific case the author allows.
 
 ## What this module does not show
 
-* Which `f` and `h` an arrangement has: results 6.1 and 6.3 (which rulers the places have, as
-  lengths between places, is not yet understood: BRIDGE_PROOF section 9, item 1).
+* Which `f` and `h` an arrangement has: results 6.1 and 6.3. The rods of the observers on
+  platforms follow from f · dr through the bridge (`bridge_between_two_places`) for every family
+  of observers in free motion with the bridge's speed and a time shared with the platforms
+  (`joined_rods_from_bridge`: `h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family
+  carries one flat grid at a place, for an arbitrary distribution, is not yet understood
+  (RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5). At the centre of a body:
+  The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
 * Arrangements that change in time: their metric is not yet derived (P-09, STUB-AT-ONCE); the
   definitions cover every metric, so its curvature along paths waits only on that metric.
 -/
@@ -185,8 +190,9 @@ lies in `V` (`hV`) and is a straightest path of the rulers (`hgeo`:
   with `C_u = R(e₀, u, e₀, u)` the component of the curvature that `clock_curv` names
   (`clockCurvAt`);
 * the integrated form: `f(γ(b)) = f(γ(a)) + (b − a)·(f∘γ)′(a) + ∫ₐᵇ (b − s)·C_{γ′(s)}·f(γ(s)) ds`:
-  the clock rate at the far end from the clock rate and its slope at the start and the curvature
-  along the path.
+  an integral equation for the clock rate along the path, with the clock rate and its slope at the
+  start and the curvature along the path as its data (that these data fix its solution is the
+  uniqueness of solutions of a linear equation, not stated here).
 
 For a path at unit speed from `a = 0` to `b = ℓ` this is the brief's form,
 `f(γ(ℓ)) = f(γ(0)) + ℓ·(f∘γ)′(0) + ∫₀^ℓ (ℓ − s)·C(s)·f(γ(s)) ds`, with `ℓ` the length on the rulers

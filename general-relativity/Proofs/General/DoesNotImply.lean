@@ -67,7 +67,10 @@ and every point at which its Einstein tensor is not a multiple of the metric, wi
 `c·g⁻¹`, whose covariant divergence is zero for every metric of the class
 (`covDiv_c_metricInv`). `flrwT2_not_multiple` is a member only: at every point of PROOF-1's set
 `{t > 0}`, the Einstein tensor of PROOF-1's computed `flrwT2` is not a multiple of the metric; it
-carries only that the class is not empty.
+carries only that the class is not empty. `Members.lean` shows a family of still arrangements with
+a force at every place in the class (`members_fail_every_kappa_lambda`: clock rate `exp∘ℓ`, flat
+rulers, every nonzero `ℓ`), and `still_arrangement_fails_every_kappa_lambda` every still
+arrangement at every place where `Ric(h) − (1/f)∇∇f + (1/f)(Δ_h f) h` is not zero.
 
 ## PROOF-1's statements under test
 
@@ -181,9 +184,10 @@ These carry only that T2's class is not empty.
 * Metrics without three continuous derivatives are outside the class (REV-7, R7-09).
 * One coordinate chart; one time coordinate and three distance coordinates (the author's allowed
   case).
-* For `fails_every_kappa_lambda`: that metrics of still arrangements of N bodies lie in its class
-  (only `flrwT2` is shown a member); and its source `c·g⁻¹` does not carry the term `G/κ` that T1's
-  source carries.
+* For `fails_every_kappa_lambda`: that the still arrangements of N bodies of arbitrary shape lie in
+  its class at a given place, which `einstein_multiple_iff` decides from their rulers there (members
+  shown: `flrwT2`, and the family of `Members.lean`); and its source `c·g⁻¹` does not carry the term
+  `G/κ` that T1's source carries.
 * Metrics with a term joining the time and a place (`g_ti ≠ 0`) are in no statement of T2's kind.
 * The stub's second promise, that the test by closed surfaces does not give conservation, is not in
   this module (REV-D1b, A7).
@@ -626,10 +630,13 @@ theorem covDiv_c_metricInv {V : Set X4} {g : X4 → Mat} (H : IsC3MetricOn V g) 
 open set `V`, every `c` and every point `x` of `V` at which the Einstein tensor is not a multiple of
 the metric: the source `c·g⁻¹`, whose covariant divergence is zero on `V` (`covDiv_c_metricInv`),
 fails Einstein's equations at `x` for every `κ` and every `Λ`. The class: every metric of O2's
-class, at every point where its Einstein tensor is not a multiple of the metric; every `c`. Not
-shown here: that metrics of still arrangements of N bodies lie in this class (only `flrwT2` is
-shown a member, `flrwT2_not_multiple`); and this source does not carry the term `G/κ` that T1's
-source carries. -/
+class, at every point where its Einstein tensor is not a multiple of the metric; every `c`.
+Members: `flrwT2` (`flrwT2_not_multiple`), the family of `Members.lean`
+(`members_fail_every_kappa_lambda`), and every still arrangement at every place where
+`Ric(h) − (1/f)∇∇f + (1/f)(Δ_h f) h ≠ 0` (`still_arrangement_fails_every_kappa_lambda`). Not shown
+here: that the still arrangements of N bodies of arbitrary shape have that tensor not zero at a
+place (it needs their rulers); and this source does not carry the term `G/κ` that T1's source
+carries. -/
 theorem fails_every_kappa_lambda {V : Set X4} {g : X4 → Mat} (H : IsC3MetricOn V g) (c : ℝ)
     {x : X4} (hx : x ∈ V) (hnp : ∀ l : ℝ, ∃ μ ν, einstein g x μ ν ≠ l * g x μ ν) (κ Λ : ℝ) :
     ∃ μ ν, einstein g x μ ν ≠
