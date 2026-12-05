@@ -749,7 +749,7 @@ end StillArrangement
 /-- **B1. The curvature of `−C²f²dt² + h`, for every clock rate and every rulers.**
 
 The curvature is the mathematical definition of curvature on M3,1 (mathematics, DEFINITION; the
-author, msg_1223: "It's just the mathematical definition of curvature on m3,1"): `riemann`, with
+author, 3 December 2026: "It's just the mathematical definition of curvature on m3,1"): `riemann`, with
 `christoffel` and `ricci` (ConservationDoesNotImplyEinstein.lean:73, :79, :85), of the metric
 `ĝ = arrangementMetric C f h` that the clock rate `f` and the rulers `h` make. No other definition of
 curvature is used.
@@ -774,8 +774,8 @@ with the clock rate `1`), for all distance indices `i, j, k, l`:
 * the scalar curvature `R = R(h) − (2/f) h^{ab}∇_a∇_b f = R(h) − (2/f) Δ_h f`, with `R(h)` the
   scalar curvature (`scalarCurv`) of `ĝ₁` (REV-9, R9-08).
 
-So the headline alone gives every component of the Riemann tensor, of the Ricci tensor and the
-scalar curvature, for every arrangement of the class.
+So the headline alone gives every component of the Ricci tensor and the scalar curvature, and with
+`riemannLow_anti1`, `riemannLow_anti2` every component of the Riemann tensor, for every member.
 
 Class: every clock rate and every rulers of the class, on every open set of places; no body, centre,
 number of bodies, symmetry of the arrangement or region named by `L`.
@@ -784,7 +784,8 @@ One time coordinate and three distance coordinates (the specific case the author
 them arrangements that change in time, metrics with a time–space part, and places with fewer than
 three continuous derivatives. Labels: `riemann`, `christoffel`, `ricci`, `scalarCurv`, `metricInv`,
 `covHess`, `arrangementMetric`: mathematics, DEFINITION; the class: hypotheses of mathematics on `f`
-and `h`. -/
+and `h`. Which of Einstein's objects it tests: none; it is mathematics of the metric that the clock
+rate and the rulers make, and no premise of general relativity is used. -/
 theorem still_metric_curvature {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
     {V : Set E3} (D : StillArrangement C f h V) {x : X4} (hx : placeOf x ∈ V) (i j k l : Fin 3) :
     arrangementMetric C f h x 0 0 * riemann (arrangementMetric C f h) x 0 i.succ 0 j.succ =

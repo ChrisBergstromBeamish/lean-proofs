@@ -57,6 +57,11 @@ the class statement for every still arrangement:
   place where some `E_ij ≠ 0`, is in the class of `fails_every_kappa_lambda` there. The family
   above is one instance.
 
+The premise of general relativity these bear on: that a source of zero covariant divergence, with
+the contracted Bianchi identity, gives Einstein's equations (T1 of `DoesNotImply.lean`). For every
+still arrangement, at every place where `E ≠ 0`, the source `c·g⁻¹`, whose covariant divergence is
+zero, fails them for every `κ` and every `Λ` at once, `κ = 0` included.
+
 ## Premises, with their labels
 
 * `riemann`, `christoffel`, `ricci`, `scalarCurv`, `einstein`, `metricInv`, `covHess`, `pdS`:
@@ -343,10 +348,10 @@ R10-05; added by LEAN-6E, 3 December 2026). For every `C`, every clock rate `f` 
 is an `l` with `G_{μν} = l·g_{μν}` for all `μ, ν` exactly when, for all `i, j`,
 `Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Σ_ab h^{ab}∇_a∇_b f) h_ij = 0` at `x` (then `l = −R(h)/2`).
 `Ric(h)` is the library's `ricci` of the rulers with unit clock rate, `∇∇f` the library's `covHess`
-of `−C²f²dT² + h`; both from `riemann` (the author, msg_1223: the mathematical definition of
+of `−C²f²dT² + h`; both from `riemann` (the author, 3 December 2026: the mathematical definition of
 curvature on M3,1).
 
-Hypotheses, with their labels: `D` (the class: mathematics; the definitions DEFINITION, msg_1223);
+Hypotheses, with their labels: `D` (the class: mathematics; the definitions DEFINITION, the author, 3 December 2026);
 `hx` (the place lies in `V`: mathematics). Einstein's tensor is named on the comparison side only
 (IMPORT, in the conclusion). Class: every still arrangement of B1's class, every place of `V`; no
 body, centre, shape, number of bodies, chosen clock or region is named. -/
@@ -417,11 +422,12 @@ component `E_ij = Ric(h)_ij − (1/f)∇_i∇_j f + (1/f)(Δ_h f) h_ij` is not z
 equations at `x` for every `κ` and every `Λ` at once. By `einstein_multiple_iff` and
 `fails_every_kappa_lambda`.
 
-Hypotheses, with their labels: `D` (the class: mathematics; DEFINITION, msg_1223); `hx`
+Hypotheses, with their labels: `D` (the class: mathematics; DEFINITION, the author, 3 December 2026); `hx`
 (mathematics); `hE` (some `E_ij ≠ 0` at `x`: the condition that names the place's membership,
 mathematics). Einstein's equations: IMPORT, comparison side, in the conclusion only. With flat
-rulers `E = 0` exactly where the second derivative of `f` is zero, so every clock rate that is not
-affine at a place is a member there; the family of section 1 is the instance `f = exp∘ℓ`. For N
+rulers `E_ij = (1/f)(Δf δ_ij − ∂_i∂_j f)`, so (the trace gives `Δf = 3Δf`) `E = 0` exactly where the
+second derivative of `f` is zero, and every clock rate that is not affine at a place is a member
+there (by hand; no Lean statement here); the family of section 1 is the instance `f = exp∘ℓ`. For N
 bodies of arbitrary shape, `E` at a place needs their rulers there. Class: every still arrangement
 of B1's class, every place of `V` with `E ≠ 0`, every `c`, `κ`, `Λ`. -/
 theorem still_arrangement_fails_every_kappa_lambda {C : ℝ} {f : E3 → ℝ}
@@ -465,3 +471,55 @@ end Proofs.General.Members
 #print axioms Proofs.General.Members.members_refute_kappa_zero
 #print axioms Proofs.General.Members.einstein_multiple_iff
 #print axioms Proofs.General.Members.still_arrangement_fails_every_kappa_lambda
+
+/-! ## Added 4 December 2026 (REV-12, R12-83): the multiple, when there is one
+
+Added at the end of the file, so that no line above moves. The docstring of
+`einstein_multiple_iff` says "(then `l = −R(h)/2`)"; the statement below carries it.
+-/
+
+namespace Proofs.General.Members
+
+open Proofs.KnownFalse
+open Proofs.BianchiGeneral
+open Proofs.General.DoesNotImply
+open Proofs.General.Curvature
+open Proofs.FieldEquations
+
+/-- **The multiple, when there is one.** For every still arrangement of B1's class and every point
+whose place lies in `V`: if `G_{μν} = l·g_{μν}` for all `μ, ν`, then `l = −R(h)/2`, with `R(h)` the
+scalar curvature of the same rulers with the clock rate 1 (`scalarCurv` of `ĝ₁`). Labels as
+`einstein_multiple_iff`. Member: every point of `V` of every still arrangement at which
+`einstein_multiple_iff`'s condition holds gives an `l` (its right side); for every member of the
+class at a point where the condition fails, the statement holds with no `l` meeting `hl`. -/
+theorem einstein_multiple_value {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
+    {V : Set E3} (D : StillArrangement C f h V) {x : X4} (hx : placeOf x ∈ V) (l : ℝ)
+    (hl : ∀ μ ν : Fin 4,
+      einstein (arrangementMetric C f h) x μ ν = l * arrangementMetric C f h x μ ν) :
+    l = -(1 / 2) * scalarCurv (arrangementMetric C (fun _ => 1) h) x := by
+  have hF : f (placeOf x) ≠ 0 := D.f_ne hx
+  have hC := D.hC
+  have h00 : ricci (arrangementMetric C f h) x 0 0 = C ^ 2 * f (placeOf x) *
+      ∑ a : Fin 3, ∑ b : Fin 3, (h (placeOf x))⁻¹ a b *
+        covHess (arrangementMetric C f h) (fun y => f (placeOf y)) x a.succ b.succ := by
+    rw [(still_metric_curvature D hx 0 0 0 0).2.2.2.1]
+    simp only [fun a b => (still_metric_curvature D hx a b 0 0).2.2.2.2.2.2.2.1]
+  have hscal := (still_metric_curvature D hx 0 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2
+  have e00 : einstein (arrangementMetric C f h) x 0 0 =
+      (1 / 2) * C ^ 2 * f (placeOf x) ^ 2 * scalarCurv (arrangementMetric C (fun _ => 1) h) x := by
+    unfold einstein
+    rw [h00, hscal, arrangementMetric_zero_zero]
+    field_simp
+    ring
+  have h0 := hl 0 0
+  rw [e00, arrangementMetric_zero_zero] at h0
+  have hk : C ^ 2 * f (placeOf x) ^ 2 ≠ 0 := by positivity
+  have : (C ^ 2 * f (placeOf x) ^ 2) *
+      (l + (1 / 2) * scalarCurv (arrangementMetric C (fun _ => 1) h) x) = 0 := by
+    linear_combination h0
+  have := (mul_eq_zero.mp this).resolve_left hk
+  linarith
+
+end Proofs.General.Members
+
+#print axioms Proofs.General.Members.einstein_multiple_value

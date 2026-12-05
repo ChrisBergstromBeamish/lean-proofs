@@ -65,9 +65,11 @@ The author (3 December 2026): "Every lean proof must prove that it is general."
   derivative, the family along `∇ω` meets every hypothesis (its force is along `∇|∇ω|`).
 * **RC-2, `joined_rods_scale_free`** (RULERS_FROM_CYCLES, sections 3 and 6, steps 4 and 5). The
   joined rods are the same when every clock and the reference value are multiplied by one factor
-  `N > 0`; and the map `β² Γ² n n + β (1 − n n)` of them is of the joined form for some factor in
-  the same grid exactly when `β = 1`, wherever a direction across `n` exists (every space of two or
-  more distance coordinates: `exists_across`).
+  `N > 0`; and the map `β² Γ² n n + β (1 − n n)` of them is of the joined form along the same
+  direction `n`, for some factor, exactly when `β = 1`, wherever a direction across `n` exists
+  (every space of two or more distance coordinates: `exists_across`); in every space of three or
+  more distance coordinates, of the joined form along any direction exactly when `β = 1`
+  (`beta_removed_every_direction`).
 
 S1 at a place (the ruler `1/f` from the two integrals of f · dr) is already proved:
 `ruler_from_two_integrals_derived` and `ob4_hypotheses_from_conservation` (SR/FromConservation.lean);
@@ -370,9 +372,9 @@ noncomputable def bridgeFactor (f : E → ℝ) (P Q : E) : ℝ := f P / f Q
 
 /-- **The bridge between any places `P` and `Q`** (the author's request of 3 December 2026).
 
-The author (3 December 2026, msg_1229): "I feel like we need to make the proof that shows how the curvature of two points derived from f dot dr lets us calculate the change in rulers, mass and scale. This was intuitive to me, but maybe not to the agents."
+The author (3 December 2026): "I feel like we need to make the proof that shows how the curvature of two points derived from f dot dr lets us calculate the change in rulers, mass and scale. This was intuitive to me, but maybe not to the agents."
 
-The author (26 November 2026, msg_657): "The bridge is f dot dr and the energy required to go from one frame of reference to another."
+The author (26 November 2026): "The bridge is f dot dr and the energy required to go from one frame of reference to another."
 
 For every real inner-product space `E` of places, every setting `S`, every clock rate `f` and amount
 `m` of the place alone (the clock rate does not change in time), every acceleration `g` that holds
@@ -827,7 +829,9 @@ R10-13; added by LEAN-6E, 3 December 2026). The instance `f_P = 1` (A's units: a
 observer's units) of `joined_rods_inverse`: under the hypotheses of `joined_rods_from_bridge` with
 `f_P = 1`, with their labels, at every place of `U` and for the unit direction `n` of the family's
 motion, the rods of the observers on platforms have the inverse `joinedRods f n`
-(`h ∘ joinedRods f n` is the identity), and its value on `n` is `f²`. For the family moving along
+(`h ∘ joinedRods f n` is the identity, the first conjunct; the other side, `joinedRods f n ∘ h`, is
+the second conjunct of `joined_rods_inverse` at `f_P = 1`), and its value on `n` is `f²`. For the
+family moving along
 the force, this is the condition `h⁻¹(n, n) = f²` for reading `g` as the accelerometer reading laid
 on the grid's ruler along the force. Class: as `joined_rods_inverse`. -/
 theorem joined_rods_inverse_reference_A {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ)
@@ -869,7 +873,10 @@ theorem joined_rods_needs_f_le {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → �
   rwa [div_le_one hfP] at h3
 
 /-- The clock share of the family whose shared time has the gradient `u`:
-`F(u) = 2/(1 + √(1 + 4C²|u|²))`, the root in `(0, 1]` of `C²|u|²F² + F = 1`. A definition (REV-10,
+`F(u) = 2/(1 + √(1 + 4C²|u|²))`, the root in `(0, 1]` of `C²|u|²F² + F = 1` (positive:
+`shareOf_pos`; a root: `shareOf_eq`; at most 1 and the only positive root: `shareOf_le_one`,
+`shareOf_unique`). The 2 and the 4 are produced by the mathematics: the quadratic formula for
+`aF² + F − 1 = 0`, `a = C²|u|²`, rationalized. A definition (REV-10,
 R10-14 (b); added by LEAN-6E). -/
 noncomputable def shareOf (C : ℝ) (u : E) : ℝ := 2 / (1 + Real.sqrt (1 + 4 * C ^ 2 * ‖u‖ ^ 2))
 
@@ -897,8 +904,11 @@ every reference value `f_P > 0` and every `C ≠ 0`** (REV-10, R10-14 (b); added
 `F = F(u) = 2/(1 + √(1 + 4C²|u|²))`, `v = C²F·u` and `f = f_P·√F`: `f > 0` on `U`; the speed is
 the bridge's, `|v|² = C²(1 − (f_P/f)⁻²)`; `F` is the share `1 − |v|²/C²` of `v`; and `ω` is the
 time shared with the platforms, `∇ω = v/(C²F)` (the hypothesis `hw` of `joined_rods_from_bridge`).
-The family moves along `∇ω`; its clock rate is a function of `|∇ω|`, so its force is along
-`∇|∇ω|`, which need not be the direction of `∇ω`: a family that does not move along the force.
+The family moves along `∇ω`; its clock rate is a function of `|∇ω|` (by the definition of
+`shareOf`), so, where `|∇ω|` has a derivative, its force is along `∇|∇ω|`, which need not be the
+direction of `∇ω`: a family that does not move along the force. These two clauses are read from
+the definitions and are not conjuncts of the statement. Every member of the class of
+`joined_rods_from_bridge` is of this form, with `ω` its shared time (`joined_rods_class_is_member`).
 That its members are straightest paths of the 4-metric is not stated here. Class: every space of
 places, every function `ω` with a derivative on `U`, every reference value, every `C ≠ 0`; no
 body, centre, number of bodies or region is named. -/
@@ -937,8 +947,10 @@ theorem joined_rods_member {C : ℝ} (hC : C ≠ 0) (U : Set E) (ω : E → ℝ)
       smul_eq_mul]
     field_simp
 
-/-- Every unit direction `n` in a space of two or more distance coordinates has a nonzero direction
-across it (mathematics: the orthogonal complement of `n` is not zero). -/
+/-- Every vector `n` (every unit direction among them) in a finite-dimensional space of two or more
+distance coordinates has a nonzero direction across it (mathematics: the orthogonal complement of
+the line through `n` is not zero). The 2 is produced by the mathematics: it is the least number of
+distance coordinates for which this holds for every `n ≠ 0`. -/
 theorem exists_across [FiniteDimensional ℝ E] (hE : 2 ≤ Module.finrank ℝ E) (n : E) :
     ∃ w : E, w ≠ 0 ∧ inner ℝ n w = 0 := by
   have h1 : Module.finrank ℝ (ℝ ∙ n) ≤ 1 := by
@@ -963,11 +975,18 @@ and the joined rods `h(Γ) = 1 + (Γ² − 1) n n` with `Γ = f_P/f`:
   clock and on the reference value leaves the rods as they were;
 * for every `β` and every direction `w ≠ 0` across `n` (`⟪n, w⟫ = 0`; it exists in every space of
   two or more distance coordinates, `exists_across`): the map `β²Γ² n n + β (1 − n n)` of the joined
-  rods equals the joined rods `h(Γ′)` of some factor `Γ′` in the same grid exactly when `β = 1` (and
-  then `Γ′ = Γ` serves).
+  rods equals the joined rods `h(Γ′)` along the same direction `n`, for some factor `Γ′`, exactly
+  when `β = 1` (and then `Γ′ = Γ` serves). Along another direction the answer depends on the
+  number of distance coordinates: in three or more, only `β = 1` gives joined rods along any
+  direction (`beta_removed_every_direction`); in two, for `Γ > 0`, `β = Γ⁻¹` gives the joined rods
+  along the direction across `n` with the factor `√(Γ⁻¹)` (`beta_joined_two_coordinates`).
+
+The β map here is split along `n`, the direction of the family's motion. It is the β-family of
+the closed surfaces, which is split along the force, for the family that moves along the force.
 
 Where no direction across `n` exists (a space of one distance coordinate) the second part is not
-what holds: there every `β` gives the joined form with `Γ′ = βΓ`. Mathematics (algebra). Class:
+what holds: there every `β` gives the joined form with `Γ′ = βΓ` (`beta_joined_without_across`).
+Mathematics (algebra). Class:
 every space, every clock rate, every reference value, every `N`, every `β`, every direction. -/
 theorem joined_rods_scale_free (f fP : ℝ) (n : E) :
     (∀ N : ℝ, 0 < N → ∀ ξ : E, joinedRods (N * fP / (N * f)) n ξ = joinedRods (fP / f) n ξ) ∧
@@ -1012,3 +1031,542 @@ end Proofs.General.Scale
 #print axioms Proofs.General.Scale.joined_rods_member
 #print axioms Proofs.General.Scale.exists_across
 #print axioms Proofs.General.Scale.joined_rods_scale_free
+
+/-! ## Added 4 December 2026: the temporary observer (Document 6, 3.3 (x))
+
+Added at the end of the file, so that no line above moves. The claim: `temporary_observer_form`.
+The physics proof is Document 6's section 7.1, step 8. Which of Einstein's objects it tests: none.
+-/
+
+namespace Proofs.General.Scale
+
+section TemporaryObserver
+
+open Matrix
+
+/-- **The shear `(dT, dx) ↦ (dT, dx − V dT)`** on the labels of one time coordinate and any number
+of distance coordinates: the change from labels that move with the velocity `V` to labels that do
+not. A definition. -/
+def shearTV {ι : Type*} [Fintype ι] [DecidableEq ι] (V : ι → ℝ) :
+    Matrix (Unit ⊕ ι) (Unit ⊕ ι) ℝ :=
+  fromBlocks 1 0 (-Matrix.of fun i (_ : Unit) => V i) 1
+
+/-- **The matrix of the form `−C²dT² + σ(dx − V dT, dx − V dT)`**: the form `−C²dT² + σ(dy, dy)`
+read through the shear `y = x − V T` (`shearTV`). A definition; its quadratic form is the stated
+form, conjunct (iii) of `temporary_observer_form`. -/
+def tempObserverForm {ι : Type*} [Fintype ι] [DecidableEq ι] (C : ℝ) (σ : Matrix ι ι ℝ)
+    (V : ι → ℝ) : Matrix (Unit ⊕ ι) (Unit ⊕ ι) ℝ :=
+  (shearTV V)ᵀ * fromBlocks (-(C ^ 2) • (1 : Matrix Unit Unit ℝ)) 0 0 σ * shearTV V
+
+/-- **The temporary observer: the form `−C²dT² + σ(dx − V dT, dx − V dT)` is not degenerate at any
+velocity, the place where the clock rate in A's units is zero included; wherever `F ≠ 0` it splits
+into a time part and `h`, which are a clock rate `√F` and rulers exactly where `F > 0`
+(`temporary_observer_rulers`).**
+
+For every finite set `ι` of distance coordinates (three distance coordinates, the specific case the
+author allows, are one instance; any number by the same algebra), every symmetric positive definite
+`σ` (rulers), every velocity `V`, and every `C ≠ 0`, with `F = 1 − σ(V, V)/C²` (the coefficient of
+`dT²` is `−C²F`: `F` is the square of the clock rate in A's units of the labels that move with `V`):
+
+* (i) the matrix of the form has determinant `−C²·det σ`;
+* (ii) it is not zero, for every `V`: the form is not degenerate where `F = 0`, where the clock rate
+  in A's units is zero;
+* (iii) its quadratic form at every `(dT, dx)` is `−C²dT² + σ(dx − V dT, dx − V dT)`;
+* (iv) where `F ≠ 0` it equals `−C²F·(dT + σ(V, dx)/(C²F))² + h(dx, dx)` with
+  `h = σ + (σV)⊗(σV)/(C²F)`; where `F > 0` this is a clock rate `√F` and rulers `h`, with the time
+  `dT + σ(V, dx)/(C²F)`; where `F < 0` the identity holds, but the coefficient of the time is
+  positive and `h(V, V) = C²(1 − F)/F < 0`, so it is not a clock rate and rulers there
+  (`temporary_observer_rulers`).
+
+Hypotheses, with their labels: `hC`, `hσ` (mathematics: the rulers are symmetric positive definite);
+the form itself, `−C²dT² + σ(dx − V dT, dx − V dT)`, is the line element of labels that move with the
+velocity `V` relative to the platforms: DEFINITION (Document 6, 3.3 (x)). Class (G3): every number of
+distance coordinates, every rulers, every velocity, every `C ≠ 0`. GENERAL. No body, centre, number
+of bodies, chosen clock, power or special place. Which of Einstein's objects it tests: none. The
+premise of general relativity it touches (Document 6, 3.3: E3): that only a metric obtained from
+field equations relates observers at different places. This statement is algebra on the description
+of a family in free motion; it uses no field equation, and that description is not degenerate at any
+velocity, the place where the clock rate in A's units is zero included.
+
+Gate: G1 Document 6, 3.3 (x); G2 no theorem of the library has this form or its determinant; G3
+GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed: without it 3.3 (x) of Document 6
+has no Lean statement; G8 N (one new general proof); G9 its physics proof is Document 6's section
+7.1, step 8, no new physics proof. -/
+theorem temporary_observer_form {ι : Type*} [Fintype ι] [DecidableEq ι] (C : ℝ) (hC : C ≠ 0)
+    (σ : Matrix ι ι ℝ) (hσ : σ.PosDef) (V : ι → ℝ) :
+    (tempObserverForm C σ V).det = -C ^ 2 * σ.det ∧
+    (tempObserverForm C σ V).det ≠ 0 ∧
+    (∀ (dT : ℝ) (dx : ι → ℝ),
+      Sum.elim (fun _ => dT) dx ⬝ᵥ (tempObserverForm C σ V *ᵥ Sum.elim (fun _ => dT) dx) =
+        -C ^ 2 * dT ^ 2 + (dx - dT • V) ⬝ᵥ (σ *ᵥ (dx - dT • V))) ∧
+    (∀ (dT : ℝ) (dx : ι → ℝ), 1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2 ≠ 0 →
+      -C ^ 2 * dT ^ 2 + (dx - dT • V) ⬝ᵥ (σ *ᵥ (dx - dT • V)) =
+        -C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2) *
+            (dT + (σ *ᵥ V) ⬝ᵥ dx / (C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2))) ^ 2 +
+          dx ⬝ᵥ ((σ + (C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2))⁻¹ •
+            Matrix.vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ dx)) := by
+  have hP : (shearTV V).det = 1 := by
+    unfold shearTV
+    rw [det_fromBlocks_zero₁₂, det_one, det_one, one_mul]
+  have hD : (fromBlocks (-(C ^ 2) • (1 : Matrix Unit Unit ℝ)) 0 0 σ).det = -C ^ 2 * σ.det := by
+    rw [det_fromBlocks_zero₁₂, det_smul, det_one]
+    simp
+  have hdet : (tempObserverForm C σ V).det = -C ^ 2 * σ.det := by
+    unfold tempObserverForm
+    rw [det_mul, det_mul, det_transpose, hP, hD]
+    ring
+  have hsym : σᵀ = σ := hσ.1
+  have hquad : ∀ (dT : ℝ) (dx : ι → ℝ),
+      Sum.elim (fun _ => dT) dx ⬝ᵥ (tempObserverForm C σ V *ᵥ Sum.elim (fun _ => dT) dx) =
+        -C ^ 2 * dT ^ 2 + (dx - dT • V) ⬝ᵥ (σ *ᵥ (dx - dT • V)) := by
+    intro dT dx
+    set w : Unit ⊕ ι → ℝ := Sum.elim (fun _ => dT) dx
+    have hPw : shearTV V *ᵥ w = Sum.elim (fun _ => dT) (dx - dT • V) := by
+      unfold shearTV
+      rw [fromBlocks_mulVec]
+      congr 1
+      · funext u
+        simp [w]
+      · funext i
+        simp [w, mulVec, dotProduct, sub_eq_neg_add, mul_comm]
+    unfold tempObserverForm
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, hPw,
+      fromBlocks_mulVec]
+    simp only [zero_mulVec, add_zero, zero_add, sumElim_dotProduct_sumElim]
+    simp [mulVec, dotProduct]
+    ring
+  refine ⟨hdet, ?_, hquad, ?_⟩
+  · rw [hdet]
+    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero 2 hC)) hσ.det_pos.ne'
+  · intro dT dx hF
+    set a := V ⬝ᵥ (σ *ᵥ V)
+    set F := 1 - a / C ^ 2 with hFdef
+    have hb : dx ⬝ᵥ (σ *ᵥ V) = (σ *ᵥ V) ⬝ᵥ dx := dotProduct_comm _ _
+    have hVσ : V ᵥ* σ = σ *ᵥ V := by rw [← vecMul_transpose, hsym]
+    have hVdx : V ⬝ᵥ (σ *ᵥ dx) = (σ *ᵥ V) ⬝ᵥ dx := by
+      rw [dotProduct_mulVec, hVσ]
+    have hdxV : dx ⬝ᵥ (σ *ᵥ V) = (σ *ᵥ V) ⬝ᵥ dx := hb
+    have hexp : (dx - dT • V) ⬝ᵥ (σ *ᵥ (dx - dT • V)) =
+        dx ⬝ᵥ (σ *ᵥ dx) - 2 * dT * ((σ *ᵥ V) ⬝ᵥ dx) + dT ^ 2 * a := by
+      rw [mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub, dotProduct_sub,
+        smul_dotProduct, dotProduct_smul, smul_dotProduct, hdxV, hVdx]
+      simp only [smul_eq_mul, a, dotProduct_smul]
+      ring
+    have hvv : ∀ u : ι → ℝ, vecMulVec u u *ᵥ dx = (u ⬝ᵥ dx) • u := by
+      intro u
+      ext i
+      simp only [mulVec, dotProduct, vecMulVec, of_apply, Pi.smul_apply, smul_eq_mul,
+        Finset.sum_mul]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    have hh : dx ⬝ᵥ ((σ + (C ^ 2 * F)⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ dx) =
+        dx ⬝ᵥ (σ *ᵥ dx) + ((σ *ᵥ V) ⬝ᵥ dx) ^ 2 / (C ^ 2 * F) := by
+      rw [add_mulVec, dotProduct_add, smul_mulVec, hvv, dotProduct_smul, dotProduct_smul, hdxV]
+      simp only [smul_eq_mul]
+      ring
+    rw [hexp, hh]
+    have hC2 : C ^ 2 ≠ 0 := pow_ne_zero 2 hC
+    have ha : a = C ^ 2 * (1 - F) := by rw [hFdef]; field_simp; ring
+    field_simp
+    linear_combination (C ^ 2 * dT ^ 2 * F) * ha
+
+/-- **The split of the temporary observer is a clock rate and rulers exactly where `F > 0`.** For
+every finite set of distance coordinates, every symmetric positive definite `σ`, every `V`, every
+`C ≠ 0`, with `F = 1 − σ(V, V)/C²` and `h = σ + (σV)⊗(σV)/(C²F)` (conjunct (iv) of
+`temporary_observer_form`): where `F > 0`, `h` is symmetric positive definite (rulers, and `√F` a
+clock rate); where `F ≠ 0`, `h(V, V) = C²(1 − F)/F`; where `F < 0`, `h(V, V) < 0`, so `h` is not
+rulers there (and the coefficient `−C²F` of the time is positive). Mathematics. Which of Einstein's
+objects it tests: none. The premise of general relativity it bears on is that of
+`temporary_observer_form` (Document 6, 3.3: E3).
+
+Gate: G1 Document 6, 3.3 (x) ("splits as a clock rate and rulers"); G2 not on file; G3 GENERAL
+(every number of distance coordinates, every rulers, every velocity); G4 pass; G6 it makes (iv) of
+`temporary_observer_form` exact; G7 needed for the reading of (iv); G8 one step. -/
+theorem temporary_observer_rulers {ι : Type*} [Fintype ι] [DecidableEq ι] (C : ℝ) (hC : C ≠ 0)
+    (σ : Matrix ι ι ℝ) (hσ : σ.PosDef) (V : ι → ℝ) :
+    (0 < 1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2 →
+      (σ + (C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2))⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)).PosDef) ∧
+    (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2 ≠ 0 →
+      V ⬝ᵥ ((σ + (C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2))⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ V) =
+        C ^ 2 * (V ⬝ᵥ (σ *ᵥ V) / C ^ 2) / (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2)) ∧
+    (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2 < 0 →
+      V ⬝ᵥ ((σ + (C ^ 2 * (1 - V ⬝ᵥ (σ *ᵥ V) / C ^ 2))⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ V) < 0)
+    := by
+  set a := V ⬝ᵥ (σ *ᵥ V) with ha
+  set F := 1 - a / C ^ 2 with hF
+  have hC2 : 0 < C ^ 2 := by positivity
+  have hvv : ∀ u w : ι → ℝ, vecMulVec u u *ᵥ w = (u ⬝ᵥ w) • u := by
+    intro u w
+    ext i
+    simp only [mulVec, dotProduct, vecMulVec, of_apply, Pi.smul_apply, smul_eq_mul,
+      Finset.sum_mul]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have hsym : σᵀ = σ := hσ.1
+  have hquad : ∀ w : ι → ℝ, w ⬝ᵥ ((σ + (C ^ 2 * F)⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ w) =
+      w ⬝ᵥ (σ *ᵥ w) + ((σ *ᵥ V) ⬝ᵥ w) ^ 2 / (C ^ 2 * F) := by
+    intro w
+    rw [add_mulVec, dotProduct_add, smul_mulVec, hvv, dotProduct_smul, dotProduct_smul,
+      dotProduct_comm w (σ *ᵥ V)]
+    simp only [smul_eq_mul]
+    ring
+  have hVV : (σ *ᵥ V) ⬝ᵥ V = a := by rw [ha, dotProduct_comm]
+  have hval : F ≠ 0 → V ⬝ᵥ ((σ + (C ^ 2 * F)⁻¹ • vecMulVec (σ *ᵥ V) (σ *ᵥ V)) *ᵥ V) =
+      C ^ 2 * (a / C ^ 2) / F := by
+    intro hF0
+    rw [hquad, hVV, ← ha]
+    have ha' : a = C ^ 2 * (1 - F) := by rw [hF]; field_simp; ring
+    rw [ha']
+    field_simp
+    ring
+  refine ⟨fun hFpos => ?_, hval, fun hFneg => ?_⟩
+  · refine PosDef.of_dotProduct_mulVec_pos ?_ fun w hw => ?_
+    · refine IsHermitian.add hσ.1 ?_
+      refine IsHermitian.ext fun i j => ?_
+      simp [vecMulVec, mul_comm]
+    · simp only [star_trivial]
+      rw [hquad]
+      have h1 : 0 < w ⬝ᵥ (σ *ᵥ w) := by simpa using hσ.dotProduct_mulVec_pos hw
+      have h2 : 0 ≤ ((σ *ᵥ V) ⬝ᵥ w) ^ 2 / (C ^ 2 * F) := by positivity
+      linarith
+  · rw [hval hFneg.ne]
+    have ha' : a / C ^ 2 = 1 - F := by rw [hF]; ring
+    rw [ha']
+    have : 0 < C ^ 2 * (1 - F) := by nlinarith
+    rw [mul_div_assoc]
+    have : C ^ 2 * ((1 - F) / F) = C ^ 2 * (1 - F) / F := by ring
+    rw [this]
+    exact div_neg_of_pos_of_neg (by nlinarith) hFneg
+
+end TemporaryObserver
+
+end Proofs.General.Scale
+
+#print axioms Proofs.General.Scale.temporary_observer_form
+#print axioms Proofs.General.Scale.temporary_observer_rulers
+
+/-! ## Added 4 December 2026 (REV-12, R12-61, R12-62, R12-64, R12-66): the β map along every
+direction; the share; the class of the joined rods; the grid over all of space
+
+Added at the end of the file, so that no line above moves. Each statement is mathematics. Their
+physics proofs are `RULERS_FROM_CYCLES.md`, steps 4 and 5 (the β map), and Document 6's section 7.1
+(the families that do not move along the force, and the reference of a grid over all of space).
+Which of Einstein's objects they test: none.
+-/
+
+namespace Proofs.General.Scale
+
+section JoinedRodsAdded
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **The β map along `n` is of the joined form along another direction `n'` only for `β = 1`,
+wherever a nonzero direction lies across both** (REV-12, R12-61, E1). For every `β`, `Γ`, `Γ′` and
+every two directions `n`, `n'` with a nonzero `w` across both (`⟪n, w⟫ = 0`, `⟪n', w⟫ = 0`): if
+the map `β²Γ² n n + β (1 − n n)` of the joined rods along `n` equals the joined rods `h(Γ′)` along
+`n'`, then `β = 1`. Mathematics. Class: every space, every `β`, `Γ`, `Γ′`, every two directions;
+no body, centre, number of bodies or region is named. -/
+theorem beta_joined_any_direction (β Γ Γ' : ℝ) (n n' : E)
+    (hw : ∃ w : E, w ≠ 0 ∧ inner ℝ n w = 0 ∧ inner ℝ n' w = 0)
+    (h : ∀ ξ : E, betaRods β Γ n ξ = joinedRods Γ' n' ξ) : β = 1 := by
+  obtain ⟨w, hw0, hnw, hn'w⟩ := hw
+  have e := h w
+  unfold betaRods joinedRods at e
+  simp only [hnw, hn'w, mul_zero, zero_smul, sub_zero, zero_add, add_zero] at e
+  have e2 : (β - 1) • w = 0 := by rw [sub_smul, e, one_smul, sub_self]
+  have := (smul_eq_zero.mp e2).resolve_right hw0
+  linarith
+
+/-- **In every space of three or more distance coordinates, every two directions have a nonzero
+direction across both** (REV-12, R12-61, E2). The 3 is produced by the mathematics: the span of two
+vectors has at most two dimensions, so its orthogonal complement is not zero in three or more;
+`beta_joined_two_coordinates` shows that the conclusion of `beta_removed_every_direction` fails in
+two. Mathematics. Class: every finite-dimensional space of three or more distance coordinates, every
+two vectors; no body, centre, number of bodies or region is named. -/
+theorem exists_across_two [FiniteDimensional ℝ E] (hE : 3 ≤ Module.finrank ℝ E) (n n' : E) :
+    ∃ w : E, w ≠ 0 ∧ inner ℝ n w = 0 ∧ inner ℝ n' w = 0 := by
+  classical
+  let K : Submodule ℝ E := Submodule.span ℝ ({n, n'} : Set E)
+  have h1 : Module.finrank ℝ K ≤ 2 := by
+    have h := finrank_span_finset_le_card (R := ℝ) ({n, n'} : Finset E)
+    have h2 : ({n, n'} : Finset E).card ≤ 2 := Finset.card_le_two
+    have e : ((({n, n'} : Finset E) : Set E)) = ({n, n'} : Set E) := by simp
+    unfold Set.finrank at h
+    rw [e] at h
+    exact h.trans h2
+  have h2 := Submodule.finrank_add_finrank_orthogonal K
+  have h3 : Kᗮ ≠ ⊥ := by
+    intro h0
+    rw [h0, finrank_bot] at h2
+    omega
+  obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h3
+  refine ⟨w, hw0, ?_, ?_⟩
+  · exact Submodule.inner_right_of_mem_orthogonal
+      (Submodule.subset_span (by simp)) hw
+  · exact Submodule.inner_right_of_mem_orthogonal
+      (Submodule.subset_span (by simp)) hw
+
+/-- **In every space of three or more distance coordinates, the bridge removes the β-family along
+every direction** (REV-12, R12-61, E3). For every `β`, `Γ` and every direction `n`: the map
+`β²Γ² n n + β (1 − n n)` of the joined rods along `n` equals the joined rods along some direction
+`n'` with some factor `Γ′` exactly when `β = 1`. With it, Document 6, 3.3 (ix)'s "is of the joined
+form exactly when β = 1" holds along every direction in the documents' three distance coordinates.
+Mathematics. Class: every space of three or more distance coordinates (E2, E3), every `β`, `Γ`,
+`Γ′`, every two directions; no body, centre, number of bodies or region is named. -/
+theorem beta_removed_every_direction [FiniteDimensional ℝ E] (hE : 3 ≤ Module.finrank ℝ E)
+    (β Γ : ℝ) (n : E) :
+    (∃ Γ' : ℝ, ∃ n' : E, ∀ ξ : E, betaRods β Γ n ξ = joinedRods Γ' n' ξ) ↔ β = 1 := by
+  constructor
+  · rintro ⟨Γ', n', h⟩
+    exact beta_joined_any_direction β Γ Γ' n n' (exists_across_two hE n n') h
+  · intro hβ
+    refine ⟨Γ, n, fun ξ => ?_⟩
+    rw [hβ]
+    unfold betaRods joinedRods
+    rw [one_pow, one_mul, one_smul, sub_eq_add_neg, ← neg_smul]
+    rw [add_comm ((Γ ^ 2 * inner ℝ n ξ) • n), add_assoc, ← add_smul]
+    congr 2
+    ring
+
+/-- **In a space of two distance coordinates the direction of the joined form matters** (REV-12,
+R12-62, E4). For every `Γ > 0` and every pair `n`, `n'` with `ξ = ⟪n, ξ⟫ n + ⟪n', ξ⟫ n'` for every
+`ξ` (every orthonormal basis of the space is one: `two_coordinates_meet`), the β map with
+`β = Γ⁻¹` is the joined rods along `n'` with the factor `√(Γ⁻¹)`. So for `Γ ≠ 1` a `β ≠ 1` gives
+the joined form along the direction across `n`; "of the joined form exactly when `β = 1`" holds
+along `n`. Mathematics. Class: every `Γ > 0` and every pair `n`, `n'` with
+`ξ = ⟪n, ξ⟫ n + ⟪n', ξ⟫ n'` for every `ξ` (every orthonormal basis of a space of two distance
+coordinates is one: `two_coordinates_meet`); no body, centre, number of bodies or region is named. -/
+theorem beta_joined_two_coordinates (Γ : ℝ) (hΓ : 0 < Γ) (n n' : E)
+    (hspan : ∀ ξ : E, ξ = inner ℝ n ξ • n + inner ℝ n' ξ • n') :
+    ∀ ξ : E, betaRods Γ⁻¹ Γ n ξ = joinedRods (Real.sqrt Γ⁻¹) n' ξ := by
+  intro ξ
+  have hs : Real.sqrt Γ⁻¹ ^ 2 = Γ⁻¹ := Real.sq_sqrt (by positivity)
+  have h := hspan ξ
+  have hperp : ξ - inner ℝ n ξ • n = inner ℝ n' ξ • n' := by
+    rw [sub_eq_iff_eq_add, add_comm]
+    exact h
+  unfold betaRods joinedRods
+  rw [hperp, hs]
+  have hΓ2 : Γ⁻¹ ^ 2 * Γ ^ 2 = 1 := by
+    rw [← mul_pow, inv_mul_cancel₀ hΓ.ne', one_pow]
+  rw [hΓ2, one_mul, smul_smul]
+  rw [show ξ + ((Γ⁻¹ - 1) * inner ℝ n' ξ) • n' =
+      (inner ℝ n ξ • n + inner ℝ n' ξ • n') + ((Γ⁻¹ - 1) * inner ℝ n' ξ) • n' from by rw [← h]]
+  rw [add_assoc, ← add_smul]
+  congr 2
+  ring
+
+/-- **Every orthonormal basis of a space of two distance coordinates meets the hypothesis of
+`beta_joined_two_coordinates`** (REV-12, R12-62, E6; the indices 0 and 1 are labels). Mathematics:
+the member of that statement's class. -/
+theorem two_coordinates_meet (b : OrthonormalBasis (Fin 2) ℝ E) :
+    ∀ ξ : E, ξ = inner ℝ (b 0) ξ • b 0 + inner ℝ (b 1) ξ • b 1 := by
+  intro ξ
+  have h := b.sum_repr' ξ
+  rw [Fin.sum_univ_two] at h
+  exact h.symm
+
+/-- **Where no nonzero direction lies across the unit `n` (a space of one distance coordinate),
+every `β` gives the joined form along `n` with the factor `βΓ`** (REV-12, R12-62, E5): the
+sentence of the docstring of `joined_rods_scale_free` as a statement. Mathematics. Class: every
+`β`, `Γ`, every unit `n` with no nonzero direction across it; no body, centre, number of bodies or
+region is named. -/
+theorem beta_joined_without_across (β Γ : ℝ) (n : E) (hn : ‖n‖ = 1)
+    (hno : ∀ w : E, inner ℝ n w = 0 → w = 0) :
+    ∀ ξ : E, betaRods β Γ n ξ = joinedRods (β * Γ) n ξ := by
+  intro ξ
+  have hnn : inner ℝ n n = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hn, one_pow]
+  have hperp : ξ - inner ℝ n ξ • n = 0 := by
+    apply hno
+    rw [inner_sub_right, real_inner_smul_right, hnn, mul_one, sub_self]
+  have hξ : ξ = inner ℝ n ξ • n := by
+    have := hperp
+    rw [sub_eq_zero] at this
+    exact this
+  unfold betaRods joinedRods
+  rw [hperp, smul_zero, add_zero]
+  conv_rhs => rw [hξ]
+  rw [← add_smul]
+  have e : inner ℝ n (inner ℝ n ξ • n) = inner ℝ n ξ := by
+    rw [real_inner_smul_right, hnn, mul_one]
+  rw [e]
+  congr 1
+  ring
+
+omit [InnerProductSpace ℝ E] in
+/-- **The share is at most 1** (REV-12, R12-64, B1). For every `C` and every `u`:
+`shareOf C u ≤ 1`. Mathematics. Class: every space, every `C`, every `u`. -/
+theorem shareOf_le_one (C : ℝ) (u : E) : shareOf C u ≤ 1 := by
+  unfold shareOf
+  have h0 : (1 : ℝ) ≤ 1 + 4 * C ^ 2 * ‖u‖ ^ 2 := by
+    have : 0 ≤ 4 * C ^ 2 * ‖u‖ ^ 2 := by positivity
+    linarith
+  have h1 : 1 ≤ Real.sqrt (1 + 4 * C ^ 2 * ‖u‖ ^ 2) := by
+    have := Real.sqrt_le_sqrt h0
+    rwa [Real.sqrt_one] at this
+  rw [div_le_one (by positivity)]
+  linarith
+
+omit [InnerProductSpace ℝ E] in
+/-- **The share is the only positive root of `C²|u|²F² + F = 1`** (REV-12, R12-64, B2). For every
+`C`, every `u` and every `F > 0` with `C²|u|²F² + F = 1`: `F = shareOf C u`. Mathematics. Class:
+every space, every `C`, every `u`, every `F > 0`. -/
+theorem shareOf_unique (C : ℝ) (u : E) (F : ℝ) (hF : 0 < F)
+    (h : C ^ 2 * ‖u‖ ^ 2 * F ^ 2 + F = 1) : F = shareOf C u := by
+  have hS := shareOf_pos C u
+  have hq := shareOf_eq C u
+  have ha : 0 ≤ C ^ 2 * ‖u‖ ^ 2 := by positivity
+  have hfac : (F - shareOf C u) * (C ^ 2 * ‖u‖ ^ 2 * (F + shareOf C u) + 1) = 0 := by
+    linear_combination h - hq
+  have hpos : 0 < C ^ 2 * ‖u‖ ^ 2 * (F + shareOf C u) + 1 := by positivity
+  have := (mul_eq_zero.mp hfac).resolve_right hpos.ne'
+  linarith
+
+/-- **The class of `joined_rods_from_bridge` is exactly the family of `joined_rods_member` for its
+own shared time** (REV-12, R12-64, C1). For every `C ≠ 0`, every set `U` of places, every clock rate
+`f > 0` on `U`, every reference value `f_P > 0`, every field of velocities `v` with the bridge's
+speed `|v|² = C²(1 − (f_P/f)⁻²)` on `U` (`hv`: the bridge, with its labels) and every time `w`
+shared with the platforms, `∇w = v/(C²F)` on `U` (`hw`: the class), at every place of `U`, with
+`u = v/(C²F)`: `∇w = u`; the share of `v` is `shareOf C u`; `v = C²·shareOf C u · u`; the clock
+rate is `f = f_P·√(shareOf C u)`; and the shared time meets `C²|∇w|²(f/f_P)⁴ = 1 − (f/f_P)²` (its
+gradient's size is fixed by the clock rate). So in every family with the bridge's speed and a time
+shared with the platforms, the clock rate is a function of `|∇w|` alone, and the family moves along
+`∇w`. Labels: `hv` the bridge's speed (the bridge's labels); `hw` the class; the rest mathematics;
+the conclusions mathematics. Class: every space of places, every clock rate, every reference
+value, every family with the bridge's speed and a shared time, every set of places; no body,
+centre, number of bodies or region is named. -/
+theorem joined_rods_class_is_member {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) (w : E → ℝ)
+    (hw : ∀ y ∈ U, HasFDerivAt w ((C ^ 2 * fallerF C (v y))⁻¹ • innerSL ℝ (v y)) y) :
+    ∀ y ∈ U,
+      HasFDerivAt w (innerSL ℝ ((C ^ 2 * fallerF C (v y))⁻¹ • v y)) y ∧
+      fallerF C (v y) = shareOf C ((C ^ 2 * fallerF C (v y))⁻¹ • v y) ∧
+      v y = (C ^ 2 * shareOf C ((C ^ 2 * fallerF C (v y))⁻¹ • v y)) •
+        ((C ^ 2 * fallerF C (v y))⁻¹ • v y) ∧
+      f y = fP * Real.sqrt (shareOf C ((C ^ 2 * fallerF C (v y))⁻¹ • v y)) ∧
+      C ^ 2 * ‖(C ^ 2 * fallerF C (v y))⁻¹ • v y‖ ^ 2 * ((f y / fP) ^ 2) ^ 2 =
+        1 - (f y / fP) ^ 2 := by
+  intro y hy
+  obtain ⟨hFpos, hF2, -⟩ := joined_rods_from_bridge hC U f fP hf hfP v hv w hw y hy
+  set F := fallerF C (v y) with hFdef
+  have hC2 : 0 < C ^ 2 := by positivity
+  have hk : C ^ 2 * F ≠ 0 := by positivity
+  set u := (C ^ 2 * F)⁻¹ • v y with hudef
+  have hgrad : HasFDerivAt w (innerSL ℝ u) y := by
+    convert hw y hy using 1
+    ext z
+    simp only [hudef, innerSL_apply_apply, ContinuousLinearMap.smul_apply, real_inner_smul_left,
+      smul_eq_mul]
+    rfl
+  have hvF : ‖v y‖ ^ 2 = C ^ 2 * (1 - F) := by
+    rw [hFdef]; unfold fallerF; field_simp; ring
+  have hroot : C ^ 2 * ‖u‖ ^ 2 * F ^ 2 + F = 1 := by
+    rw [hudef, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hvF]
+    field_simp
+    ring
+  have hshare : F = shareOf C u := shareOf_unique C u F hFpos hroot
+  have hvu : v y = (C ^ 2 * shareOf C u) • u := by
+    rw [← hshare, hudef, smul_smul, mul_inv_cancel₀ hk, one_smul]
+  have hfy := hf y hy
+  have hq : 0 < f y / fP := div_pos hfy hfP
+  have hFq : F = (f y / fP) ^ 2 := by rw [hF2, inv_div]
+  have hsq : Real.sqrt F = f y / fP := by
+    rw [hFq, Real.sqrt_sq hq.le]
+  have hfeq : f y = fP * Real.sqrt (shareOf C u) := by
+    rw [← hshare, hsq]
+    field_simp
+  have heik : C ^ 2 * ‖u‖ ^ 2 * ((f y / fP) ^ 2) ^ 2 = 1 - (f y / fP) ^ 2 := by
+    rw [← hFq]; linarith
+  exact ⟨hgrad, hshare, hvu, hfeq, heik⟩
+
+omit [InnerProductSpace ℝ E] in
+/-- **Under the speed of the bridge, the family is at rest exactly where the clock rate is the
+reference value** (REV-12, R12-66, D1). For every `C ≠ 0`, every set `U`, every clock rate `f > 0`
+on `U`, every reference value `f_P > 0` and every field of velocities `v` with the bridge's speed
+on `U`: at every place of `U`, `v = 0` exactly when `f = f_P`. Labels: `hv` the bridge's speed (the
+bridge's labels); the rest mathematics. Class: every space, every clock rate, every reference value,
+every field of velocities; no body, centre, number of bodies or region is named. -/
+theorem joined_rods_at_rest_iff {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) :
+    ∀ y ∈ U, v y = 0 ↔ f y = fP := by
+  intro y hy
+  have hfy := hf y hy
+  have hC2 : 0 < C ^ 2 := by positivity
+  have e : (fP / f y)⁻¹ = f y / fP := inv_div fP (f y)
+  have hv' := hv y hy
+  rw [e] at hv'
+  constructor
+  · intro h0
+    rw [h0, norm_zero] at hv'
+    have h1 : (f y / fP) ^ 2 = 1 := by
+      have : C ^ 2 * (1 - (f y / fP) ^ 2) = 0 := by rw [← hv']; ring
+      have := (mul_eq_zero.mp this).resolve_left hC2.ne'
+      linarith
+    have hq : 0 < f y / fP := div_pos hfy hfP
+    have h2 : f y / fP = 1 := by
+      have hfac : (f y / fP - 1) * (f y / fP + 1) = 0 := by linear_combination h1
+      have := (mul_eq_zero.mp hfac).resolve_right (by linarith)
+      linarith
+    rwa [div_eq_one_iff_eq hfP.ne'] at h2
+  · intro h
+    rw [h, div_self hfP.ne', one_pow, sub_self, mul_zero] at hv'
+    exact norm_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hv')
+
+/-- **A grid over all of space has the observer at infinite distance as its reference** (REV-12,
+R12-66, D2). For every nontrivial space of places, every `C ≠ 0`, every clock rate `f > 0` at
+every place that tends to 1 at infinite distance (`hfar`, along `cocompact E`: the DEFINITION of
+A's units at infinite distance), every reference value `f_P > 0` and every field of velocities `v`
+with the bridge's speed at every place (`hv`, the bridge's labels): `1 ≤ f_P`, and the members come
+to rest at infinite distance (`|v|² → 0`) exactly when `f_P = 1`. It carries Document 6, 3.3
+(viii)'s "so a grid over all of space has the observer at infinite distance as its reference".
+Labels: as said; the rest mathematics. Class: every nontrivial space, every clock rate, every
+reference value, every field of velocities; no body, centre, number of bodies or region is
+named. -/
+theorem joined_rods_over_all_space [Nontrivial E] {C : ℝ} (hC : C ≠ 0) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y, 0 < f y) (hfP : 0 < fP) (v : E → E)
+    (hv : ∀ y, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2))
+    (hfar : Tendsto f (cocompact E) (𝓝 1)) :
+    1 ≤ fP ∧ (Tendsto (fun y => ‖v y‖ ^ 2) (cocompact E) (𝓝 0) ↔ fP = 1) := by
+  have hle := joined_rods_needs_f_le hC Set.univ f fP (fun y _ => hf y) hfP v
+    (fun y _ => hv y)
+  have h1 : 1 ≤ fP := le_of_tendsto' hfar (fun y => hle y (Set.mem_univ y))
+  refine ⟨h1, ?_⟩
+  have hform : (fun y => ‖v y‖ ^ 2) = fun y => C ^ 2 * (1 - (f y / fP) ^ 2) := by
+    funext y
+    rw [hv y, inv_div]
+  have hcont : Continuous (fun t : ℝ => C ^ 2 * (1 - (t / fP) ^ 2)) := by continuity
+  have hlim : Tendsto (fun y => ‖v y‖ ^ 2) (cocompact E) (𝓝 (C ^ 2 * (1 - (1 / fP) ^ 2))) := by
+    rw [hform]
+    exact (hcont.tendsto 1).comp hfar
+  have hC2 : 0 < C ^ 2 := by positivity
+  constructor
+  · intro h0
+    have hu := tendsto_nhds_unique hlim h0
+    have := (mul_eq_zero.mp hu).resolve_left hC2.ne'
+    have h2 : (1 / fP) ^ 2 = 1 := by linarith
+    have hq : 0 < 1 / fP := by positivity
+    have h3 : 1 / fP = 1 := by
+      have hfac : (1 / fP - 1) * (1 / fP + 1) = 0 := by linear_combination h2
+      have := (mul_eq_zero.mp hfac).resolve_right (by linarith)
+      linarith
+    rw [div_eq_one_iff_eq hfP.ne'] at h3
+    exact h3.symm
+  · intro h
+    rw [h, div_one, one_pow, sub_self, mul_zero] at hlim
+    exact hlim
+
+end JoinedRodsAdded
+
+end Proofs.General.Scale
+
+#print axioms Proofs.General.Scale.beta_joined_any_direction
+#print axioms Proofs.General.Scale.exists_across_two
+#print axioms Proofs.General.Scale.beta_removed_every_direction
+#print axioms Proofs.General.Scale.beta_joined_two_coordinates
+#print axioms Proofs.General.Scale.two_coordinates_meet
+#print axioms Proofs.General.Scale.beta_joined_without_across
+#print axioms Proofs.General.Scale.shareOf_le_one
+#print axioms Proofs.General.Scale.shareOf_unique
+#print axioms Proofs.General.Scale.joined_rods_class_is_member
+#print axioms Proofs.General.Scale.joined_rods_at_rest_iff
+#print axioms Proofs.General.Scale.joined_rods_over_all_space

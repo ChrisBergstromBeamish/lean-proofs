@@ -185,7 +185,11 @@ Hypotheses, with their labels:
   work, wherever the store sits);
 * `hrest`: every other entry has derivative zero in the probe's place (P6; the comparison at the
   moment of `p`: STUB-AT-ONCE, the document "Conservation Requires That Changes Are
-  Instantaneous").
+  Instantaneous"). `rest` holds every other energy of the closed system, the probe's own entry beyond
+  `μC²f` (if any) included, so it is their net change in the probe's place that is asked to be
+  zero, at the fixed rest amount `μ`; CLOCKSTEP Step 1 takes the probe at zero rest amount and asks
+  only that this net change, divided by `μ`, go to zero with `μ`:
+  `clockStep_from_closed_total_at_zero_amount`.
 
 Class: every setting, clock rate, work reading, probe, moment and place, every store and every
 other entry; the distribution of energy enters only through `f`, `w`, the store and the other
@@ -218,7 +222,10 @@ Hypotheses, with their labels, at every `p` of `D`: `htotal` (A3.1, DEFINITION: 
 the store and every other entry add to the same total for every place of the probe at the moment
 of `p`); `hstore` (A3.2, DEFINITION, with CLOCKSTEP Step 2: the store's derivative in the probe's
 place is minus the work read at `p` converted by `f p`, wherever the store sits); `hrest` (P6:
-every other entry has derivative zero in the probe's place; the moment: STUB-AT-ONCE); `μ ≠ 0`
+every other entry has derivative zero in the probe's place; the moment: STUB-AT-ONCE; at a fixed
+`μ` it asks the net change of every other entry, the probe's own entry beyond `μC²f` included, to be
+zero: the form at zero rest amount, which asks only that it, divided by `μ`, go to zero with `μ`,
+is `clockStep_from_closed_total_at_zero_amount`); `μ ≠ 0`
 mathematics. Class: every distribution of energy, every moment, every place of `D`, every
 direction, every probe; no body, centre, shape, number of bodies, power, chosen clock or region is
 named. -/
@@ -468,3 +475,343 @@ end Proofs.General.Clock
 #print axioms Proofs.General.Clock.clockStep_from_conservation
 #print axioms Proofs.General.Clock.clock_paths_from_conservation
 #print axioms Proofs.General.Clock.clock_response_symmetric
+
+/-! ## Added 4 December 2026: the point amount at every place, part (a), and the superposition (Document 6, 3.1 (vi) and (vii))
+
+Added at the end of the file, so that no line above moves. The claims:
+`point_amount_integral_identity` (D0-S, part (a)) and `superposition_and_point_amount` (D0-K, part
+(a)). Each carries one statement of mathematics that the Lean library does not have as a named
+HYPOTHESIS, said in its docstring in so many words: the relation `ā(θ)·r(θ)² = G·m(θ)` on the
+surfaces of equal clock rate (Sard's theorem, the co-area formula and the divergence theorem on a
+region with a boundary that is not a box), and the representation of `1 − f` by the kernel of the
+arrangement's own rulers (the theorems of Littman, Stampacchia and Weinberger, 1963, and of Grüter
+and Widman, 1982). So each Lean statement says less than its derivation, which derives those
+relations; the uniqueness of the clock rate for given rulers is not stated here. The physics proof
+is `LAW_DERIVATION.md`, D0-S and D0-K. Which of Einstein's objects they test: none; the premise of
+general relativity they bear on is named in each docstring.
+-/
+
+namespace Proofs.General.Clock
+
+open MeasureTheory
+
+/-- **D0-S, part (a): the point amount at every place, as an integral over the surfaces of equal
+clock rate.**
+
+For every `C ≠ 0`, every `G`, every place `x` with clock rate `f_x ∈ (0, 1)` (the clock rate tends to
+`1` at infinite distance), and the functions of the level `θ ∈ (f_x, 1)`: `ā(θ)` the mean holding
+acceleration over the surface `∂U(θ)` (with `U(θ)` the part of `{f < θ}` that holds `x`), `r(θ)` its
+area radius on the rulers, `m(θ)` the amount read inside it and `𝓜_inside(θ) = θ·m(θ)` (every entry
+added in once, potential energies included and placed nowhere), with the hypotheses
+
+* `hS`, for almost every `θ ∈ (f_x, 1)`: `ā(θ)·r(θ)² = G·m(θ)`, with `ā(θ) ≠ 0` and `r(θ) ≠ 0`: law
+  (T) on `U(θ)` read on its boundary. HYPOTHESIS here: it is derived from law (T) (H-P, HINT, and the
+  law at infinite distance, OBSERVED) in `LAW_DERIVATION.md` D0-S, and its Lean, which needs Sard's
+  theorem (almost every level is regular; in three distance coordinates it asks three continuous
+  derivatives of `f`, which the class has), the area on the rulers of a level surface, and the
+  divergence theorem on a region bounded by a surface of equal clock rate (the co-area formula
+  enters only the reading of `dℓ̄` as an own distance between surfaces, which this statement does
+  not make), none of them in the Lean library, is not yet written. This statement is weaker than its
+  derivation by exactly that hypothesis;
+* `hMin`, `𝓜_inside(θ) = θ·m(θ)`: A3.3 for the observers on platforms on `∂U(θ)`, who all have the
+  clock rate `θ` (`f·m = 𝓜`; DEFINITION, axiom A3, item 3).
+
+In the statement `abar`, `r`, `m` and `Min` are any functions of the level: their definitions from
+the clock rate, the rulers and the distribution (the part `U(θ)` of `{f < θ}` that holds `x`, its area
+radius on the rulers, the mean holding acceleration over `∂U(θ)`, the amount read inside it) are not
+in the statement; they enter only through `hS` and `hMin`, which the Lean of the relation, when
+written, supplies for those definitions. `−ln f_x` is the integral of f · dr from `x` out to infinite
+distance along every path with `f → 1` there (`clock_eq_exp_neg_fdr_integral_path`,
+`Proofs\AnyClock.lean`; `tendsto_fdr_integral_atTop`, `Proofs\FieldEquations\SameClock.lean`); this
+statement does not restate it.
+
+then, with `dℓ̄ = C²dθ/(θ·ā(θ))`:
+
+* `−ln f_x = ∫_{f_x}^{1} G·m(θ)/(C²r(θ)²) dℓ̄(θ)`;
+* `1 − f_x = ∫_{f_x}^{1} G·𝓜_inside(θ)/(C²r(θ)²) dℓ̄(θ)`.
+
+It holds at places where the forces cancel too (no hypothesis on the force at `x`). Class (G3): every
+clock rate, every place, every rulers (through `ā` and `r`), every distribution; no body, centre,
+number of bodies, chosen clock, power or special place; the `1` is the clock rate of A, the
+conversion to A's units. GENERAL, with the named hypothesis. Which of Einstein's objects it tests:
+none. The premise of general relativity it bears on: that an amount acts as a point only outside
+round content, or only in a region with no energy; here the point amount exists at every place, for
+every distribution, through the surfaces of equal clock rate, read by the observers on each surface
+as `𝓜_inside/θ` (CHECK-DERIV, section 11; Document 6, 3.1). Gate: G1 Document 6, 3.1 (vi) (the functions page's `distribution_as_point_amounts_in_fdr`);
+G2 no theorem of the library gives it; G3 GENERAL; G4 pass; G5 pass; G6 weaker than the derivation by
+the named hypothesis, said above; G7 needed: without it 3.1 (vi) of Document 6 has no Lean
+statement; G8 N (one new general proof); G9 its physics proof is `LAW_DERIVATION.md`, D0-S. -/
+theorem point_amount_integral_identity (C G fx : ℝ) (hC : C ≠ 0) (hfx : 0 < fx) (hfx1 : fx < 1)
+    (abar r m Min : ℝ → ℝ)
+    (hS : ∀ᵐ θ ∂volume, θ ∈ Set.Ioo fx 1 →
+      abar θ * r θ ^ 2 = G * m θ ∧ abar θ ≠ 0 ∧ r θ ≠ 0)
+    (hMin : ∀ θ, Min θ = θ * m θ) :
+    -Real.log fx = ∫ θ in fx..1, G * m θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ)) ∧
+    1 - fx = ∫ θ in fx..1, G * Min θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ)) := by
+  have hle : fx ≤ 1 := hfx1.le
+  have hae : ∀ᵐ θ ∂volume, θ ∈ Set.uIoc fx 1 →
+      G * m θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ)) = θ⁻¹ ∧
+      G * Min θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ)) = 1 := by
+    have h1 : ∀ᵐ θ ∂(volume : Measure ℝ), θ ≠ 1 := by
+      rw [ae_iff]; simp
+    filter_upwards [hS, h1] with θ hθ hθ1 hmem
+    rw [Set.uIoc_of_le hle] at hmem
+    have hio : θ ∈ Set.Ioo fx 1 := ⟨hmem.1, lt_of_le_of_ne hmem.2 hθ1⟩
+    obtain ⟨hrel, ha, hr⟩ := hθ hio
+    have hθ0 : θ ≠ 0 := (lt_trans hfx hio.1).ne'
+    have hC2 : C ^ 2 ≠ 0 := pow_ne_zero 2 hC
+    constructor
+    · rw [← hrel]; field_simp
+    · rw [hMin, ← mul_assoc, mul_comm G θ, mul_assoc, ← hrel]; field_simp
+  constructor
+  · rw [intervalIntegral.integral_congr_ae (hae.mono fun θ h hm => (h hm).1),
+      integral_inv_of_pos hfx one_pos, Real.log_div one_ne_zero hfx.ne', Real.log_one, zero_sub]
+  · rw [intervalIntegral.integral_congr_ae (hae.mono fun θ h hm => (h hm).2)]
+    simp
+
+/-- **D0-K, part (a): `1 − f` adds over every division of the distribution, each term linear in its
+piece's amounts; the whole distribution acts at each place as a point amount equal to its total.**
+
+For every space `E` of places with a measure (three distance coordinates are one instance), every
+`C`, `G`, every kernel `𝒢_h`, every read density `ρ̃` (the density the observers' curvature reads,
+never placed by assumption), every place `x` and `u = 1 − f`, with the hypotheses
+
+* `hrep`, `u(x) = 4π(G/C²)∫𝒢_h(x, y)ρ̃(y)dy`: the representation of `1 − f` by the kernel of the
+  arrangement's own rulers, for law (T) in labels `∂ᵢ(Kᵢⱼ∂ⱼu) = −4π(G/C²)ρ̃` with `K = √(det h)·h⁻¹`
+  and `u → 0` at infinite distance (law (T): DERIVED by `law_from_point_amount` from H-P, HINT, and the
+  law at infinite distance, OBSERVED; `u → 0`: A's units, DEFINITION). HYPOTHESIS here: the existence,
+  symmetry and representation of the kernel are theorems of mathematics (Littman, Stampacchia and
+  Weinberger, 1963; Grüter and Widman, 1982), under their hypotheses (`f > 0` at every place, and
+  rulers positive and bounded at every place and A's at infinite distance, so that `K` is uniformly
+  elliptic), that the Lean library does not have; the hypothesis carries law (T) and those theorems
+  together, at the place `x` only; this statement is weaker than its derivation by exactly that
+  hypothesis;
+* `hint`, the integrand is integrable (mathematics);
+
+then
+
+* (i) for every countable division of the places into disjoint measurable pieces `V_j`, the terms
+  `u_j(x) = 4π(G/C²)∫_{V_j}𝒢_h(x, y)ρ̃(y)dy` add up to `u(x)`;
+* (ii) each term is linear in its piece's amounts: for every two densities, each integrable on the
+  piece against the kernel, and every two numbers,
+  the term of the combination is the combination of the terms;
+* (iii) for every positive number `𝓜_total` (the statement does not tie it to `∫ρ̃`; with
+  `𝓜_total = ∫ρ̃`, the total), with `G > 0`, `C ≠ 0` and `u(x) > 0`: at every `y*` with
+  `𝒢_h(x, y*) = C²u(x)/(4πG𝓜_total)`, `u(x) = 4π(G/C²)·𝒢_h(x, y*)·𝓜_total`, the whole distribution
+  as one point amount equal to its total; and such a `y*` exists when `𝒢_h(x, ·)` is continuous on
+  the places other than `x`, these are connected (every space of two or more distance coordinates),
+  and it takes there a value at least, and a value at most, that number (it runs from without bound
+  at `x` to zero at infinite distance); continuity off `x` and the two values are properties of the
+  kernel from the same mathematics, HYPOTHESES of this part (`point_amount_surface_nonempty` states
+  it with the connectedness from the number of distance coordinates and the derivation's own reason
+  for the two values).
+
+What does not add is the rulers: each piece alone would have rulers of its own (the kernel is the
+arrangement's). The uniqueness of the clock rate for given rulers, and the existence of a positive
+clock rate for every distribution, are not in this statement. Class (G3): every space of places,
+every kernel, every density, every division, every place; no body, centre, number of bodies, chosen
+clock, power or special place; the "one point amount" represents the whole distribution, the use
+of one the author allows. GENERAL, with the named hypothesis. Which of Einstein's objects it tests:
+none. The premise of general relativity it bears on: that an amount acts as a point only outside
+round content, or only in a region with no energy; here every element enters `1 − f` exactly, on the
+arrangement's own rulers; what does not add is the rulers (CHECK-DERIV, section 11; Document 6,
+3.1). Gate: G1 Document 6, 3.1 (vii) (the axioms page's "Potentials add"); G2 no theorem of the
+library gives it; G3 GENERAL; G4 pass; G5 pass; G6 weaker than the derivation by the named
+hypothesis, said above; G7 needed: without it 3.1 (vii) of Document 6 has no Lean statement; G8 N
+(one new general proof); G9 its physics proof is `LAW_DERIVATION.md`, D0-K. -/
+theorem superposition_and_point_amount {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) (C G : ℝ) (𝒢 : E → E → ℝ) (ρ : E → ℝ)
+    (u : E → ℝ) (x : E)
+    (hrep : u x = 4 * Real.pi * (G / C ^ 2) * ∫ y, 𝒢 x y * ρ y ∂μ)
+    (hint : Integrable (fun y => 𝒢 x y * ρ y) μ) :
+    -- (i) every countable division into measurable pieces
+    (∀ V : ℕ → Set E, (∀ j, MeasurableSet (V j)) → Pairwise (Function.onFun Disjoint V) →
+      (⋃ j, V j) = Set.univ →
+      HasSum (fun j => 4 * Real.pi * (G / C ^ 2) * ∫ y in V j, 𝒢 x y * ρ y ∂μ) (u x)) ∧
+    -- (ii) each term is linear in its piece's amounts
+    (∀ (V : Set E) (ρ₁ ρ₂ : E → ℝ) (k₁ k₂ : ℝ),
+      IntegrableOn (fun y => 𝒢 x y * ρ₁ y) V μ → IntegrableOn (fun y => 𝒢 x y * ρ₂ y) V μ →
+      4 * Real.pi * (G / C ^ 2) * ∫ y in V, 𝒢 x y * (k₁ * ρ₁ y + k₂ * ρ₂ y) ∂μ =
+        k₁ * (4 * Real.pi * (G / C ^ 2) * ∫ y in V, 𝒢 x y * ρ₁ y ∂μ) +
+          k₂ * (4 * Real.pi * (G / C ^ 2) * ∫ y in V, 𝒢 x y * ρ₂ y ∂μ)) ∧
+    -- (iii) the whole distribution acts as a point amount equal to its total
+    (∀ Mt : ℝ, 0 < Mt → 0 < G → C ≠ 0 → 0 < u x →
+      (∀ ystar : E, 𝒢 x ystar = C ^ 2 * u x / (4 * Real.pi * G * Mt) →
+        u x = 4 * Real.pi * (G / C ^ 2) * 𝒢 x ystar * Mt) ∧
+      (IsPreconnected ({x}ᶜ : Set E) → ContinuousOn (𝒢 x) {x}ᶜ →
+        (∃ y₁ ∈ ({x}ᶜ : Set E), C ^ 2 * u x / (4 * Real.pi * G * Mt) ≤ 𝒢 x y₁) →
+        (∃ y₂ ∈ ({x}ᶜ : Set E), 𝒢 x y₂ ≤ C ^ 2 * u x / (4 * Real.pi * G * Mt)) →
+        ∃ ystar ∈ ({x}ᶜ : Set E), 𝒢 x ystar = C ^ 2 * u x / (4 * Real.pi * G * Mt))) := by
+  refine ⟨fun V hV hd hU => ?_, fun V ρ₁ ρ₂ k₁ k₂ h₁ h₂ => ?_, fun Mt hM hG hC hu => ⟨?_, ?_⟩⟩
+  · have hs := hasSum_integral_iUnion hV hd hint.integrableOn
+    rw [hU, Measure.restrict_univ] at hs
+    rw [hrep]
+    exact hs.mul_left _
+  · have e : (fun y => 𝒢 x y * (k₁ * ρ₁ y + k₂ * ρ₂ y)) =
+        fun y => k₁ * (𝒢 x y * ρ₁ y) + k₂ * (𝒢 x y * ρ₂ y) := by
+      funext y; ring
+    rw [e, integral_add (h₁.const_mul k₁) (h₂.const_mul k₂), integral_const_mul,
+      integral_const_mul]
+    ring
+  · intro ystar hy
+    rw [hy]
+    have hC2 : C ^ 2 ≠ 0 := pow_ne_zero 2 hC
+    have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp
+  · intro hconn hcont ⟨y₁, hy₁, h₁⟩ ⟨y₂, hy₂, h₂⟩
+    have := hconn.intermediate_value hy₂ hy₁ hcont
+    obtain ⟨ystar, hs, he⟩ := this ⟨h₂, h₁⟩
+    exact ⟨ystar, hs, he⟩
+
+/-- **The surface of the point amount is not empty, from the derivation's own reason** (conjunct
+(iii) of `superposition_and_point_amount`, stronger). For every real normed space of places with two
+or more distance coordinates (`1 < rank`), every kernel continuous off `x` that takes, at places other than `x`, a value at least every number
+(`hbig`; the derivation's reason: the kernel has no bound near `x`) and a value at most every
+positive number (`hsmall`; the derivation's reason: it tends to zero at infinite distance), every
+`G > 0`, `C ≠ 0`, `𝓜_total > 0`, and `u(x) > 0`: there is a place `y* ≠ x` on the surface
+`𝒢(x, y*) = C²u(x)/(4πG𝓜_total)`, and there `u(x) = 4π(G/C²)·𝒢(x, y*)·𝓜_total`. With `u = u(x)`
+from `hrep` of `superposition_and_point_amount`, it is (iii)'s surface, not empty in every space of
+two or more distance coordinates.
+
+Hypotheses, with their labels: `hcont`, `hbig`, `hsmall`: properties of the kernel (Grüter and
+Widman, 1982), HYPOTHESES; `hrank`: mathematics (the number of distance coordinates); the rest
+mathematics. Class (G3): every space of two or more distance coordinates, every kernel with these
+properties, every place, every positive number `𝓜_total`. GENERAL, with the named hypotheses. Which
+of Einstein's objects it tests: none. The premise of general relativity it bears on is that of
+`superposition_and_point_amount`. Gate: G1 Document 6, 3.1 (vii); G2 (iii) of
+`superposition_and_point_amount` asks the connectedness and the two values; G3 GENERAL; G4 pass; G5
+pass; G6 stronger than (iii); G7 needed for (iii)'s surface from the derivation's own reason; G8 one
+step. -/
+theorem point_amount_surface_nonempty {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (𝒢 : E → E → ℝ) (x : E) (C G Mt u : ℝ) (hC : C ≠ 0) (hG : 0 < G) (hM : 0 < Mt) (hu : 0 < u)
+    (hrank : 1 < Module.rank ℝ E) (hcont : ContinuousOn (𝒢 x) {x}ᶜ)
+    (hbig : ∀ B : ℝ, ∃ y ∈ ({x}ᶜ : Set E), B ≤ 𝒢 x y)
+    (hsmall : ∀ ε : ℝ, 0 < ε → ∃ y ∈ ({x}ᶜ : Set E), 𝒢 x y ≤ ε) :
+    ∃ ystar ∈ ({x}ᶜ : Set E), 𝒢 x ystar = C ^ 2 * u / (4 * Real.pi * G * Mt) ∧
+      u = 4 * Real.pi * (G / C ^ 2) * 𝒢 x ystar * Mt := by
+  set c := C ^ 2 * u / (4 * Real.pi * G * Mt) with hc
+  have hcpos : 0 < c := by rw [hc]; have := Real.pi_pos; positivity
+  obtain ⟨y₁, hy₁, h₁⟩ := hbig c
+  obtain ⟨y₂, hy₂, h₂⟩ := hsmall c hcpos
+  have hconn := (isConnected_compl_singleton_of_one_lt_rank hrank x).isPreconnected
+  obtain ⟨ystar, hs, he⟩ := hconn.intermediate_value hy₂ hy₁ hcont ⟨h₂, h₁⟩
+  refine ⟨ystar, hs, he, ?_⟩
+  rw [he, hc]
+  have hC2 : C ^ 2 ≠ 0 := pow_ne_zero 2 hC
+  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp
+
+end Proofs.General.Clock
+
+#print axioms Proofs.General.Clock.point_amount_integral_identity
+#print axioms Proofs.General.Clock.superposition_and_point_amount
+#print axioms Proofs.General.Clock.point_amount_surface_nonempty
+
+/-! ## Added 4 December 2026 (REV-12, R12-01): the clock step with the probe at zero rest amount
+
+Added at the end of the file. CLOCKSTEP Step 1 takes the probe as the derivative of the complete
+amount at zero rest amount, so that nothing is cut off; `balance_at_from_closed_total` asks, at a
+fixed rest amount, that every other entry (the probe's own entry beyond `μC²f` included) have
+derivative zero. The statement below asks only that the change of every other entry in the probe's
+place, divided by `μ`, go to zero with `μ`; with its other hypotheses at every `μ ≠ 0`, that change
+is then zero at every `μ ≠ 0` (its docstring). Where every other entry has derivative zero, both
+apply. Its physics proof is `CLOCKSTEP_DERIVATION.md`, Steps 1, 2 and 10.
+-/
+
+namespace Proofs.General.Clock
+
+/-- **The clock step from A3.1 as the constancy of the complete amount, with the probe as the
+derivative at zero rest amount (CLOCKSTEP Step 1), in every real normed space of places.**
+
+For every real normed space `E` of places (the three distance coordinates are one instance; Step
+10), every `c ≠ 0`, every clock rate `f`, every work reading `w`, every moment and place `p`, every
+family of stores `store μ`, of every other entry `rest μ` (the probe's own entry beyond `μc²f`, and
+every part of the store's change that is not `−μ·f p·w p`, are included in `rest μ`) with
+derivatives `ρ μ` in the probe's place, and every family of totals `Mtot μ`, with the hypotheses
+
+* `htotal`: for every rest amount `μ ≠ 0` of the probe, the probe's entry `μc²f`, the store and
+  every other entry add to `Mtot μ` for every place of the probe at the moment of `p` (A3.1,
+  DEFINITION);
+* `hstore`: the store's derivative in the probe's place is minus the work read at `p` converted by
+  `f p` (A3.2, DEFINITION, with CLOCKSTEP Step 2);
+* `hrest`: mathematics (the derivatives exist);
+* `hfirst`: the change of every other entry in the probe's place, divided by `μ`, goes to zero as
+  `μ` goes to zero, `μ⁻¹ ρ μ → 0`, a limit, exact (CLOCKSTEP Step 1, DEFINITION: the probe enters
+  A's amount through the derivative of the complete amount at zero rest amount, so nothing is cut
+  off); the comparison at the moment of `p`: STUB-AT-ONCE;
+
+the clock step `∇ₓf = (f·w)/c²` holds at `p`, and the balance holds there for every probe `μ ≠ 0`.
+Where every other entry has derivative zero (`ρ = 0`), `hfirst` holds and so do the hypotheses of
+`balance_at_from_closed_total` at every `μ ≠ 0`. Conversely, under `htotal` and `hstore` the quotient
+`μ⁻¹ ρ μ` is one and the same functional for every `μ ≠ 0` (`f p • w p` minus `c²` times the
+derivative of `f` in the place at `p`), so with `hfirst` every member has `ρ μ = 0` at every
+`μ ≠ 0`: `hfirst` asks that the net change of the other entries in the probe's place, divided by
+`μ`, go to zero with `μ`, and the statement then gives that it is zero. A part of the probe's own entry
+beyond `μc²f` that changes in its place (such as `μ²K`) is in the class together with the part of
+the store's change, or of another entry, that takes it up at `p` (A3.1 at every `μ`); nothing is
+dropped, since the statement is exact at every `μ ≠ 0`. Class: every space of places, every distribution
+of energy (it enters through `f`, `w`, the stores and the other entries), every moment and place;
+no body, centre, shape, number of bodies, power, chosen clock or region is named. Which of
+Einstein's objects it tests: none. Gate: G1 Document 1 (its sentence on the clock step from axioms
+A3.1 and A3.2, with any number of distance coordinates) and Document 6, 3.1 (i) (its sentence that
+nothing is cut off); G2 not `balance_at_from_closed_total` (it fixes `μ` and asks `ρ μ = 0` as a hypothesis; here
+`ρ μ = 0` at every `μ ≠ 0` is concluded from the limit `μ⁻¹ ρ μ → 0`); G3
+GENERAL; G4 to G6 pass; G7 needed for the sentence that nothing is cut off; G8 N; G9
+`CLOCKSTEP_DERIVATION.md`, Steps 1, 2 and 10. -/
+theorem clockStep_from_closed_total_at_zero_amount {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (c : ℝ) (hc0 : c ≠ 0) (f : ℝ × E → ℝ) (w : ℝ × E → E →L[ℝ] ℝ)
+    (p : ℝ × E) (store rest : ℝ → E → ℝ) (ρ : ℝ → E →L[ℝ] ℝ) (Mtot : ℝ → ℝ)
+    (htotal : ∀ μ, μ ≠ 0 → ∀ y, μ * c ^ 2 * f (p.1, y) + store μ y + rest μ y = Mtot μ)
+    (hstore : ∀ μ, μ ≠ 0 → HasFDerivAt (store μ) (-((f p * μ) • w p)) p.2)
+    (hrest : ∀ μ, μ ≠ 0 → HasFDerivAt (rest μ) (ρ μ) p.2)
+    (hfirst : Tendsto (fun μ => μ⁻¹ • ρ μ) (𝓝[≠] 0) (𝓝 0)) :
+    HasFDerivAt (fun y => f (p.1, y)) ((1 / c ^ 2) • (f p • w p)) p.2 ∧
+      ∀ μ, μ ≠ 0 →
+        HasFDerivAt (fun y => μ * c ^ 2 * f (p.1, y)) ((f p * μ) • w p) p.2 := by
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc0
+  have hF : ∀ μ, μ ≠ 0 → HasFDerivAt (fun y => f (p.1, y))
+      ((μ * c ^ 2)⁻¹ • ((f p * μ) • w p - ρ μ)) p.2 := by
+    intro μ hμ
+    have hk : μ * c ^ 2 ≠ 0 := mul_ne_zero hμ hc2
+    have e : (fun y => f (p.1, y)) =
+        fun y => (μ * c ^ 2)⁻¹ * (Mtot μ - store μ y - rest μ y) := by
+      funext y
+      rw [← htotal μ hμ y]
+      field_simp
+      ring
+    rw [e]
+    have h := (((hasFDerivAt_const (Mtot μ) p.2).sub (hstore μ hμ)).sub
+      (hrest μ hμ)).const_mul ((μ * c ^ 2)⁻¹)
+    convert h using 1
+    rw [zero_sub, neg_neg]
+  set F : E →L[ℝ] ℝ := (1 * c ^ 2)⁻¹ • ((f p * 1) • w p - ρ 1) with hFdef
+  have hall : ∀ μ, μ ≠ 0 → μ⁻¹ • ρ μ = f p • w p - c ^ 2 • F := by
+    intro μ hμ
+    have hu := (hF μ hμ).unique (hF 1 one_ne_zero)
+    rw [← hFdef] at hu
+    rw [← hu]
+    ext v
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    field_simp
+    ring
+  have hlim : Tendsto (fun μ => μ⁻¹ • ρ μ) (𝓝[≠] 0) (𝓝 (f p • w p - c ^ 2 • F)) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [self_mem_nhdsWithin] with μ hμ
+    exact (hall μ (Set.mem_compl_singleton_iff.mp hμ)).symm
+  have h0 : f p • w p - c ^ 2 • F = 0 := tendsto_nhds_unique hlim hfirst
+  have hFval : F = (1 / c ^ 2) • (f p • w p) := by
+    have h1 : c ^ 2 • F = f p • w p := (sub_eq_zero.mp h0).symm
+    rw [← h1, smul_smul, one_div, inv_mul_cancel₀ hc2, one_smul]
+  have hd : HasFDerivAt (fun y => f (p.1, y)) ((1 / c ^ 2) • (f p • w p)) p.2 := by
+    rw [← hFval, hFdef]
+    exact hF 1 one_ne_zero
+  refine ⟨hd, fun μ hμ => ?_⟩
+  have h1 := hd.const_mul (μ * c ^ 2)
+  convert h1 using 1
+  ext v
+  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
+  field_simp
+
+end Proofs.General.Clock
+
+#print axioms Proofs.General.Clock.clockStep_from_closed_total_at_zero_amount

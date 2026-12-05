@@ -628,8 +628,11 @@ theorem energy_momentum_change_of_frame (κ χ E₀ w V : ℝ) (hκ : 0 < κ) (h
   · field_simp
   · field_simp
 
-/-- **SR-L16 (second).** A balance kept in one frame is kept in every frame (5.2; msg_609:
-special relativity, as derived here, obeys the conservation laws). `E i`, `w i`: the rest energies
+/-- **SR-L16 (second).** On a line: a balance kept by the observers of S is kept by the observers
+moving at every `V` along the line of the bodies' velocities (5.2). In every direction, for
+velocities in every real inner-product space: `variable_every_direction`
+(`Proofs\General\CircumstancesCounterexamples.lean`), of which this is the instance `E = ℝ`. `hP`
+rests on A3-M (UNTRACED, gap D-2). `E i`, `w i`: the rest energies
 and velocities of the bodies before a meeting; `E' j`, `w' j`: after.
 
 * `hE`, `hP`: the two balances in S (A3-E, A3-P with A3-M).

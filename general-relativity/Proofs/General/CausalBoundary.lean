@@ -133,7 +133,7 @@ open Proofs.FieldEquations
 /-- The length that goes with an amount of energy `m`: `Λ = 2G·m/C²`. A definition. Its reading
 as the size of an observer's causal boundary is not made here. Set against the area radius of a
 clock surface it gives the surface of `own_length_surface_of_every_observer`, whose reading as the
-observer's causal boundary is the author's HINT (msg_625, msg_1119, msg_1240, msg_1243); the
+observer's causal boundary is the author's HINT (his words of 25 November and 3 December 2026); the
 reading on file from paper 1 (AUDIT-6-C, row 1) is not a source. -/
 noncomputable def lengthOf (S : Setting) (m : ℝ) : ℝ := 2 * S.G * m / S.c ^ 2
 
@@ -279,10 +279,10 @@ observer with clock rate `fP` and a place with clock rate `fx` (both in A's unit
 `E_cap·fx ≤ ε·fP`, that is: the most energetic quantum the observer at the place can send, `E_cap`
 in its own units, reaches the observer with the energy `E_cap·fx/fP`, at most `ε`
 (BOUNDARY_DERIVATION D9). A definition (DEFINITION); its reading as the edge of what the observer
-registers rests on the registration statement (HINT: the author's msg_151, msg_139, msg_175).
+registers rests on the registration statement (HINT: the author's words of 17 and 18 November 2026).
 The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
 manuscript about them is to be released in the near future.
-The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future" -/
+The author (3 December 2026): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future" -/
 def onOrBeyond (ε Ecap fP fx : ℝ) : Prop := Ecap * fx ≤ ε * fP
 
 /-- **The edge of what an observer registers, for a quantum of one own energy and for every
@@ -291,23 +291,23 @@ CB-L2 as its conjunct (Z).**
 
 What it is: the edge of what an observer registers, on the registration statement (a quantum
 registers at an observer exactly when its energy in that observer's units is at least `ε`; HINT,
-the author's msg_151, msg_139, msg_175).
+the author's words of 17 and 18 November 2026).
 The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
 manuscript about them is to be released in the near future.
-The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
+The author (3 December 2026): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
 For a quantum of one own energy `E₀` the edge lies at
 `W_T(P, x)/C² = ln(E₀/ε)` and needs no largest energy; for every quantum together it lies at
 `κ = ln(E_cap/ε)` and needs `E_cap`. It is not called the causal boundary here, and nothing here
 requires it to be defined at the causal boundary.
-The author (3 December 2026, msg_1240): "There's a chance it's not defined at the casual boundary. That's fine. The definition of the causual boundary is where the math breaks down. So, this result is expected"
+The author (3 December 2026): "There's a chance it's not defined at the casual boundary. That's fine. The definition of the causual boundary is where the math breaks down. So, this result is expected"
 The field equations give the surface of `own_length_surface_of_every_observer` at a finite value of
 the integral of f · dr; its reading as the causal boundary of the observer in whose frame the
-calculation is done is the author's HINT (msg_625, msg_1119, msg_1240, msg_1243).
+calculation is done is the author's HINT (his words of 25 November and 3 December 2026).
 
 The largest own amount of energy of a quantum is a defined symbol, `𝓜_max`, and `E_cap = 𝓜_max·C²`
 is its energy: the statement holds for every finite value of it (every real `E_cap` with
 `ε ≤ E_cap`), and the edge for a quantum of one own energy, (E₀), needs none.
-The author (3 December 2026, msg_1247): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite."
+The author (3 December 2026): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite."
 
 For every real normed space `E` of places, every setting `S`, every clock rate `f` on moments and
 places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
@@ -315,7 +315,7 @@ places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
 
 * (R) for all places `p`, `x` with positive clock rates: `x` lies on or beyond the edge of what the
   observer at `p` registers from every quantum exactly when `κ ≤ W_T(P, x)/C²`; and, in the law each
-  observer writes (`f·m = 𝓜` at both places, A3 item 3), exactly when `m_x ≥ (E_cap/ε)·m_P`;
+  observer writes (`f·m = 𝓜` at `x` and at the observer's place, A3 item 3), exactly when `m_x ≥ (E_cap/ε)·m_P`;
 * (reg) for every set `A` of admissible own energies, each positive and at most `E_cap`, with
   `E_cap` in `A` (`E_cap` attained): the observer at `p` registers a quantum of some own energy in
   `A` sent from `x` (its energy at `p`, `E₀·f_x/f_P`, at least `ε`) exactly when
@@ -351,15 +351,15 @@ places, every moment `T`, and every `ε`, `E_cap` with `0 < ε ≤ E_cap`; with
   `P`'s edge for that direction exactly when `κ ≤ ln(f(T, x_P)/f(T, x_O)) + ln D_O − ln D_P` with
   `D = γ c`.
 
-Labels, as BOUNDARY_DERIVATION has them. The registration statement: HINT (the author's msg_151,
-msg_139, msg_175; and msg_1241 for the smallest transition), on the law list. `ε > 0`:
-Granularity's smallest transition, an anchor (OBSERVED, used as the anchor: Planck's constant,
-msg_874).
+Labels, as BOUNDARY_DERIVATION has them. The registration statement: HINT (the author's words of 17
+and 18 November 2026; and of 3 December 2026 for the smallest transition), on the law list. `ε > 0`:
+Granularity's smallest transition, an anchor (OBSERVED, used as the anchor: Planck's constant, the
+author's answer of 30 November 2026).
 The smallest transition is held by Granularity and the Collapse, two of the theory's objects; a
 manuscript about them is to be released in the near future.
-The author (3 December 2026, msg_1241): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
+The author (3 December 2026): "This is held by granularity and collapse. You can reference these object and say that we will be releasing a manuscript abou them in the near future"
 `E_cap`, the energy of the largest own amount of energy of a quantum, `E_cap = 𝓜_max·C²`: `𝓜_max`
-is a defined symbol (msg_1247, quoted above), and the statement holds for every finite value of
+is a defined symbol (the author's words of 3 December 2026, quoted above), and the statement holds for every finite value of
 it, every real `E_cap` with `ε ≤ E_cap` (`hcap`); the value `κ = ln(E_cap/ε)` is finite for each.
 (E₀) needs no `E_cap`. `ε` and `E_cap` are own readings, the same number in every observer's own
 units (DEFINITION, SA-4, for `ε` through Planck's constant; for `E_cap` by its definition as one
@@ -636,7 +636,7 @@ observer at `p` reads inside, `𝓜_in/f_P`, and `Λ_x` likewise with `f_x`:
   `Λ_P = Λ_x·exp(−W/C²)` with that integral;
 * (ii) with `ā·R² = G·𝓜_in/f_x` (the law each observer writes, on the clock surface, with `ā` the
   mean holding acceleration over it: a hypothesis, DERIVED in `LAW_DERIVATION.md` D0-S from the
-  hint H-P and the observation at infinite distance): `Λ_x/R = 2·ā·R/C²`;
+  hint H-P and the observation at infinite distance): `Λ_x/R = 2 · ā·R/C²`;
 * (iii) for `𝓜_in > 0`: `R ≤ Λ_P` exactly when `W/C² ≤ ln(Λ_x/R)`: one condition on a finite value
   of the integral between the observer and the surface;
 * (iv) observers with the same clock rate have the same condition; and for `𝓜_in ≠ 0`, observers
@@ -654,17 +654,17 @@ mathematics; on the surface the observer's own law, written with the amount it r
 `2·G·m_P/(C²·R) = 2·ā_P·R/C² = 1` (`own_length_surface_equality`). Reading this surface as the
 causal boundary of the observer in whose frame the calculation is done is the author's HINT; it
 is not made in this theorem. The author's words, each read in the archive:
-The author (25 November 2026, msg_625): "yes (as long as this is what conservation laws and the math say)"
-The author (3 December 2026, msg_1119): "The general rule is that if a net force is required to move from one frame of reference to another, then they have different event horizons."
-The author (3 December 2026, msg_1240): "The definition of the causual boundary is where the math breaks down."
-The author (3 December 2026, msg_1243): "The causal boudary of the frame of reference we're doing the calculations in."
+The author (25 November 2026): "yes (as long as this is what conservation laws and the math say)"
+The author (3 December 2026): "The general rule is that if a net force is required to move from one frame of reference to another, then they have different event horizons."
+The author (3 December 2026): "The definition of the causual boundary is where the math breaks down."
+The author (3 December 2026): "The causal boudary of the frame of reference we're doing the calculations in."
 The area radius `R` is read on the rulers. The rods of the observers on platforms follow from
 f · dr through the bridge (`bridge_between_two_places`) for every family of observers in free
 motion with the bridge's speed and a time shared with the platforms (`joined_rods_from_bridge`:
 `h = 1 + (Γ² − 1) n n` along the family's motion `n`); which family carries one flat grid at a
 place, for an arbitrary distribution, is not yet understood (RULERS_FROM_CYCLES section 7, item 1;
 CHECK-DERIV section 5). At the centre of a body:
-The author (3 December 2026, msg_1227): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
+The author (3 December 2026): "You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days."
 No statement names Einstein's equations.
 
 Labels: `lengthOf`: DEFINITION; the amount read, `𝓜_in/f`: DEFINITION (A3.2, A3 item 3); the clock
@@ -878,3 +878,311 @@ end Proofs.General.CausalBoundary
 #print axioms Proofs.General.CausalBoundary.registration_edge_of_every_observer
 #print axioms Proofs.General.CausalBoundary.own_length_surface_of_every_observer
 #print axioms Proofs.General.CausalBoundary.own_length_surface_equality
+
+/-! ## Added 4 December 2026: what an observer receives from a place, and every test by a limiting value (Document 6, 3.6 (a))
+
+Added at the end of the file, so that no line above moves. The claim: `what_an_observer_receives`.
+The physics proof is `BOUNDARY_DERIVATION.md`, Parts B and C (D4 to D7). Which of Einstein's
+objects it tests: none of his equations; the premise of general relativity it bears on is the
+merge, one surface for every observer.
+-/
+
+namespace Proofs.General.CausalBoundary
+
+/-- **What an observer receives from a place is a condition on the integral of f · dr between them;
+a condition at a finite value moves one-for-one between observers, and a test by a limiting value is
+the same surface for every observer.**
+
+For every space `E` of places (any number of distance coordinates), every clock rate `f` at one
+moment and every `C`. Write `W(P, x) = ln(f_P/f_x)`: along every path from `x` to `P` at that moment
+with the clock step, a positive clock rate and a continuous integrand, it is the integral of
+f · dr divided by `C²` (`fdr_integral_eq_log_ratio`, `Proofs\General\Clock.lean`; in this file, the
+conjunct `∫ = ln f_Q − ln f_P` of `length_between_observers`; and `what_an_observer_receives_along_paths`
+below), so the share
+`s = f_x/f_P = exp(−W)`. An energy, an amount or a frequency that the observer on the platform at `x`
+reads enters `P`'s units times `s`, a duration times `1/s` (DERIVED: BRIDGE_PROOF B4 to B6, from A3.2
+and own units; `bridge_between_two_places`, `Proofs\General\Scale.lean`); so every condition of `P`
+built from what it receives is a condition on `W(P, x)` with the own readings of what is sent (the
+same for every observer: own units, DEFINITION; BOUNDARY_DERIVATION D4). Neither the conversion nor
+that reading is a conjunct of this statement: it carries what follows for `W`. Then:
+
+* (i) for all places `p`, `q`, `x` with positive clock rates: `W(Q, x) = W(P, x) − W(P, q)`; for
+  every value `κ`, `W(Q, x) ≥ κ` exactly when `W(P, x) ≥ κ + W(P, q)`: `Q`'s condition is `P`'s
+  moved by the integral between them; and the surfaces `W(P, x) = κ` and `W(Q, x) = κ` share a place
+  only if `f_P = f_Q`: observers between whom a net force is needed (`W(P, q) ≠ 0`, that is
+  `f_P ≠ f_Q`: `same_clock_iff_fdr_integral_zero`) have surfaces at a finite value
+  with no place in common;
+* (ii) along every chain of places `p₀, …, p_N` the moves add,
+  `W(p₀, p_N) = Σ_k ln(f_{p_k}/f_{p_{k+1}})` (the transitive argument, made explicit: the indices
+  only label the chain);
+* (iii) a test by a limiting value is the same for every observer: for every two observers on
+  platforms and every way `x_i` of going among places (every filter), the share `s` tends to zero
+  for `P` exactly when it does for `Q`, and `W` grows without bound for `P` exactly when it does for
+  `Q` (dividing by a finite clock rate that is not zero moves no zero);
+* (iv) along every free path (`γ·f` the same at each of its points, `γ ≥ 1` there), the energy
+  factor in A's units at its start, `γ_x·f_x`, is at least every clock rate met on it: a body reaches
+  `P` from `x` along a free path only if `γ_x·f_x ≥ m*`, with `m* ≥ f_P` the least, over the free
+  paths, of the largest clock rate met (the step from the bound along one path to `m*` is the
+  reading: the bound holds on the path the body takes, and `m*` is at most the largest clock rate
+  met there);
+* (v) every speed `v` read at `x` with `γ_x·f_x ≥ m* ≥ f_P` and `v² = C²(1 − 1/γ_x²)` has
+  `v² ≥ C²(1 − (f_x/m*)²) ≥ C²(1 − (f_x/f_P)²) = C²(1 − e^(−2W))`, and `v² < C²` wherever
+  `f_x > 0`: at every place where `W` is finite the escape speed is below `C`, and its bound
+  `C²(1 − e^(−2W))` reaches `C²` only as `W` grows without bound.
+
+Hypotheses, with their labels: positive clock rates (the places where observers can be on
+platforms); in (iv), that a free path joins the places and keeps `γ·f` (`free_amount_constant_from_conservation`,
+DERIVED from A3.1 and A3.2 for an arrangement every part of which is still, its class; in an
+arrangement that changes in time the entry changes along the path by its exchange with the entries
+that change, STUB-AT-ONCE-5, and there `γ·f` the same along the path is a HYPOTHESIS; that such a path
+exists is a HYPOTHESIS, not on file) with `γ ≥ 1`
+(special relativity at a place: IMPORT, reduced); in (v), `v² = C²(1 − 1/γ²)` (special relativity at
+a place: IMPORT, reduced). Class (G3): every space of places, every clock rate, every observer on a
+platform, every place, every chain, every free path; no body, centre, number of bodies, chosen clock,
+power or special place. GENERAL.
+
+The premise of general relativity it bears on: the merge, one surface for every observer. The
+mathematics gives: a condition at a finite value of the integral is a different surface for each
+pair of observers between whom a net force is needed ((i)); of the conditions on `W`, only a test
+by a limiting value is the same for every observer ((i), (iii)), and such a test names no finite
+value of `W` ((v), for the escape speed; the other tests of Document 6, 3.6 (a): the share, the work
+to bring a body up and the carrier's speed, `limiting_tests_of_W`; the time light takes, a statement
+about rays, is not stated in Lean); a surface fixed by the arrangement alone, such as where a ray runs
+along a surface of equal clock rate, is the same for every observer too and is not a condition on
+`W` (CHECK-BOUNDARY, settle 2 (ii)). Which of
+Einstein's objects it tests: none of his equations.
+
+A caller that uses a conjunct other than (iii) names the universe of `ι`, for example
+`what_an_observer_receives.{u, 0}`: only (iii) fixes it.
+
+Gate: G1 Document 6, 3.6 (a); G2 `registration_edge_of_every_observer` carries the registration
+edge only, `own_length_surface_of_every_observer` the own-length surface only; no theorem states the
+shift, the limiting tests and the escape bound for every observer; G3 GENERAL; G4 pass; G5 pass; G6 it
+weakens nothing on file; G7 needed: without it 3.6 (a) of Document 6 has no Lean statement; G8 N
+(one new general proof); G9 its physics proof is `BOUNDARY_DERIVATION.md`, Parts B and C, no new
+physics proof. -/
+theorem what_an_observer_receives {E : Type*} (f : E → ℝ) (C : ℝ) :
+    -- (i) the shift between observers, and the surfaces at a finite value
+    (∀ p q x : E, 0 < f p → 0 < f q → 0 < f x →
+      Real.log (f q / f x) = Real.log (f p / f x) - Real.log (f p / f q) ∧
+      (∀ κ : ℝ, κ ≤ Real.log (f q / f x) ↔ κ + Real.log (f p / f q) ≤ Real.log (f p / f x)) ∧
+      (∀ κ : ℝ, Real.log (f p / f x) = κ → Real.log (f q / f x) = κ → f p = f q)) ∧
+    -- (ii) along every chain of places the shifts add
+    (∀ (N : ℕ) (p : ℕ → E), (∀ k, 0 < f (p k)) →
+      Real.log (f (p 0) / f (p N)) = ∑ k ∈ Finset.range N, Real.log (f (p k) / f (p (k + 1)))) ∧
+    -- (iii) a test by a limiting value is the same for every observer
+    (∀ p q : E, 0 < f p → 0 < f q → ∀ {ι : Type*} (l : Filter ι) (x : ι → E),
+      (∀ i, 0 < f (x i)) →
+      (Tendsto (fun i => f (x i) / f p) l (𝓝 0) ↔ Tendsto (fun i => f (x i) / f q) l (𝓝 0)) ∧
+      (Tendsto (fun i => Real.log (f p / f (x i))) l atTop ↔
+        Tendsto (fun i => Real.log (f q / f (x i))) l atTop)) ∧
+    -- (iv) along every free path the energy factor in A's units bounds every clock rate met
+    (∀ (c : ℝ → E) (γ : ℝ → ℝ) (a b : ℝ), (∀ t ∈ Set.uIcc a b, 1 ≤ γ t) →
+      (∀ t ∈ Set.uIcc a b, γ t * f (c t) = γ a * f (c a)) →
+      ∀ t ∈ Set.uIcc a b, 0 < f (c t) → f (c t) ≤ γ a * f (c a)) ∧
+    -- (v) the escape speed
+    (∀ fx fP m γx v2 : ℝ, 0 < fx → 0 < fP → fP ≤ m → m ≤ γx * fx →
+      v2 = C ^ 2 * (1 - 1 / γx ^ 2) →
+      C ^ 2 * (1 - (fx / m) ^ 2) ≤ v2 ∧
+      C ^ 2 * (1 - (fx / fP) ^ 2) ≤ C ^ 2 * (1 - (fx / m) ^ 2) ∧
+      (C ≠ 0 → v2 < C ^ 2)) := by
+  refine ⟨fun p q x hp hq hx => ?_, fun N p hp => ?_, fun p q hp hq ι l x hx => ?_,
+    fun c γ a b hγ hc t ht hft => ?_, fun fx fP m γx v2 hfx hfP hm hγx hv => ?_⟩
+  · have e : Real.log (f q / f x) = Real.log (f p / f x) - Real.log (f p / f q) := by
+      rw [Real.log_div hq.ne' hx.ne', Real.log_div hp.ne' hx.ne', Real.log_div hp.ne' hq.ne']
+      ring
+    refine ⟨e, fun κ => ?_, fun κ h1 h2 => ?_⟩
+    · rw [e]; constructor <;> intro h <;> linarith
+    · have h3 : Real.log (f p / f q) = 0 := by linarith
+      rcases Real.log_eq_zero.1 h3 with h | h | h
+      · rw [div_eq_zero_iff] at h; rcases h with h | h <;> linarith
+      · field_simp at h; linarith
+      · have : 0 < f p / f q := div_pos hp hq
+        linarith
+  · induction N with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ← ih, Real.log_div (hp 0).ne' (hp n).ne',
+        Real.log_div (hp n).ne' (hp (n + 1)).ne', Real.log_div (hp 0).ne' (hp (n + 1)).ne']
+      ring
+  · have e1 : (fun i => f (x i) / f q) = fun i => (f p / f q) * (f (x i) / f p) := by
+      funext i; field_simp
+    have e2 : (fun i => Real.log (f q / f (x i))) =
+        fun i => Real.log (f p / f (x i)) + Real.log (f q / f p) := by
+      funext i
+      rw [Real.log_div hq.ne' (hx i).ne', Real.log_div hp.ne' (hx i).ne',
+        Real.log_div hq.ne' hp.ne']
+      ring
+    have hk : 0 < f p / f q := div_pos hp hq
+    refine ⟨?_, ?_⟩
+    · rw [e1]
+      constructor
+      · intro h
+        simpa using h.const_mul (f p / f q)
+      · intro h
+        have := h.const_mul (f p / f q)⁻¹
+        simp only [mul_zero] at this
+        refine this.congr fun i => ?_
+        field_simp
+    · rw [e2]
+      constructor
+      · intro h
+        exact tendsto_atTop_add_const_right _ _ h
+      · intro h
+        have := tendsto_atTop_add_const_right _ (-Real.log (f q / f p)) h
+        simpa using this
+  · have h1 := hc t ht
+    have h2 := hγ t ht
+    nlinarith
+  · have hγ1 : 0 < γx := by
+      by_contra hneg
+      have hle := not_lt.1 hneg
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg hle hfx.le]
+    have hm0 : 0 < m := lt_of_lt_of_le hfP hm
+    have hk1 : fx / m ≤ fx / fP := div_le_div_of_nonneg_left hfx.le hfP hm
+    have hk0 : 0 ≤ fx / m := div_nonneg hfx.le hm0.le
+    have hγm : 1 / γx ≤ fx / m := by
+      rw [div_le_div_iff₀ hγ1 hm0]; linarith
+    have hγ0 : 0 < 1 / γx := by positivity
+    refine ⟨?_, ?_, fun hC => ?_⟩
+    · rw [hv]
+      have : (1 / γx) ^ 2 ≤ (fx / m) ^ 2 := pow_le_pow_left₀ hγ0.le hγm 2
+      have hC2 : 0 ≤ C ^ 2 := sq_nonneg C
+      rw [one_div, ← inv_pow] at *
+      nlinarith [mul_le_mul_of_nonneg_left this hC2]
+    · have : (fx / m) ^ 2 ≤ (fx / fP) ^ 2 := pow_le_pow_left₀ hk0 hk1 2
+      nlinarith [mul_le_mul_of_nonneg_left this (sq_nonneg C)]
+    · rw [hv]
+      have hC2 : 0 < C ^ 2 := by positivity
+      have : 0 < 1 / γx ^ 2 := by positivity
+      nlinarith
+
+/-- **`W(P, x)` of `what_an_observer_receives` is the integral of f · dr along every path from `x` to
+`P`.** For every real normed space of places, every clock rate `f` at one moment, every `g` with the
+clock step `∇f = g/C²` at the places of a path from `x a` (the place `x`) to `x b` (the observer
+`P`), a positive clock rate there and a continuous integrand: `ln(f_P/f_x) = ∫ g(x′)/(C² f)`, and the
+share `f_x/f_P = exp(−∫ g(x′)/(C² f))`. Through `clock_ratio_eq_fdr_integral`
+(`Proofs\FieldEquations\SameClock.lean`).
+
+Hypotheses, with their labels: `hstep`, the clock step, DERIVED (`clockStep_from_conservation`);
+`hx`, `hpos`, `hk`: mathematics (the path, the places where observers can be on platforms, the
+integrand). Class (G3): every space of places, every clock rate, every path; no body, centre,
+number of bodies, chosen clock, power or special place. GENERAL. Which of Einstein's objects it
+tests: none of his equations; the premise it bears on is that of `what_an_observer_receives`.
+Gate: G1 Document 6, 3.6 (a) (`W` as the integral of f · dr); G2 `fdr_integral_eq_log_ratio` is in a
+file this one does not import, and `length_between_observers` carries the form with the logarithm
+of `f_Q/f_P` only; G3 GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed for the
+reading of `W` in `what_an_observer_receives`; G8 one step. -/
+theorem what_an_observer_receives_along_paths {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (C : ℝ) (f : E → ℝ) (g : E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / C ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 < f (x s))
+    (hk : ContinuousOn (fun s => g (x s) (x' s) / (C ^ 2 * f (x s))) (Set.uIcc a b)) :
+    Real.log (f (x b) / f (x a)) = ∫ s in a..b, g (x s) (x' s) / (C ^ 2 * f (x s)) ∧
+      f (x a) / f (x b) = Real.exp (-∫ s in a..b, g (x s) (x' s) / (C ^ 2 * f (x s))) := by
+  have hstep' : ∀ s ∈ Set.uIcc a b,
+      HasDerivAt (fun s => f (x s)) (g (x s) (x' s) / C ^ 2) s := by
+    intro s hs
+    have h := (hstep s hs).comp_hasDerivAt s (hx s hs)
+    rw [smul_apply, smul_eq_mul] at h
+    exact h.congr_deriv (by ring)
+  have hlog := Proofs.FieldEquations.clock_ratio_eq_fdr_integral (fun s => f (x s))
+    (fun s => g (x s) (x' s)) C a b hstep' hpos hk
+  refine ⟨hlog, ?_⟩
+  have hb := hpos b Set.right_mem_uIcc
+  have ha := hpos a Set.left_mem_uIcc
+  rw [← hlog, ← Real.exp_log (div_pos ha hb), ← Real.log_inv, inv_div]
+
+/-- **The share, the work to bring a body up and the carrier's speed each reach their limiting value
+exactly where `W` grows without bound, along every way of going, and none reaches it at a finite
+`W`.** For every `C ≠ 0`, every rest amount `μ > 0` and every filter: `e^(−W) → 0`,
+`μC²(1 − e^(−W)) → μC²` and `C²(1 − e^(−2W)) → C²` each hold exactly when `W → ∞`; and at every
+real `W`: `e^(−W) > 0`, `μC²(1 − e^(−W)) < μC²`, `C²(1 − e^(−2W)) < C²` (Document 6, 3.6 (a);
+BOUNDARY_DERIVATION D7). Mathematics.
+
+Its readings, each a conjunct's: the share `e^(−W)`, DERIVED (BRIDGE_PROOF B4 to B6, A3.2); the work
+`μC²(1 − e^(−W))` in `P`'s units, A3.2; the carrier's speed squared `C²(1 − e^(−2W))`, special
+relativity at a place, IMPORT, reduced (BOUNDARY_DERIVATION D7, CHECK-BOUNDARY cb2). Class (G3):
+every `W`, every way of going (every filter), every rest amount. GENERAL. Which of Einstein's objects
+it tests: none of his equations. The premise of general relativity it bears on: the merge, one
+surface for every observer; a test by a limiting value names no finite value of the integral of
+f · dr, so it is the same for every observer (with `what_an_observer_receives`, (i) and (iii)).
+Gate: G1 Document 6, 3.6 (a); G2 not on file (`what_an_observer_receives` (v) carries the escape
+speed only); G3 GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed for the tests
+of 3.6 (a) other than the escape speed; G8 one new general proof; G9 BOUNDARY_DERIVATION D7. -/
+theorem limiting_tests_of_W (C μ : ℝ) (hC : C ≠ 0) (hμ : 0 < μ) {ι : Type*} (l : Filter ι)
+    (W : ι → ℝ) :
+    (Tendsto (fun i => Real.exp (-W i)) l (𝓝 0) ↔ Tendsto W l atTop) ∧
+    (Tendsto (fun i => μ * C ^ 2 * (1 - Real.exp (-W i))) l (𝓝 (μ * C ^ 2)) ↔
+      Tendsto W l atTop) ∧
+    (Tendsto (fun i => C ^ 2 * (1 - Real.exp (-2 * W i))) l (𝓝 (C ^ 2)) ↔
+      Tendsto W l atTop) ∧
+    (∀ w : ℝ, 0 < Real.exp (-w) ∧ μ * C ^ 2 * (1 - Real.exp (-w)) < μ * C ^ 2 ∧
+      C ^ 2 * (1 - Real.exp (-2 * w)) < C ^ 2) := by
+  have hC2 : 0 < C ^ 2 := by positivity
+  have hk : 0 < μ * C ^ 2 := mul_pos hμ hC2
+  -- the share
+  have share : ∀ (V : ι → ℝ), Tendsto (fun i => Real.exp (-V i)) l (𝓝 0) ↔
+      Tendsto V l atTop := by
+    intro V
+    rw [Real.tendsto_exp_comp_nhds_zero, tendsto_neg_atBot_iff]
+  -- an affine map `e ↦ k(1 − e)` with `k ≠ 0` sends `0` to `k` and back
+  have affine : ∀ (k : ℝ), k ≠ 0 → ∀ (e : ι → ℝ),
+      Tendsto (fun i => k * (1 - e i)) l (𝓝 k) ↔ Tendsto e l (𝓝 0) := by
+    intro k hk0 e
+    constructor
+    · intro h
+      have h2 := (h.const_mul k⁻¹).const_sub 1
+      have e1 : (fun i => 1 - k⁻¹ * (k * (1 - e i))) = e := by
+        funext i; field_simp; ring
+      rw [e1] at h2
+      simpa [inv_mul_cancel₀ hk0] using h2
+    · intro h
+      have h2 := (h.const_sub 1).const_mul k
+      simpa using h2
+  refine ⟨share W, ?_, ?_, fun w => ⟨Real.exp_pos _, ?_, ?_⟩⟩
+  · rw [affine _ hk.ne', share]
+  · rw [affine _ hC2.ne']
+    have e2 : (fun i => Real.exp (-2 * W i)) = fun i => Real.exp (-(2 * W i)) := by
+      funext i; ring_nf
+    rw [e2, share, tendsto_const_mul_atTop_of_pos two_pos]
+  · have := Real.exp_pos (-w); nlinarith
+  · have := Real.exp_pos (-2 * w); nlinarith
+
+/-- **The share test by the limiting value zero is the same for every two observers whose clock
+rates are not zero, along every way of going, with no hypothesis on the clock rates of the places
+passed** (the first part of conjunct (iii) of `what_an_observer_receives`, stronger: it is D6 as
+BOUNDARY_DERIVATION states it, "whose clock rate is finite and not zero"). For every type of places,
+every clock rate `f`, every two places `p`, `q` with `f_p ≠ 0`, `f_q ≠ 0`, every filter and every
+family `x_i` of places: `f(x_i)/f_p → 0` exactly when `f(x_i)/f_q → 0`. Mathematics (dividing by a
+finite clock rate that is not zero moves no zero). It carries its own universe of `ι`.
+
+Class (G3): every type of places, every clock rate, every two observers, every way of going.
+GENERAL. Which of Einstein's objects it tests: none of his equations. The premise of general
+relativity it bears on: the merge; a test by the limiting value of the share is the same set for
+every observer whose clock rate is not zero. Gate: G1 Document 6, 3.6 (a); G2 conjunct (iii) of
+`what_an_observer_receives` asks positive clock rates at the places passed; G3 GENERAL; G4 pass; G5
+pass; G6 stronger than (iii)'s first part; G7 needed for D6 at its derivation's strength; G8 one
+step. -/
+theorem share_limit_same {E : Type*} (f : E → ℝ) (p q : E) (hp : f p ≠ 0) (hq : f q ≠ 0)
+    {ι : Type*} (l : Filter ι) (x : ι → E) :
+    Tendsto (fun i => f (x i) / f p) l (𝓝 0) ↔ Tendsto (fun i => f (x i) / f q) l (𝓝 0) := by
+  have e1 : (fun i => f (x i) / f q) = fun i => (f p / f q) * (f (x i) / f p) := by
+    funext i; field_simp
+  rw [e1]
+  constructor
+  · intro h
+    simpa using h.const_mul (f p / f q)
+  · intro h
+    have := h.const_mul (f p / f q)⁻¹
+    simp only [mul_zero] at this
+    refine this.congr fun i => ?_
+    field_simp
+
+end Proofs.General.CausalBoundary
+
+#print axioms Proofs.General.CausalBoundary.what_an_observer_receives
+#print axioms Proofs.General.CausalBoundary.what_an_observer_receives_along_paths
+#print axioms Proofs.General.CausalBoundary.limiting_tests_of_W
+#print axioms Proofs.General.CausalBoundary.share_limit_same

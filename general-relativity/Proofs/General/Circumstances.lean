@@ -310,11 +310,14 @@ noncomputable def fdrBetween (S : Setting) (f : ℝ × E → ℝ) (O O' : ℝ ×
   Real.log (obsClock S f O') - Real.log (obsClock S f O)
 
 /-- **`J`: the integral of f · dr of the energy required between observers** (CIRC_I_GENERAL Part
-I; the author's msg_657, "the energy required to go from one frame of reference to another"),
+I; the author's words, "the energy required to go from one frame of reference to another"),
 written by its ends: the logarithm of the ratio of the energy factors `γ f`,
 `J(O, O′) = ln(γ′ f′) − ln(γ f)` (BRIDGE_PROOF E1 to E3). DEFINITION; its integral form, the
 integral of f · dr between the places plus the net force's f · dr per unit energy, is conjunct (ii)
-of `fixed_amount_conserved_iff_fdr_zero`. -/
+of `fixed_amount_conserved_iff_fdr_zero`. With `Γ(O, O′) = e/e′`, the ratio of the energy factors
+`e = γ f`, `ln Γ(O, O′) = −J(O, O′)`; along every chain of observers the `J` of the links add (each
+is a difference of logarithms: the transitive argument, as conjunct (i) states it for `I`), from this
+definition alone (Document 6, 3.3 (vi)). -/
 noncomputable def fdrRequired (S : Setting) (f : ℝ × E → ℝ) (O O' : ℝ × E × E) : ℝ :=
   Real.log (energyFactor S.c O'.2.2 * f (O'.1, O'.2.1)) -
     Real.log (energyFactor S.c O.2.2 * f (O.1, O.2.1))
@@ -325,9 +328,9 @@ noncomputable def fdrRequired (S : Setting) (f : ℝ × E → ℝ) (O O' : ℝ �
 observer's law exactly when the integral of f · dr between them, the work that changes the motion
 included, is zero** (CIRC_I_GENERAL section 5, C1; its section 7).
 
-The author (3 December 2026, msg_1246): "Einstein's definition of conservation only holds true in this narrow set of circumstances. List the circumstances. ____,____, ____. Be VERY explicit here. Write is in prose, and also math. The math will be load bearing."
+The author (3 December 2026): "Einstein's definition of conservation only holds true in this narrow set of circumstances. List the circumstances. ____,____, ____. Be VERY explicit here. Write is in prose, and also math. The math will be load bearing."
 
-The author (3 December 2026, msg_1248): "This would violate the f dot dr requirement of all frames of all objects in the frame of reference that we're calculating."
+The author (3 December 2026): "This would violate the f dot dr requirement of all frames of all objects in the frame of reference that we're calculating."
 
 For every real inner-product space `E` of places, every setting `S`, every clock rate `f` of the
 moment and the place (in A's units), and every set `D` of observers (each a moment, a place and a
@@ -370,7 +373,7 @@ member's place at its moment (`hpos`) and every member's speed below `C` (`hu`);
 * **(v′) Any one number**: some number is the amount in every member's law exactly when `I = 0`
   between every two members (the lemma gives its value, `𝓜/f_O` for every member).
 * **(vi) With the frame's own observers on platforms at the members' places among the members**
-  (msg_1248 under the session's reading of his sentence): the number fixed in a member's units is
+  (his sentence of 3 December 2026, under the session's reading of it): the number fixed in a member's units is
   the amount in every member's law exactly when no member moves relative to the frame and the clock
   rates at all the members' places agree; `J = 0` between every two members exactly when `I = 0`
   between every two members; and `I = 0` between every two members exactly when no member moves
@@ -394,7 +397,7 @@ member's place at its moment (`hpos`) and every member's speed below `C` (`hu`);
   members' speeds agree (`I` follows `f/γ`, `J` follows `γ f`, and `γ` depends only on the speed).
   Members at places of equal clock rate moving at equal speeds in different directions meet both
   (CHECK-C1, D4 to D6). This is what the mathematics gives without the session's reading of
-  msg_1248.
+  his sentence of 3 December 2026.
 
 Class: every space of places, every clock rate of the moment and the place (any arrangement, N
 bodies of arbitrary shape; none is named), every set of observers at any moments, every velocity
@@ -411,7 +414,7 @@ reduced; SR-L12's flags), `HasDerivAt En (P s) s` DEFINITION of the net force's 
 continuity and the path's derivative mathematics; in (iv) `f → 1` at infinite distance DEFINITION
 of A's units, the path going out to infinite distance mathematics; in (vi) the frame's own
 observers at the members' places are members, a hypothesis of (vi) only: the session's reading of
-msg_1248 (HINT for his sentence; the reading is the session's; CIRC_I_GENERAL G2 and G3); (vii)
+his sentence of 3 December 2026 (HINT; the reading is the session's; CIRC_I_GENERAL G2 and G3); (vii)
 carries no such hypothesis. -/
 theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
     (D : Set (ℝ × E × E)) (hpos : ∀ O ∈ D, 0 < f (O.1, O.2.1))
@@ -737,7 +740,7 @@ Hypotheses and labels, as in (vi): `S` DEFINITION; `hpos` mathematics (the place
 can be on a platform); `hu` the class; `obsClock` and `ConservedAmong` as their docstrings say
 (special relativity at a place, IMPORT reduced; A3 item 3 for an observer in motion, DEFINITION);
 `hK`, the frame's own observers at the members' places are members: the session's reading of
-msg_1248 (HINT for his sentence; the reading is the session's), a hypothesis of this statement only.
+his sentence of 3 December 2026 (HINT; the reading is the session's), a hypothesis of this statement only.
 
 Class: every space of places, every clock rate of the moment and the place (any arrangement, N
 bodies of arbitrary shape; none is named), every set of observers at any moments with velocities

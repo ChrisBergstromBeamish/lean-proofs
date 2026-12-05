@@ -7,8 +7,8 @@ import Proofs.General.Scale
 
 Module `Proofs.General.CurvatureAlongPaths` (LEAN-6B, Document 6, item F6.11 of the specification;
 P-15; BRIDGE_PROOF Part G, steps G3 to G7, and its section 8, T3; 3 December 2026). Imports
-Mathlib, `Proofs.General.Curvature` (B1: the class `StillArrangement`, `clock_curv` at about line
-825, `covHess_spatial`, `christoffel_blocks`, `curvPlane`, `rulerChr`, `pdS`) and
+Mathlib, `Proofs.General.Curvature` (B1: the class `StillArrangement`, `clock_curv`,
+`covHess_spatial`, `christoffel_blocks`, `curvPlane`, `rulerChr`, `pdS`) and
 `Proofs.General.Scale` (the bridge's factor `bridgeFactor`). No existing file is changed.
 
 Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`. Its last
@@ -204,7 +204,7 @@ the ratio of the clock rates at the ends, `1/Γ(γ(a), γ(b))`, from the curvatu
 Class: every clock rate and every rulers of B1's class, every moment, every straightest path in
 `V`; no body, centre, number of bodies or region named by `L`; there is no difference between
 inside and outside `L`. Labels: the curvature and the Christoffel symbols are mathematics,
-DEFINITION (the author, msg_1223); the class and the path are hypotheses of mathematics. -/
+DEFINITION (the author, 3 December 2026); the class and the path are hypotheses of mathematics. -/
 theorem clock_along_straightest_path {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
     {V : Set E3} (D : StillArrangement C f h V) (t : ℝ) (γ γ' γ'' : ℝ → E3) (a b : ℝ)
     (hV : ∀ s ∈ Set.uIcc a b, γ s ∈ V)

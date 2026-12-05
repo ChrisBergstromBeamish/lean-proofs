@@ -148,7 +148,8 @@ measure: every countable division into pieces, each part added in once; the tota
 on the division.**
 
 For every measurable space `α` of entries (any type; it need not be the space of places), every
-signed measure `E` on it (the complete amount of the entries in A's units of energy: point amounts,
+signed measure `E` on it (its values are finite numbers, as Mathlib's signed measures are; the
+complete amount of the entries in A's units of energy: point amounts,
 densities, every potential energy and mixtures of them, negative values allowed; DEFINITION, axiom
 A3 item 1 for a continuum: every part added in once), every `C`, and every countable division `A`
 of the entries into measurable pieces that do not overlap and cover them (`hA`, `hd`, `hU`:
@@ -343,20 +344,20 @@ Hypotheses, with their labels:
 
 * `hKadd`: the curvature total adds over every division (it is an integral over the region):
   mathematics, with the curvature as DEFINITION (the mathematical definition of curvature on M3,1;
-  msg_1223).
+  the author, 3 December 2026).
 * `hMadd`: the complete amount adds over every division: DEFINITION (axiom A3, item 1; called in
   `complete_amount` and `complete_amount_measure`).
 * `hHP`, the hint H-P: the curvature total of every region is a function of the complete amount
   inside it, by one function `φ` for every arrangement and every bounded region (CHECK-DERIV L-2
-  (i); with `R` holding the regions of every arrangement, one region `V₀` of one arrangement then
+  (i); with `R` holding the regions of every arrangement, a region `V₀` of an arrangement then
   fixes `G` for every region of every arrangement, zero totals included; with `R` holding the
   regions of an arrangement alone the statement is L-2 (ii), and `V₀` must be a region of that
   arrangement). HINT, in the reading of
   LAW_DERIVATION Step 3 (an assistant's reading of a hint is the assistant's). It uses the totals
   only and places nothing.
-  The author (24 November 2026, msg_534): "In our model, we can represent the gravitational curvature in a gausian surface by a point mass."
-  The author (25 November 2026, msg_641): "We can take anything, and represent it with a point mass."
-  The author (3 December 2026, msg_1214): "we just know that the curvature is determined by the potential energy's rest-energy equivalent."
+  The author (24 November 2026): "In our model, we can represent the gravitational curvature in a gausian surface by a point mass."
+  The author (25 November 2026): "We can take anything, and represent it with a point mass."
+  The author (3 December 2026): "we just know that the curvature is determined by the potential energy's rest-energy equivalent."
 * `hφ`: `φ` is bounded on the totals of the sign `σ` and of size below `ε`. In the physics this is
   not a further hypothesis: it is DERIVED from the class (CHECK-DERIV L-1): each such total is that
   of a half-ball whose volume is at most a multiple of the total, and the curvature total of a
@@ -371,9 +372,9 @@ Hypotheses, with their labels:
   and `−b` with `0 ≤ a − b < ε`). With `σ = −1` the same statement covers a density that is negative
   at that place.
 * `hV₀`, `hM₀`, `hobs`: OBSERVED (D12: `r²|a| → G𝓜` at infinite distance; CONSTANTS P10;
-  LAW_DERIVATION Step 5): on one region `V₀` that holds all the energy of its arrangement, divides
+  LAW_DERIVATION Step 5): on a region `V₀` that holds all the energy of its arrangement, divides
   into pieces of total in `(−ε, ε)` and has a total that is not zero, the curvature total is `G`
-  times the amount; this one region fixes the constant.
+  times the amount; this region alone fixes the constant.
 
 The step from additivity to linearity is `additive_near_zero_linear` (Cauchy); the number of pieces
 of a division is used only inside this transitive argument, and the argument needs it.
@@ -486,3 +487,81 @@ end Proofs.General.Source
 #print axioms Proofs.General.Source.complete_amount_measure
 #print axioms Proofs.General.Source.additive_near_zero_linear
 #print axioms Proofs.General.Source.law_from_point_amount
+
+/-! ## Added 4 December 2026: the amount of energy that is not at the elements (Document 6, 3.2 (vii))
+
+Added at the end of the file, so that no line above moves. The claim: `amount_not_at_elements`.
+The physics proof is Document 6's section 7.1, step 10. Which of Einstein's objects it tests: none.
+-/
+
+
+namespace Proofs.General.Source
+
+/-- **The amount of energy that is not at the elements: its total is exact, for every build-up of
+every finite set of elements.**
+
+For every finite set of elements `i` (any number of them), every build-up `s ∈ [0, 1]` of their
+amounts `m_i(s)`, each read by the observer on a platform at its element in its own units, and of
+the clock rates `f_i(s)` at the elements, with derivatives `m_i′`, `f_i′` on `[0, 1]` and each `f_i′`
+continuous there, and every complete amount `𝓜(s)` in A's units, with the hypotheses
+
+* `hM`, `d𝓜/ds = Σ_i f_i·dm_i/ds`: A3.2 in its differential form, each amount added at an element,
+  read there, comes to `f_i` times it in A's units (DEFINITION);
+* `hM0`, `hm0`, the build starts from nothing, `𝓜(0) = 0` and `m_i(0) = 0` (DEFINITION of a
+  build-up);
+* `hm`, `hf`, `hf'c`: mathematics;
+
+the part of the complete amount that is not at the elements is
+`𝓜(1) − Σ_i f_i(1)·m_i(1) = −∫₀¹ Σ_i m_i(s)·f_i′(s) ds`. Its total is fixed by the build-up; where
+it sits is not placed (the totals are used, never a placement of a potential energy's rest-energy
+equivalent). Proof: `d/ds(𝓜 − Σ_i f_i m_i) = −Σ_i m_i f_i′`, and the fundamental theorem of
+calculus.
+
+Class (G3): every finite set of elements, every build-up with these derivatives, every clock rate
+at the elements, every arrangement; no body, centre, number of bodies, chosen clock, power or
+special place. GENERAL. The `0` and `1` are the ends of the build-up's parameter (labels); the
+derivatives at the ends are two-sided (`HasDerivAt`), and every build-up with one-sided derivatives
+there extends past its ends with them, so none is left out. Which of Einstein's objects it tests:
+none. The premise of general relativity it touches (Document 6, 3.2: E2): that the source needs the
+place of every energy. Here the part of the complete amount that is not at the elements has an exact
+total, fixed by the build-up, and the statement places it nowhere. Gate: G1 Document 6, 3.2 (vii)
+(and the exact total of its
+"not yet understood" item on where a potential energy sits); G2 not given by `complete_amount`
+(which shares entries among pieces; it has no build-up and no clock rate); G3 GENERAL; G4 pass; G5
+pass; G6 it weakens nothing on file; G7 needed: without it 3.2 (vii) of Document 6 has no Lean
+statement; G8 N (one new general proof); G9 its physics proof is Document 6's section 7.1, step
+10, no new physics proof. -/
+theorem amount_not_at_elements {ι : Type*} [Fintype ι] (M : ℝ → ℝ) (m f m' f' : ι → ℝ → ℝ)
+    (hm : ∀ i, ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt (m i) (m' i s) s)
+    (hf : ∀ i, ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt (f i) (f' i s) s)
+    (hf'c : ∀ i, ContinuousOn (f' i) (Set.uIcc 0 1))
+    (hM : ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt M (∑ i, f i s * m' i s) s)
+    (hM0 : M 0 = 0) (hm0 : ∀ i, m i 0 = 0) :
+    M 1 - ∑ i, f i 1 * m i 1 = -∫ s in (0 : ℝ)..1, ∑ i, m i s * f' i s := by
+  have hd : ∀ s ∈ Set.uIcc (0 : ℝ) 1,
+      HasDerivAt (fun s => M s - ∑ i, f i s * m i s) (-∑ i, m i s * f' i s) s := by
+    intro s hs
+    have hsum : HasDerivAt (fun s => ∑ i, f i s * m i s)
+        (∑ i, (f' i s * m i s + f i s * m' i s)) s := by
+      have := HasDerivAt.sum (u := Finset.univ) fun i _ => (hf i s hs).mul (hm i s hs)
+      convert this using 1
+      funext t
+      simp [Finset.sum_apply]
+    refine ((hM s hs).sub hsum).congr_deriv ?_
+    simp only [Finset.sum_add_distrib]
+    have : ∑ i, f' i s * m i s = ∑ i, m i s * f' i s :=
+      Finset.sum_congr rfl fun i _ => mul_comm _ _
+    rw [this]
+    ring
+  have hcont : ContinuousOn (fun s => -∑ i, m i s * f' i s) (Set.uIcc 0 1) := by
+    refine (continuousOn_finsetSum _ fun i _ => ?_).neg
+    exact (HasDerivAt.continuousOn (fun s hs => hm i s hs)).mul (hf'c i)
+  have hint := intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    (hcont.intervalIntegrable)
+  rw [intervalIntegral.integral_neg] at hint
+  simp only [hM0, hm0, mul_zero, Finset.sum_const_zero, sub_zero] at hint
+  linarith
+
+end Proofs.General.Source
+
+#print axioms Proofs.General.Source.amount_not_at_elements

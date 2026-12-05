@@ -315,7 +315,7 @@ contracted Christoffel symbols `Σₘ Γᵐ_{mi} = ∂ᵢ ln √det h` (`pdS_sqr
 the inverse rulers (`pdS_hinv`).
 
 Class: every clock rate and every rulers of B1's class, every place of the open set, every moment.
-Labels: mathematics, DEFINITION (the curvature: msg_1223); the class: hypotheses of mathematics on
+Labels: mathematics, DEFINITION (the curvature: the author, 3 December 2026); the class: hypotheses of mathematics on
 `f` and `h`. -/
 theorem laplacian_divergence_form {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
     {V : Set E3} (D : StillArrangement C f h V) {z : E3} (hz : z ∈ V) (t : ℝ) :
@@ -733,7 +733,7 @@ the totals on the places, every `G ≠ 0` and every moment `t`: conservation thr
 `V` (`ConservedThroughBox`: A3.3 for each box, for every observer) holds exactly when
 `(1/4πG)∫_B (R₀₀/f)·√(det h) d³x = 𝓜(B)` on every box `B` in `V`, and exactly when the same holds
 on every bounded Borel set whose closure lies in `V`; `R₀₀` is the time–time component of the
-library's `ricci` of `−C²f²dT² + h` (from `riemann`: the author, msg_1223, the mathematical
+library's `ricci` of `−C²f²dT² + h` (from `riemann`: the author, 3 December 2026, the mathematical
 definition of curvature on M3,1). By `laplacian_divergence_form` at every place of `V` and LAW-2
 (`conserved_iff_clock_curvature_totals`).
 
@@ -991,7 +991,7 @@ a place, IMPORT reduced by SR-L18 and SR-L19) for arrangements in which every pa
 has no part odd in the velocity rests on a premise of its own, R: in an arrangement that is the same
 with every velocity of its entries reversed, the reversal of a free path is a free path (HINT; the
 conservation laws as used do not exclude an odd part, CHECK-DERIV P-1).
-The author (3 December 2026, msg_1243): "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case."
+The author (3 December 2026): "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case."
 Law (F) does not follow from the conservation laws alone. In this
 theorem law (F) is not assumed: it is one side of the equivalence, and the theorem is mathematics
 about the metric for every clock rate and every rulers. `christoffel`, `arrangementMetric`,
@@ -1155,3 +1155,787 @@ end Proofs.General.FieldEquations
 #print axioms Proofs.General.FieldEquations.rulerForm_rate
 #print axioms Proofs.General.FieldEquations.free_path
 #print axioms Proofs.General.FieldEquations.light_path
+
+/-! ## 7. Added 4 December 2026: the β-family of rulers that every closed surface leaves unseen (Document 6, 3.3 (ix))
+
+Added at the end of the file, so that no line above moves. The claim: `beta_family_unseen`, with
+the algebra at one place, `betaRulers_facts`. The physics proof is Document 6's section 7.1, step
+7. It is placed here, not in `Scale.lean`, because it states the readings of `readingField` and
+`amountReadBox`, which are defined in this file, and `Scale.lean` is imported by it. Which of
+Einstein's objects it tests: none.
+-/
+
+namespace Proofs.General.FieldEquations
+
+open Proofs.KnownFalse
+open Proofs.FieldEquations
+open Proofs.General.Curvature
+open Matrix
+
+/-- **The rulers `h_β = β²h_∥ + βh_⊥` at one place**, with `dF` the differential of the clock rate
+there (the direction of the force), `h_∥ = dF⊗dF/(dF·h⁻¹dF)` the part of the rulers along the force and
+`h_⊥ = h − h_∥` the rest: `h_β = βh + (β² − β)·dF⊗dF/(dF·h⁻¹dF)`. A definition. -/
+noncomputable def betaRulers (β : ℝ) (h : Matrix (Fin 3) (Fin 3) ℝ) (dF : Fin 3 → ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
+  β • h + ((β ^ 2 - β) / (dF ⬝ᵥ (h⁻¹ *ᵥ dF))) • vecMulVec dF dF
+
+/-- A step (mathematics, the algebra at one place): for every symmetric positive definite `h`, every
+`dF ≠ 0` and every `β > 0`: (i) `det h_β = β⁴·det h`; (ii) `h_β(h⁻¹dF) = β²dF`; (iii)
+`h_β⁻¹dF = β⁻²·h⁻¹dF`; (iv) `√(det h_β)·h_β⁻¹dF = √(det h)·h⁻¹dF`; (v) `dF·h_β⁻¹dF = β⁻²·(dF·h⁻¹dF)`; (vi)
+for every `ξ` across the force (`ξ·dF = 0`) and every `η`, `ξ·h_β η = β·(ξ·h η)`; (vii) `h_β` is
+symmetric and positive definite. -/
+theorem betaRulers_facts (β : ℝ) (hβ : 0 < β) (h : Matrix (Fin 3) (Fin 3) ℝ) (hh : h.PosDef)
+    (dF : Fin 3 → ℝ) (hd : dF ≠ 0) :
+    (betaRulers β h dF).det = β ^ 4 * h.det ∧
+    betaRulers β h dF *ᵥ (h⁻¹ *ᵥ dF) = β ^ 2 • dF ∧
+    (betaRulers β h dF)⁻¹ *ᵥ dF = (β ^ 2)⁻¹ • (h⁻¹ *ᵥ dF) ∧
+    Real.sqrt (betaRulers β h dF).det • ((betaRulers β h dF)⁻¹ *ᵥ dF) =
+      Real.sqrt h.det • (h⁻¹ *ᵥ dF) ∧
+    dF ⬝ᵥ ((betaRulers β h dF)⁻¹ *ᵥ dF) = (β ^ 2)⁻¹ * (dF ⬝ᵥ (h⁻¹ *ᵥ dF)) ∧
+    (∀ ξ η : Fin 3 → ℝ, ξ ⬝ᵥ dF = 0 →
+      ξ ⬝ᵥ (betaRulers β h dF *ᵥ η) = β * (ξ ⬝ᵥ (h *ᵥ η))) ∧
+    (betaRulers β h dF).PosDef := by
+  have hdet : IsUnit h.det := isUnit_iff_ne_zero.2 hh.det_pos.ne'
+  have hsym : hᵀ = h := hh.1
+  have hvv : ∀ u x : Fin 3 → ℝ, vecMulVec u u *ᵥ x = (u ⬝ᵥ x) • u := by
+    intro u x
+    ext i
+    simp only [mulVec, dotProduct, vecMulVec, of_apply, Pi.smul_apply, smul_eq_mul,
+      Finset.sum_mul]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have hhv : ∀ u v : Fin 3 → ℝ, u ⬝ᵥ (h *ᵥ v) = (h *ᵥ u) ⬝ᵥ v := by
+    intro u v
+    rw [dotProduct_mulVec, ← vecMul_transpose, hsym]
+  set y := h⁻¹ *ᵥ dF with hy
+  set s := dF ⬝ᵥ y with hs
+  have hhy : h *ᵥ y = dF := by rw [hy, mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec]
+  have hnn : ∀ z : Fin 3 → ℝ, 0 ≤ z ⬝ᵥ (h *ᵥ z) := by
+    intro z
+    by_cases hz : z = 0
+    · simp [hz]
+    · have := hh.dotProduct_mulVec_pos hz
+      simpa [star_trivial] using this.le
+  have hspos : 0 < s := by
+    have hy0 : y ≠ 0 := by
+      intro h0; apply hd; rw [← hhy, h0, mulVec_zero]
+    have := hh.dotProduct_mulVec_pos hy0
+    simp only [star_trivial] at this
+    rw [hhy, dotProduct_comm] at this
+    exact this
+  set c := (β ^ 2 - β) / s with hc
+  have hcs : c * s = β ^ 2 - β := by rw [hc]; field_simp
+  have hB : betaRulers β h dF = β • h + c • vecMulVec dF dF := rfl
+  -- (ii)
+  have ha : betaRulers β h dF *ᵥ y = β ^ 2 • dF := by
+    rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hhy, hvv, ← hs, smul_smul, ← add_smul, hcs]
+    congr 1
+    ring
+  -- the factorization, for (i)
+  have hmv : h * vecMulVec y dF = vecMulVec dF dF := by
+    ext i j
+    rw [Matrix.mul_apply]
+    simp only [vecMulVec, of_apply]
+    rw [← congrFun hhy i]
+    simp only [mulVec, dotProduct, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hfac : betaRulers β h dF = h * (β • (1 : Matrix (Fin 3) (Fin 3) ℝ) + c • vecMulVec y dF) := by
+    rw [hB, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_one, hmv]
+  have hβ0 : β ≠ 0 := hβ.ne'
+  have hin : β • (1 : Matrix (Fin 3) (Fin 3) ℝ) + c • vecMulVec y dF =
+      β • (1 + replicateCol Unit ((c / β) • y) * replicateRow Unit dF) := by
+    rw [← vecMulVec_eq]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, vecMulVec, of_apply,
+      Pi.smul_apply]
+    field_simp
+  have hdetβ : (betaRulers β h dF).det = β ^ 4 * h.det := by
+    rw [hfac, det_mul, hin, det_smul, det_one_add_replicateCol_mul_replicateRow, dotProduct_smul,
+      smul_eq_mul, Fintype.card_fin]
+    rw [show dF ⬝ᵥ y = s from rfl]
+    field_simp
+    linear_combination h.det * hcs
+  have hdu : IsUnit (betaRulers β h dF).det := by
+    rw [hdetβ]
+    exact isUnit_iff_ne_zero.2 (mul_ne_zero (pow_ne_zero 4 hβ0) hh.det_pos.ne')
+  -- (iii)
+  have hinv : (betaRulers β h dF)⁻¹ *ᵥ dF = (β ^ 2)⁻¹ • y := by
+    have e : (betaRulers β h dF)⁻¹ *ᵥ (betaRulers β h dF *ᵥ y) = y := by
+      rw [mulVec_mulVec, nonsing_inv_mul _ hdu, one_mulVec]
+    rw [ha, mulVec_smul] at e
+    rw [← e, smul_smul, inv_mul_cancel₀ (pow_ne_zero 2 hβ0), one_smul]
+  -- (vi)
+  have htan : ∀ ξ η : Fin 3 → ℝ, ξ ⬝ᵥ dF = 0 →
+      ξ ⬝ᵥ (betaRulers β h dF *ᵥ η) = β * (ξ ⬝ᵥ (h *ᵥ η)) := by
+    intro ξ η hξ
+    rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hvv, dotProduct_add, dotProduct_smul,
+      dotProduct_smul, dotProduct_smul, hξ]
+    simp
+  refine ⟨hdetβ, ha, hinv, ?_, ?_, htan, ?_⟩
+  · -- (iv)
+    rw [hinv, hdetβ, Real.sqrt_mul (by positivity), smul_smul,
+      show β ^ 4 = (β ^ 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
+    congr 1
+    field_simp
+  · -- (v)
+    rw [hinv, dotProduct_smul, smul_eq_mul]
+  · -- (vii) symmetric and positive definite
+    rw [posDef_iff_dotProduct_mulVec]
+    refine ⟨?_, fun x hx => ?_⟩
+    · rw [hB]
+      unfold IsHermitian
+      rw [conjTranspose_eq_transpose_of_trivial, transpose_add, transpose_smul, transpose_smul,
+        hsym, transpose_vecMulVec]
+    · simp only [star_trivial]
+      have hp : 0 < x ⬝ᵥ (h *ᵥ x) := by
+        simpa [star_trivial] using hh.dotProduct_mulVec_pos hx
+      -- Cauchy–Schwarz on the rulers: (dF ⬝ x)² ≤ s (x ⬝ h x)
+      have hdx : y ⬝ᵥ (h *ᵥ x) = dF ⬝ᵥ x := by rw [hhv, hhy]
+      have hxy : x ⬝ᵥ (h *ᵥ y) = dF ⬝ᵥ x := by rw [hhy, dotProduct_comm]
+      have hyy : y ⬝ᵥ (h *ᵥ y) = s := by rw [hhy, dotProduct_comm]
+      have hcs2 : (dF ⬝ᵥ x) ^ 2 ≤ s * (x ⬝ᵥ (h *ᵥ x)) := by
+        set t := (dF ⬝ᵥ x) / s
+        have h0 := hnn (x - t • y)
+        rw [mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub, dotProduct_sub,
+          smul_dotProduct, dotProduct_smul, smul_dotProduct, dotProduct_smul, hdx, hxy, hyy]
+          at h0
+        simp only [smul_eq_mul] at h0
+        have e : t * s = dF ⬝ᵥ x := by simp only [t]; field_simp
+        nlinarith [e, hspos]
+      rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hvv, dotProduct_add, dotProduct_smul,
+        dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+        dotProduct_comm x dF]
+      -- β (x h x) + c (dF x)² with c s = β² − β
+      have hq : 0 ≤ (dF ⬝ᵥ x) ^ 2 / s := by positivity
+      have hq2 : (dF ⬝ᵥ x) ^ 2 / s ≤ x ⬝ᵥ (h *ᵥ x) := by
+        rw [div_le_iff₀ hspos]; linarith
+      have hc' : c * (dF ⬝ᵥ x * (dF ⬝ᵥ x)) = (β ^ 2 - β) * ((dF ⬝ᵥ x) ^ 2 / s) := by
+        rw [hc]; field_simp
+      rw [hc']
+      by_cases hq0 : (dF ⬝ᵥ x) ^ 2 / s = 0
+      · rw [hq0]; nlinarith
+      · have hqp : 0 < (dF ⬝ᵥ x) ^ 2 / s := lt_of_le_of_ne hq (Ne.symm hq0)
+        nlinarith [mul_pos hβ hqp, mul_nonneg hβ.le (sub_nonneg.2 hq2), sq_nonneg β]
+
+
+/-- **The β-family of the rulers of an arrangement**: at each place, `betaRulers (β w) (h w) df`
+where the force does not vanish, and the arrangement's own rulers `h w` where it does. A
+definition. -/
+noncomputable def betaFamily (f : E3 → ℝ) (h : E3 → Matrix (Fin 3) (Fin 3) ℝ) (β : E3 → ℝ)
+    (w : E3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  if (fun j => pdS j f w) = 0 then h w else betaRulers (β w) (h w) (fun j => pdS j f w)
+
+/-- **The β-family: for every arrangement, every rulers and every positive function `β` of the
+place, the rulers `h_β = β²h_∥ + βh_⊥` give every reading through every closed box the readings of
+`h`, while the areas across the force change by `β` and the accelerometer readings by `1/β`.**
+
+For every `C`, every clock rate `f`, every rulers `h` and every function `β` of the place, on every
+set `V` of places where `h` is symmetric positive definite and `β > 0` (`hh`, `hβ`: mathematics),
+with `h_β = betaFamily f h β` (`betaRulers` where the force does not vanish, `h` where it does):
+
+* (i) `h_β` is symmetric positive definite at every place of `V`;
+* (ii) `√(det h_β)·h_β⁻¹df = √(det h)·h⁻¹df` at every place of `V`: the readings vector
+  `readingField` is the same for `h_β` as for `h`;
+* (iii) for every box `Icc a b ⊆ V` (`a ≤ b`): the sum of the readings over its faces
+  (`boxReadings`) and the amount every observer on a platform reads inside it (`amountReadBox`, for
+  every `G` and every clock rate `f_p`) are the same for `h_β` as for `h`;
+* (iv) where the force does not vanish: `det h_β = β⁴·det h`; `df·h_β⁻¹df = β⁻²·(df·h⁻¹df)`, so the
+  holding acceleration an accelerometer reads, `C²|df|/f` on the rulers, is `1/β` times its value
+  under `h`; and for every `ξ` across the force, `ξ·h_β η = β·(ξ·h η)`, so every area on a surface
+  of equal clock rate is `β` times its area under `h`.
+
+The clock rate `f` is the same, so every clock rate, every factor `Γ` and every work, each a function
+of `f` alone, are the same. So the readings through closed boxes and every quantity of the clock do
+not fix the rulers: the whole family, every `β > 0`, leaves them unseen (a general counterexample,
+the whole class). Narrower than the derivation, said here in so many words: that `h_β` has the
+class's three continuous derivatives where `β` has them and equals `1` near every place where the
+force vanishes and at infinite distance (Document 6, 3.3 (ix)) is not in this statement; nor is the
+response of a clock to an element. With `n`
+distance coordinates the same family has `det h_β = β^(n+1)·det h`; the family that keeps the readings
+vector is `β^(n−1)h_∥ + βh_⊥`, with `det = β^(2(n−1))·det h` (`betaRulersN_facts`, the algebra at one
+place for every `n`); the boxes of this statement are written for three distance coordinates, the
+specific case the author allows.
+
+Class (G3): every clock rate, every rulers, every positive `β`, every box; no body, centre, number of
+bodies, chosen clock, power or special place. GENERAL. Which of Einstein's objects it tests: none.
+The premise of general relativity it bears on: that only a metric obtained from field equations relates observers at different places (Document
+6, E3): the readings through every closed box and every quantity of the clock leave the whole
+family `h_β` open, so they do not fix the rulers; what removes the family is the bridge, where it
+joins the rulers (`joined_rods_scale_free`).
+Gate: G1 Document 6, 3.3 (ix), its part carried by a physics proof; G2 `joined_rods_scale_free`
+states the family for the joined rods only, and no theorem states the readings for every rulers;
+G3 GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed: without it 3.3 (ix) of
+Document 6 has no Lean statement for every rulers; G8 N (one new general proof); G9 its physics
+proof is Document 6's section 7.1, step 7, no new physics proof. -/
+theorem beta_family_unseen (C : ℝ) (f : E3 → ℝ) (h : E3 → Matrix (Fin 3) (Fin 3) ℝ)
+    (β : E3 → ℝ) (V : Set E3) (hh : ∀ w ∈ V, (h w).PosDef) (hβ : ∀ w ∈ V, 0 < β w) :
+    (∀ w ∈ V, (betaFamily f h β w).PosDef) ∧
+    (∀ w ∈ V, ∀ i, readingField C f (betaFamily f h β) i w = readingField C f h i w) ∧
+    (∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+      boxReadings C f (betaFamily f h β) a b = boxReadings C f h a b ∧
+      ∀ G fp : ℝ, amountReadBox C f (betaFamily f h β) G a b fp = amountReadBox C f h G a b fp) ∧
+    (∀ w ∈ V, (fun j => pdS j f w) ≠ 0 →
+      (betaFamily f h β w).det = β w ^ 4 * (h w).det ∧
+      (fun j => pdS j f w) ⬝ᵥ ((betaFamily f h β w)⁻¹ *ᵥ fun j => pdS j f w) =
+        (β w ^ 2)⁻¹ * ((fun j => pdS j f w) ⬝ᵥ ((h w)⁻¹ *ᵥ fun j => pdS j f w)) ∧
+      ∀ ξ η : Fin 3 → ℝ, ξ ⬝ᵥ (fun j => pdS j f w) = 0 →
+        ξ ⬝ᵥ (betaFamily f h β w *ᵥ η) = β w * (ξ ⬝ᵥ (h w *ᵥ η))) := by
+  have hpt : ∀ w ∈ V, Real.sqrt (betaFamily f h β w).det •
+      ((betaFamily f h β w)⁻¹ *ᵥ fun j => pdS j f w) =
+        Real.sqrt (h w).det • ((h w)⁻¹ *ᵥ fun j => pdS j f w) := by
+    intro w hw
+    unfold betaFamily
+    split_ifs with hd
+    · rfl
+    · exact (betaRulers_facts (β w) (hβ w hw) (h w) (hh w hw) _ hd).2.2.2.1
+  have hrf : ∀ w ∈ V, ∀ i, readingField C f (betaFamily f h β) i w = readingField C f h i w := by
+    intro w hw i
+    have e := congrFun (hpt w hw) i
+    simp only [Pi.smul_apply, smul_eq_mul, mulVec, dotProduct] at e
+    unfold readingField
+    rw [e]
+  refine ⟨fun w hw => ?_, hrf, fun a b hab hV => ?_, fun w hw hd => ?_⟩
+  · unfold betaFamily
+    split_ifs with hd
+    · exact hh w hw
+    · exact (betaRulers_facts (β w) (hβ w hw) (h w) (hh w hw) _ hd).2.2.2.2.2.2
+  · have hface : ∀ (i : Fin 3) (v : ℝ), v ∈ Set.Icc (a i) (b i) →
+        ∀ y ∈ Set.Icc (a ∘ Fin.succAbove i) (b ∘ Fin.succAbove i), Fin.insertNth i v y ∈ V := by
+      intro i v hv y hy
+      exact hV (Fin.insertNth_mem_Icc.2 ⟨hv, hy⟩)
+    have hbox : boxReadings C f (betaFamily f h β) a b = boxReadings C f h a b := by
+      unfold boxReadings
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have e1 := MeasureTheory.setIntegral_congr_fun (μ := MeasureTheory.volume)
+        (s := Set.Icc (a ∘ Fin.succAbove i) (b ∘ Fin.succAbove i)) measurableSet_Icc
+        fun y hy => hrf _ (hface i (b i) ⟨hab i, le_rfl⟩ y hy) i
+      have e2 := MeasureTheory.setIntegral_congr_fun (μ := MeasureTheory.volume)
+        (s := Set.Icc (a ∘ Fin.succAbove i) (b ∘ Fin.succAbove i)) measurableSet_Icc
+        fun y hy => hrf _ (hface i (a i) ⟨le_rfl, hab i⟩ y hy) i
+      rw [e1, e2]
+    refine ⟨hbox, fun G fp => ?_⟩
+    simp only [amountReadBox, hbox]
+  · have hF := betaRulers_facts (β w) (hβ w hw) (h w) (hh w hw) _ hd
+    unfold betaFamily
+    rw [if_neg hd]
+    exact ⟨hF.1, hF.2.2.2.2.1, hF.2.2.2.2.2.1⟩
+
+/-- **The rulers `β^(n−1)·h_∥ + β·h_⊥` at one place, in `n` distance coordinates**:
+`βh + (β^(n−1) − β)·dF⊗dF/(dF·h⁻¹dF)`. For `n = 3` it is `betaRulers` (`β²h_∥ + βh_⊥`, by `rfl`). A
+definition. -/
+noncomputable def betaRulersN {n : ℕ} (β : ℝ) (h : Matrix (Fin n) (Fin n) ℝ) (dF : Fin n → ℝ) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  β • h + ((β ^ (n - 1) - β) / (dF ⬝ᵥ (h⁻¹ *ᵥ dF))) • vecMulVec dF dF
+
+/-- **The algebra of the β-family at one place, for every number of distance coordinates** (a step,
+mathematics). For every `n`, every symmetric positive definite `h` on `n` coordinates, every
+`dF ≠ 0` and every `β > 0`: (i) `det h_β = β^(2(n−1))·det h`; (ii) `h_β(h⁻¹dF) = β^(n−1)·dF`; (iii)
+`h_β⁻¹dF = (β^(n−1))⁻¹·h⁻¹dF`; (iv) `√(det h_β)·h_β⁻¹dF = √(det h)·h⁻¹dF`: the readings vector is
+the same; (v) `dF·h_β⁻¹dF = (β^(n−1))⁻¹·(dF·h⁻¹dF)`; (vi) for every `ξ` across the force and every
+`η`, `ξ·h_β η = β·(ξ·h η)`; (vii) `h_β` is symmetric positive definite. With `n = 3` it is
+`betaRulers_facts` (`betaRulersN` is `betaRulers` there, by `rfl`).
+
+Class (G3): every number of distance coordinates, every rulers, every `β > 0`, every direction of
+the force. GENERAL. Which of Einstein's objects it tests: none. Gate: G1 Document 6, 3.3 (ix) (with
+the author's answer of 3 December 2026 that asks the sketch for any number of dimensions); G2
+`betaRulers_facts` is the case of three coordinates; G3
+GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed for the `n` of the statement;
+G8 one step. -/
+theorem betaRulersN_facts {n : ℕ} (β : ℝ) (hβ : 0 < β) (h : Matrix (Fin n) (Fin n) ℝ)
+    (hh : h.PosDef) (dF : Fin n → ℝ) (hd : dF ≠ 0) :
+    (betaRulersN β h dF).det = β ^ (2 * (n - 1)) * h.det ∧
+    betaRulersN β h dF *ᵥ (h⁻¹ *ᵥ dF) = β ^ (n - 1) • dF ∧
+    (betaRulersN β h dF)⁻¹ *ᵥ dF = (β ^ (n - 1))⁻¹ • (h⁻¹ *ᵥ dF) ∧
+    Real.sqrt (betaRulersN β h dF).det • ((betaRulersN β h dF)⁻¹ *ᵥ dF) =
+      Real.sqrt h.det • (h⁻¹ *ᵥ dF) ∧
+    dF ⬝ᵥ ((betaRulersN β h dF)⁻¹ *ᵥ dF) = (β ^ (n - 1))⁻¹ * (dF ⬝ᵥ (h⁻¹ *ᵥ dF)) ∧
+    (∀ ξ η : Fin n → ℝ, ξ ⬝ᵥ dF = 0 →
+      ξ ⬝ᵥ (betaRulersN β h dF *ᵥ η) = β * (ξ ⬝ᵥ (h *ᵥ η))) ∧
+    (betaRulersN β h dF).PosDef := by
+  have hn : n ≠ 0 := by
+    rintro rfl
+    exact hd (Subsingleton.elim _ _)
+  set p := β ^ (n - 1) with hp
+  have hppos : 0 < p := pow_pos hβ _
+  have hpn : β ^ n = β * p := by
+    rw [hp, ← pow_succ']
+    congr 1
+    omega
+  have hp2 : β ^ (2 * (n - 1)) = p ^ 2 := by rw [hp, ← pow_mul, mul_comm]
+  have hdet : IsUnit h.det := isUnit_iff_ne_zero.2 hh.det_pos.ne'
+  have hsym : hᵀ = h := hh.1
+  have hvv : ∀ u x : Fin n → ℝ, vecMulVec u u *ᵥ x = (u ⬝ᵥ x) • u := by
+    intro u x
+    ext i
+    simp only [mulVec, dotProduct, vecMulVec, of_apply, Pi.smul_apply, smul_eq_mul,
+      Finset.sum_mul]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have hhv : ∀ u v : Fin n → ℝ, u ⬝ᵥ (h *ᵥ v) = (h *ᵥ u) ⬝ᵥ v := by
+    intro u v
+    rw [dotProduct_mulVec, ← vecMul_transpose, hsym]
+  set y := h⁻¹ *ᵥ dF with hy
+  set s := dF ⬝ᵥ y with hs
+  have hhy : h *ᵥ y = dF := by rw [hy, mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec]
+  have hnn : ∀ z : Fin n → ℝ, 0 ≤ z ⬝ᵥ (h *ᵥ z) := by
+    intro z
+    by_cases hz : z = 0
+    · simp [hz]
+    · have := hh.dotProduct_mulVec_pos hz
+      simpa [star_trivial] using this.le
+  have hspos : 0 < s := by
+    have hy0 : y ≠ 0 := by
+      intro h0; apply hd; rw [← hhy, h0, mulVec_zero]
+    have := hh.dotProduct_mulVec_pos hy0
+    simp only [star_trivial] at this
+    rw [hhy, dotProduct_comm] at this
+    exact this
+  set c := (p - β) / s with hc
+  have hcs : c * s = p - β := by rw [hc]; field_simp
+  have hB : betaRulersN β h dF = β • h + c • vecMulVec dF dF := rfl
+  have ha : betaRulersN β h dF *ᵥ y = p • dF := by
+    rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hhy, hvv, ← hs, smul_smul, ← add_smul, hcs]
+    congr 1
+    ring
+  have hmv : h * vecMulVec y dF = vecMulVec dF dF := by
+    ext i j
+    rw [Matrix.mul_apply]
+    simp only [vecMulVec, of_apply]
+    rw [← congrFun hhy i]
+    simp only [mulVec, dotProduct, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hfac : betaRulersN β h dF =
+      h * (β • (1 : Matrix (Fin n) (Fin n) ℝ) + c • vecMulVec y dF) := by
+    rw [hB, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_one, hmv]
+  have hβ0 : β ≠ 0 := hβ.ne'
+  have hin : β • (1 : Matrix (Fin n) (Fin n) ℝ) + c • vecMulVec y dF =
+      β • (1 + replicateCol Unit ((c / β) • y) * replicateRow Unit dF) := by
+    rw [← vecMulVec_eq]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, vecMulVec, of_apply,
+      Pi.smul_apply]
+    field_simp
+  have hdetβ : (betaRulersN β h dF).det = β ^ (2 * (n - 1)) * h.det := by
+    rw [hfac, det_mul, hin, det_smul, det_one_add_replicateCol_mul_replicateRow, dotProduct_smul,
+      smul_eq_mul, Fintype.card_fin]
+    rw [show dF ⬝ᵥ y = s from rfl, hpn, hp2]
+    clear_value c s p
+    have e1 : c / β * s = (p - β) / β := by rw [div_mul_eq_mul_div, hcs]
+    rw [e1]
+    field_simp
+    ring
+  have hdu : IsUnit (betaRulersN β h dF).det := by
+    rw [hdetβ]
+    exact isUnit_iff_ne_zero.2 (mul_ne_zero (pow_ne_zero _ hβ0) hh.det_pos.ne')
+  have hinv : (betaRulersN β h dF)⁻¹ *ᵥ dF = p⁻¹ • y := by
+    have e : (betaRulersN β h dF)⁻¹ *ᵥ (betaRulersN β h dF *ᵥ y) = y := by
+      rw [mulVec_mulVec, nonsing_inv_mul _ hdu, one_mulVec]
+    rw [ha, mulVec_smul] at e
+    rw [← e, smul_smul, inv_mul_cancel₀ hppos.ne', one_smul]
+  have htan : ∀ ξ η : Fin n → ℝ, ξ ⬝ᵥ dF = 0 →
+      ξ ⬝ᵥ (betaRulersN β h dF *ᵥ η) = β * (ξ ⬝ᵥ (h *ᵥ η)) := by
+    intro ξ η hξ
+    rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hvv, dotProduct_add, dotProduct_smul,
+      dotProduct_smul, dotProduct_smul, hξ]
+    simp
+  refine ⟨hdetβ, ha, hinv, ?_, ?_, htan, ?_⟩
+  · rw [hinv, hdetβ, hp2, Real.sqrt_mul (by positivity), smul_smul,
+      Real.sqrt_sq hppos.le]
+    congr 1
+    field_simp
+  · rw [hinv, dotProduct_smul, smul_eq_mul]
+  · rw [posDef_iff_dotProduct_mulVec]
+    refine ⟨?_, fun x hx => ?_⟩
+    · rw [hB]
+      unfold IsHermitian
+      rw [conjTranspose_eq_transpose_of_trivial, transpose_add, transpose_smul, transpose_smul,
+        hsym, transpose_vecMulVec]
+    · simp only [star_trivial]
+      have hp' : 0 < x ⬝ᵥ (h *ᵥ x) := by
+        simpa [star_trivial] using hh.dotProduct_mulVec_pos hx
+      have hdx : y ⬝ᵥ (h *ᵥ x) = dF ⬝ᵥ x := by rw [hhv, hhy]
+      have hxy : x ⬝ᵥ (h *ᵥ y) = dF ⬝ᵥ x := by rw [hhy, dotProduct_comm]
+      have hyy : y ⬝ᵥ (h *ᵥ y) = s := by rw [hhy, dotProduct_comm]
+      have hcs2 : (dF ⬝ᵥ x) ^ 2 ≤ s * (x ⬝ᵥ (h *ᵥ x)) := by
+        set t := (dF ⬝ᵥ x) / s
+        have h0 := hnn (x - t • y)
+        rw [mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub, dotProduct_sub,
+          smul_dotProduct, dotProduct_smul, smul_dotProduct, dotProduct_smul, hdx, hxy, hyy]
+          at h0
+        simp only [smul_eq_mul] at h0
+        have e : t * s = dF ⬝ᵥ x := by simp only [t]; field_simp
+        nlinarith [e, hspos]
+      rw [hB, add_mulVec, smul_mulVec, smul_mulVec, hvv, dotProduct_add, dotProduct_smul,
+        dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+        dotProduct_comm x dF]
+      have hq : 0 ≤ (dF ⬝ᵥ x) ^ 2 / s := by positivity
+      have hq2 : (dF ⬝ᵥ x) ^ 2 / s ≤ x ⬝ᵥ (h *ᵥ x) := by
+        rw [div_le_iff₀ hspos]; linarith
+      have hc' : c * (dF ⬝ᵥ x * (dF ⬝ᵥ x)) = (p - β) * ((dF ⬝ᵥ x) ^ 2 / s) := by
+        rw [hc]; field_simp
+      rw [hc']
+      by_cases hq0 : (dF ⬝ᵥ x) ^ 2 / s = 0
+      · rw [hq0]; nlinarith
+      · have hqp : 0 < (dF ⬝ᵥ x) ^ 2 / s := lt_of_le_of_ne hq (Ne.symm hq0)
+        nlinarith [mul_pos hppos hqp, mul_nonneg hβ.le (sub_nonneg.2 hq2)]
+
+/-- For three distance coordinates the family of `betaRulersN` is the library's `betaRulers`
+(mathematics, by `rfl`). -/
+theorem betaRulersN_three (β : ℝ) (h : Matrix (Fin 3) (Fin 3) ℝ) (dF : Fin 3 → ℝ) :
+    betaRulersN β h dF = betaRulers β h dF := rfl
+
+end Proofs.General.FieldEquations
+
+#print axioms Proofs.General.FieldEquations.betaRulers_facts
+#print axioms Proofs.General.FieldEquations.beta_family_unseen
+#print axioms Proofs.General.FieldEquations.betaRulersN_facts
+#print axioms Proofs.General.FieldEquations.betaRulersN_three
+
+/-! ## 8. Added 4 December 2026: the force on every carrier of energy (Document 6, 3.5 (ii))
+
+Added at the end of the file, so that no line above moves. The claim: `force_on_every_carrier`.
+The physics proof is `PATHS_DERIVATION.md`, Steps 1 to 4. Which of Einstein's objects it tests:
+none; the premise of general relativity it bears on is the postulate of straightest paths.
+-/
+
+namespace Proofs.General.FieldEquations
+
+section CarrierForce
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **The force on every carrier of energy: what the conservation laws as used fix of it, the class
+they leave open, and the force with the reversal premise R.**
+
+At a place of an arrangement that does not change in time, for every space `E` of velocities with
+the rulers as its inner product (any number of distance coordinates), every `C ≠ 0`, the holding
+acceleration `a = C²∇ln f` that the observer on the platform there reads, the energy `H(v)` of the
+carrier as that observer reads it (a body of rest amount `μ > 0`, `H = γμC²`, or light; `H(−v) = H(v)`,
+`hHeven`: special relativity at a place, IMPORT, reduced) and every law `F` of the arrangement's
+force on the carrier as a function of its velocity (`F := DP/dτ`, DEFINITION):
+
+* (i) along a free path through the place with velocity `v`: if the energy changes at the rate
+  `dH/dτ = −(H/C²)·h(a, v)` (`hE`: Step 1, from `γf` the same along a free path,
+  `free_amount_constant_from_conservation`, DERIVED from A3.1 and A3.2, with the clock step) and at
+  the rate `dH/dτ = h(v, F)` (`hS`: special relativity at a place, `dH = h(v, dP)`, IMPORT, reduced),
+  then `h(F(v), v) = −(H/C²)·h(a, v)`: `F = −(H/C²)·a + G` with `h(G(v), v) = 0`;
+* (ii) for the box held at rest whose contents move: if the balance of the holder's force
+  `(μ_w + H/C²)·a`, the walls' `−μ_w·a` and the mean force on the contents `½[F(v) + F(−v)]` is zero
+  at zero size of the box (A3.1, A3.2, A3.4, with the premise that the arrangement's force on a body
+  is the same whatever else acts on it, UNTRACED, Document 6's L10; the derivation takes the limit:
+  at every size the balance holds with a remainder `ℓ·R(ℓ)` that stays bounded, PATHS_DERIVATION.md
+  Step 3 (iv), mathematics; the limit is not in this statement), then `F(v) + F(−v) = −2(H/C²)·a`:
+  the even part of the force;
+* (iii) on a body at rest on a platform, `F(0) = −(H(0)/C²)·a`, which is `−μ·a` with `H(0) = μC²`
+  (the reading of `H` at rest, not a hypothesis of the statement); (ii) at `v = 0` gives it, with no
+  continuity of the force (Document 6, 7.1 step 9, uses that the odd part is continuous);
+* (iv) a general counterexample, for every space of velocities, every `a`, every carrier and every
+  number `k`: the force `−(H/C²)·a + G_k(v)` with `G_k(v) = k·h(a, v)·(H/C³)·(a − (h(a, v)/h(v, v))·v)`
+  meets the conclusions of (i) and (ii), its `G_k` is odd in `v`, and `G_k(v) ≠ 0` wherever `k ≠ 0`,
+  `H ≠ 0` and `v` is neither across `a` nor along it: the conservation laws as used leave the part of
+  the force odd in the velocity open. The whole class they leave open, every `G` odd in `v` with
+  `h(G(v), v) = 0` and nothing else, is `force_fixed_iff_odd_across`; with three distance coordinates
+  the member Document 6 prints, `k(H/C³)(a × v)`, is in it by substitution (it is odd in `v` and across
+  `v`);
+* (v) with R (in an arrangement of the reversible class, the reversal of a free path is a free path,
+  so `F(−v) = F(v)`: HINT, the author's answer of 3 December 2026, on the law list, Document 6's L9),
+  with (ii) at every velocity, `DP/dτ = −(H/C²)·a` for every velocity. No straightest path is assumed.
+
+Class (G3): every space of velocities, every rulers, every holding acceleration, every carrier,
+every force law, every `k`; no body, centre, number of bodies, chosen clock, power or special place.
+GENERAL. The premise of general relativity it bears on: the straightest paths taken as a postulate,
+which carries R silently; here R is a named hypothesis of (v) only, and (iv) shows exactly what is
+left open without it. Which of Einstein's objects it tests: none of his equations. Steps 1 and 3
+enter as hypotheses (`hE` and the balance of (ii)); this statement does not compose them with
+`free_amount_constant_from_conservation` or with the box.
+
+Gate: G1 Document 6, 3.5 (ii) (the functions page's force row); G2 `free_path` takes law (F) as one
+side of an equivalence and does not derive it; no theorem states (i) to (v); G3 GENERAL; G4 pass; G5
+pass; G6 it weakens nothing on file; G7 needed: without it 3.5 (ii) of Document 6 has no Lean
+statement; G8 N (one new general proof); G9 its physics proof is `PATHS_DERIVATION.md`, Steps 1 to 4,
+no new physics proof. -/
+theorem force_on_every_carrier (C : ℝ) (hC : C ≠ 0) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    -- (i) the energy along a free path fixes the force along the motion
+    (∀ (v : E) (Hp : ℝ → ℝ) (τ₀ : ℝ), Hp τ₀ = H v →
+      HasDerivAt Hp (-(H v / C ^ 2) * inner ℝ a v) τ₀ →
+      HasDerivAt Hp (inner ℝ v (F v)) τ₀ →
+      inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      inner ℝ (F v + (H v / C ^ 2) • a) v = 0) ∧
+    -- (ii) the held box whose contents move fixes the even part
+    (∀ (μw : ℝ) (v : E),
+      (μw + H v / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F v + F (-v)) = 0 →
+      F v + F (-v) = -(2 * (H v / C ^ 2)) • a) ∧
+    -- (iii) a body at rest on a platform
+    ((μw : ℝ) → (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) = 0 →
+      F 0 = -(H 0 / C ^ 2) • a) ∧
+    -- (iv) the conservation laws as used leave the part odd in the velocity open
+    (∀ k : ℝ, ∀ v : E,
+      let G : E → E := fun w => (k * inner ℝ a w * (H w / C ^ 3)) •
+        (a - (inner ℝ a w / inner ℝ w w) • w)
+      inner ℝ (-(H v / C ^ 2) • a + G v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      (-(H v / C ^ 2) • a + G v) + (-(H (-v) / C ^ 2) • a + G (-v)) =
+        -(2 * (H v / C ^ 2)) • a ∧
+      G (-v) = -G v ∧
+      (k ≠ 0 → H v ≠ 0 → inner ℝ a v ≠ 0 → a - (inner ℝ a v / inner ℝ v v) • v ≠ 0 →
+        G v ≠ 0)) ∧
+    -- (v) with R, the force for every velocity
+    ((∀ v, F (-v) = F v) → (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a) →
+      ∀ v, F v = -(H v / C ^ 2) • a) := by
+  refine ⟨fun v Hp τ₀ _ hE hS => ?_, fun μw v hb => ?_, fun μw hb => ?_,
+    fun k v => ?_, fun hR hbox v => ?_⟩
+  · have e := hE.unique hS
+    have e1 : inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v := by
+      rw [real_inner_comm]; exact e.symm
+    refine ⟨e1, ?_⟩
+    rw [inner_add_left, real_inner_smul_left, e1]
+    ring
+  · have e : (1 / 2 : ℝ) • (F v + F (-v)) + (H v / C ^ 2) • a = 0 := by
+      rw [← hb]; module
+    have e' := eq_neg_of_add_eq_zero_left e
+    calc F v + F (-v) = (2 : ℝ) • ((1 / 2 : ℝ) • (F v + F (-v))) := by module
+      _ = -(2 * (H v / C ^ 2)) • a := by rw [e']; module
+  · have e : (1 / 2 : ℝ) • (F 0 + F (-0)) + (H 0 / C ^ 2) • a = 0 := by
+      calc (1 / 2 : ℝ) • (F 0 + F (-0)) + (H 0 / C ^ 2) • a =
+          (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) := by module
+        _ = 0 := hb
+    rw [neg_zero] at e
+    have e' := eq_neg_of_add_eq_zero_left e
+    calc F 0 = (1 / 2 : ℝ) • (F 0 + F 0) := by module
+      _ = -(H 0 / C ^ 2) • a := by rw [e']; module
+  · intro G
+    have hG : inner ℝ (G v) v = 0 := by
+      simp only [G]
+      rw [real_inner_smul_left, inner_sub_left, real_inner_smul_left]
+      by_cases hv : inner ℝ v v = 0
+      · have : v = 0 := inner_self_eq_zero.1 hv
+        subst this
+        simp
+      · field_simp
+        ring
+    have hodd : G (-v) = -G v := by
+      simp only [G]
+      rw [inner_neg_right, inner_neg_left, inner_neg_right, hHeven, neg_neg]
+      module
+    refine ⟨?_, ?_, hodd, fun hk hH ha hperp => ?_⟩
+    · rw [inner_add_left, hG, add_zero, real_inner_smul_left]
+    · rw [hodd, hHeven]
+      rw [show (-(H v / C ^ 2) • a + G v) + (-(H v / C ^ 2) • a + -G v) =
+        (-(H v / C ^ 2) • a) + (-(H v / C ^ 2) • a) by abel, ← add_smul]
+      congr 1
+      ring
+    · simp only [G]
+      refine smul_ne_zero ?_ hperp
+      have hC3 : C ^ 3 ≠ 0 := pow_ne_zero 3 hC
+      exact mul_ne_zero (mul_ne_zero hk ha) (div_ne_zero hH hC3)
+  · have h := hbox v
+    rw [hR v, ← two_smul ℝ (F v)] at h
+    have : F v = (1 / 2 : ℝ) • ((2 : ℝ) • F v) := by rw [smul_smul]; norm_num
+    rw [this, h, smul_smul]
+    congr 1
+    ring
+
+/-- **What the energy law and the held box fix of the force, and the whole class they leave open.**
+For every space of velocities (the rulers as its inner product; any number of distance coordinates),
+every `C`, every holding acceleration `a`, every carrier energy `H` even in the velocity and every
+force law `F`: `F` meets, at every velocity, the conclusion of (i) of `force_on_every_carrier`
+(`h(F(v), v) = −(H/C²)h(a, v)`) and the conclusion of its (ii) (`F(v) + F(−v) = −2(H/C²)a`) exactly
+when `F = −(H/C²)a + G` with `G` odd in the velocity and across it at every velocity
+(`h(G(v), v) = 0`). So the class the conservation laws as used leave open is every odd `G` across
+the velocity, and nothing else; the family `G_k` of (iv) of `force_on_every_carrier` and, with three
+distance coordinates, `k(H/C³)(a × v)` are members of it by substitution.
+
+Hypotheses, with their labels: `hHeven`, special relativity at a place, IMPORT, reduced; the two
+left conjuncts are the conclusions of (i) (Step 1, DERIVED from A3.1 and A3.2 with the clock step,
+through `free_amount_constant_from_conservation`; `dH = h(v, dP)`, IMPORT, reduced) and of (ii)
+(A3.1, A3.2, A3.4 with L10, UNTRACED), each with its labels in `force_on_every_carrier`. Class (G3):
+every space of velocities, every `a`, every even `H`, every force law. GENERAL. Which of Einstein's
+objects it tests: none of his equations. The premise of general relativity it bears on: the
+straightest paths taken as a postulate, which carries R silently (Document 6, E6); without R exactly
+this class is left open. Gate: G1 Document 6, 3.5 (ii) ("They leave the part that is odd in the
+velocity open") and NU-5; G2 not a substitution of `force_on_every_carrier` (its (iv) is one family
+of the right side); G3 GENERAL; G4 pass; G5 pass; G6 it makes "the whole class" of (iv) exact; G7
+needed for Document 6's NU-5 class and CHECK-DERIV 4b's "and nothing else"; G8 one new general
+proof; G9 PATHS_DERIVATION.md Steps 2 and 3. -/
+theorem force_fixed_iff_odd_across (C : ℝ) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    ((∀ v, inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v) ∧
+      (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a)) ↔
+    ∃ G : E → E, (∀ v, G (-v) = -G v) ∧ (∀ v, inner ℝ (G v) v = 0) ∧
+      ∀ v, F v = -(H v / C ^ 2) • a + G v := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨fun v => F v + (H v / C ^ 2) • a, fun v => ?_, fun v => ?_, fun v => ?_⟩
+    · have e := h2 v
+      dsimp only
+      rw [hHeven]
+      have : F (-v) = -(2 * (H v / C ^ 2)) • a - F v := by rw [← e]; abel
+      rw [this]
+      module
+    · rw [inner_add_left, real_inner_smul_left, h1 v]
+      ring
+    · module
+  · rintro ⟨G, hodd, hacross, hF⟩
+    refine ⟨fun v => ?_, fun v => ?_⟩
+    · rw [hF v, inner_add_left, hacross v, add_zero, real_inner_smul_left]
+    · rw [hF v, hF (-v), hodd v, hHeven]
+      module
+
+end CarrierForce
+
+end Proofs.General.FieldEquations
+
+#print axioms Proofs.General.FieldEquations.force_on_every_carrier
+#print axioms Proofs.General.FieldEquations.force_fixed_iff_odd_across
+
+/-! ## 9. Added 4 December 2026: light, the time a signal takes (Document 6, 3.5 (iii))
+
+Added at the end of the file, so that no line above moves. The claim: `light_signal_time`. The
+physics proof is `PATHS_DERIVATION.md`, Q2. Which of Einstein's objects it tests: none.
+-/
+
+namespace Proofs.General.FieldEquations
+
+open Proofs.KnownFalse
+open Proofs.FieldEquations
+open Proofs.General.Curvature
+
+/-- **Light: the energy and the frequency convert by the bridge's factor; a signal takes
+`∫dℓ_h/(C·f)` of A's time; and law (F) on a ray is the momentum equation of that time.**
+
+For every arrangement of the class `StillArrangement C f h V` with `C > 0`, every path `x` with
+velocity `v` on A's time lying in `V`, and every energy `E ≠ 0` in A's units (`E = f·H`):
+
+* (i) law (F) holds at `T` (`carrierMomentum` has the derivative `lawForce`) exactly when
+  `d/dT[(h v)_i/(C f²)] = (∂_i h)(v, v)/(2C f²) − C·∂_i f/f` at `T`. On a ray, where
+  `h(v, v) = C²f²`, `(h v)_i/(C f²)` and the right side are the derivatives of the optical length
+  `√(h(v, v))/f` in the velocity and in the place (mathematics; written here as their formulas, not
+  derived in this statement), so (i) is the equation of a straightest path of the rulers `h/f²`;
+* (ii) on a ray (`h(v, v) = C²f²` at every moment: light at `C` on the clock and rulers of the
+  observer on a platform at its place, SA-6, DEFINITION), between every two moments `a`, `b` the
+  signal takes `∫_a^b √(h(v, v))/(C·f) dT = b − a` of A's time, and `f_R·(b − a)` on the clock of the
+  observer on a platform at `R` (A3.2: durations convert by the clock rate);
+* (iii) along a ray, with its entry `f·H` the same at every place (`PATHS_DERIVATION.md` Step 1,
+  DERIVED from A3.1 and A3.2) and one constant `h_P ≠ 0` between energy and frequency in own units
+  (Planck's relation in own units: a law, not a definition, on the law list; PATHS_DERIVATION.md does
+  not use it, Q2, where `H/ν` the same along the ray is a check): `H_Q/H_P = ν_Q/ν_P = f_P/f_Q`, the
+  bridge's factor `Γ(P, Q)`. The frequency's conversion with no relation between energy and
+  frequency, from the crests as the derivation has it: `ray_frequency_from_crests`.
+
+What this statement does not carry, said in so many words (it is weaker than its derivation here):
+that among neighbouring paths with the same ends the ray makes the time `∫dℓ_h/(C·f)` stationary
+(the first variation, an integration by parts with the variation zero at the ends); that the two
+formulas of (i) are the derivatives of `√(h(v, v))/f`; and that, at the speed of a ray, the
+Euler–Lagrange equation of `√(h(v, v))/f` is the equation of a straightest path of the rulers `h/f²`
+(the reading "so (i) is the equation of a straightest path" rests on these). All three are
+mathematics the derivation uses; none is written in Lean in this run. The statement does not ask
+that `v` be the derivative of `x`: it holds for every `v`, and where `v = x′` the integral of (ii) is
+`∫dℓ_h/(C·f)` along the path. The energy and the frequency need no R; the ray's path rests
+on R (HINT), through law (F).
+
+Class (G3): every clock rate and every rulers of the class, every path, every energy; no body,
+centre, number of bodies, chosen clock, power or special place. GENERAL. Which of Einstein's objects
+it tests: none. The premise of general relativity it bears on: that light follows the null
+straightest paths of the metric as a postulate, which carries the reversal of free paths silently
+(Document 6, E6): here the energy and the frequency along a ray convert by the bridge's factor from
+A3.1 and A3.2 with no R, the time a signal takes is read on the clocks and rulers of the observers
+on platforms, and only the ray's path rests on R, through law (F). Gate: G1 Document 6, 3.5 (iii); G2 `light_path` states the null straightest path and
+no time, frequency or optical form; G3 GENERAL; G4 pass; G5 pass; G6 it weakens nothing on file; G7
+needed: without it 3.5 (iii) of Document 6 has no Lean statement; G8 N (one new general proof); G9
+its physics proof is `PATHS_DERIVATION.md`, Q2, no new physics proof. -/
+theorem light_signal_time {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3}
+    (D : StillArrangement C f h V) (hC0 : 0 < C) {x v : ℝ → E3} {E : ℝ} (hE : E ≠ 0)
+    (hxV : ∀ s, x s ∈ V) :
+    -- (i) law (F) is the momentum equation of the optical length, written on the null path
+    (∀ (T : ℝ),
+      HasDerivAt (carrierMomentum C f h E x v) (lawForce C f h E (x T) (v T)) T ↔
+      HasDerivAt (fun s => fun i => (∑ j, h (x s) i j * v s j) / (C * f (x s) ^ 2))
+        (fun i => (∑ j, ∑ k, pdS i (fun y => h y j k) (x T) * v T j * v T k) /
+            (2 * C * f (x T) ^ 2) - C * pdS i f (x T) / f (x T)) T) ∧
+    -- (ii) the time a signal takes, of A's time and on the clock of an observer at R
+    ((∀ s, rulerForm h (x s) (v s) = C ^ 2 * f (x s) ^ 2) →
+      ∀ a b fR : ℝ,
+        (∫ s in a..b, Real.sqrt (rulerForm h (x s) (v s)) / (C * f (x s))) = b - a ∧
+        fR * ∫ s in a..b, Real.sqrt (rulerForm h (x s) (v s)) / (C * f (x s)) = fR * (b - a)) ∧
+    -- (iii) the energy and the frequency along the ray convert by the bridge's factor
+    (∀ (fP fQ HP HQ hP : ℝ), 0 < fP → 0 < fQ → HP ≠ 0 → hP ≠ 0 → fP * HP = fQ * HQ →
+      HQ / HP = fP / fQ ∧ (HQ / hP) / (HP / hP) = fP / fQ) := by
+  have hC : C ≠ 0 := hC0.ne'
+  refine ⟨fun T => ?_, fun hnull a b fR => ?_, fun fP fQ HP HQ hP hfP hfQ hHP hhP hE' => ?_⟩
+  · have hmom : carrierMomentum C f h E x v =
+        fun s => (E / C) • fun i => (∑ j, h (x s) i j * v s j) / (C * f (x s) ^ 2) := by
+      funext s i
+      have hf := D.f_ne (hxV s)
+      simp only [carrierMomentum, Pi.smul_apply, smul_eq_mul]
+      field_simp
+    have hlaw : lawForce C f h E (x T) (v T) = (E / C) • fun i =>
+        (∑ j, ∑ k, pdS i (fun y => h y j k) (x T) * v T j * v T k) /
+          (2 * C * f (x T) ^ 2) - C * pdS i f (x T) / f (x T) := by
+      funext i
+      have hf := D.f_ne (hxV T)
+      simp only [lawForce, Pi.smul_apply, smul_eq_mul]
+      field_simp
+      ring
+    rw [hmom, hlaw]
+    have hk : E / C ≠ 0 := div_ne_zero hE hC
+    constructor
+    · intro h1
+      have := h1.const_smul (E / C)⁻¹
+      simp only [smul_smul, inv_mul_cancel₀ hk, one_smul] at this
+      convert this using 1
+      funext s
+      simp only [Pi.smul_apply, smul_smul, inv_mul_cancel₀ hk, one_smul]
+    · intro h1
+      exact h1.const_smul (E / C)
+  · have hone : ∀ s, Real.sqrt (rulerForm h (x s) (v s)) / (C * f (x s)) = 1 := by
+      intro s
+      have hf := D.f_pos (x s) (hxV s)
+      rw [hnull s, show C ^ 2 * f (x s) ^ 2 = (C * f (x s)) ^ 2 by ring,
+        Real.sqrt_sq (mul_pos hC0 hf).le, div_self (mul_pos hC0 hf).ne']
+    simp only [hone, intervalIntegral.integral_const, smul_eq_mul, mul_one]
+    exact ⟨trivial, trivial⟩
+  · constructor
+    · field_simp
+      linarith
+    · field_simp
+      linarith
+
+/-- **The frequency read on platforms converts by the bridge's factor, from the crests
+(PATHS_DERIVATION.md, Q2), with no relation between energy and frequency.** For every sequence of
+crests leaving the place `P` at A's times `t_P k`, each reaching the place `Q` after the same A's time
+`Δ` (`hQ`: in an arrangement that does not change in time, every crest takes the same A's time
+between the two places, Q2, DERIVED from the class; with `light_signal_time` (ii) that time is
+`∫dℓ/(C·f)` along the ray), and for every two clock rates `f_P, f_Q > 0` (A3.2, DEFINITION: an
+interval of A's time `ΔT` is `f·ΔT` on the clock of the observer on a platform there):
+
+* (a) the crests arrive at `Q` with the intervals of A's time with which they left `P`;
+* (b) between successive crests the observer at `Q` reads `f_Q·ΔT` and the observer at `P` reads
+  `f_P·ΔT`, so the frequencies they read, `ν = 1/(f·ΔT)`, have `ν_Q/ν_P = f_P/f_Q`, the bridge's factor
+  `Γ(P, Q)`, and the frequency in A's units, `f·ν`, is the same at the two places (Document 6, 3.5
+  (iii)).
+
+Mathematics, given `hQ` and A3.2. Planck's relation is not used. Class (G3): every sequence of crests,
+every two clock rates, every A's time between the places. GENERAL. Which of Einstein's objects it
+tests: none. The premise of general relativity it bears on is that of `light_signal_time`: that
+light follows the null straightest paths of the metric as a postulate (Document 6, E6). Here the
+frequency converts by the bridge's factor from the crests (`hQ`, DERIVED from the class) and A3.2,
+with no R and no relation between energy and frequency. Gate: G1 Document 6, 3.5 (iii); G2 not on file (the existing (iii) of
+`light_signal_time` carries the frequency only with `h_P`); G3 GENERAL; G4 pass; G5 pass; G6 at the
+derivation's strength; G7 needed for 3.5 (iii) on the derivation's premises; G8 one new general
+proof; G9 PATHS_DERIVATION.md Q2. -/
+theorem ray_frequency_from_crests (tP tQ : ℕ → ℝ) (Δ fP fQ : ℝ) (hfP : 0 < fP) (hfQ : 0 < fQ)
+    (hQ : ∀ k, tQ k = tP k + Δ) :
+    (∀ k, tQ (k + 1) - tQ k = tP (k + 1) - tP k) ∧
+    ∀ k, tP (k + 1) - tP k ≠ 0 →
+      (1 / (fQ * (tQ (k + 1) - tQ k))) / (1 / (fP * (tP (k + 1) - tP k))) = fP / fQ ∧
+      fQ * (1 / (fQ * (tQ (k + 1) - tQ k))) = fP * (1 / (fP * (tP (k + 1) - tP k))) := by
+  have ha : ∀ k, tQ (k + 1) - tQ k = tP (k + 1) - tP k := fun k => by rw [hQ, hQ]; ring
+  refine ⟨ha, fun k hk => ?_⟩
+  rw [ha k]
+  constructor
+  · field_simp
+  · field_simp
+
+end Proofs.General.FieldEquations
+
+#print axioms Proofs.General.FieldEquations.light_signal_time
+
+#print axioms Proofs.General.FieldEquations.ray_frequency_from_crests

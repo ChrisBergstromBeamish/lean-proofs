@@ -45,13 +45,16 @@ The author (2 December 2026, msg_1096): "Both using the same logic."
   `bridge_between_two_places_derived_full` states the derived bridge for every starting energy
   factor and the release at rest with every conjunct of `bridge_between_two_places_at_rest`.
 * **M-2, `free_amount_rate`.** For every clock rate `f(T, x)` with a derivative in the moment and
-  the place, and every path of an observer in free motion on which the work step in its moving form
-  holds: `d/dT (γ f) = γ ∂_T f`, and `d/dT ln(γ f) = ∂_T ln f` wherever `γ ≠ 0`.
+  the place, and every path of an observer in free motion on which the clock rate is not zero and
+  the work step in its moving form holds: `d/dT (γ f) = γ ∂_T f`, and `d/dT ln(γ f) = ∂_T ln f`
+  wherever `γ ≠ 0`.
   `free_amount_rate_still` is B3 obtained from it as its instance `∂_T f = 0`.
 * **M-4, `moving_observer_reads`.** For every observer in any motion at a place, with velocity `u`
   relative to the observer on the platform there: its clock rate in A's units `f/γ` (SR-L8), the
-  amount its law holds `γ m` (axiom A3, item 3, and CB-L1's `lengthOf_between`, the bridge's step
-  (ii)), its rulers along its motion (factor `γ`) and across it (none) (B2), meeting
+  amount its law holds `γ m` (axiom A3, item 3, with `f/γ` the factor of an amount at rest with
+  the platform, special relativity at a place, IMPORT CS-P11, reduced; and CB-L1's
+  `lengthOf_between`, the bridge's step (ii)), its rulers along its motion (factor `γ`) and
+  across it (none) (B2), meeting
   `f_P · m_P = 𝓜`; and, when its motion was produced by the f · dr of a free path from rest, its
   `γ` is the bridge's `Γ = exp(−W/C²)` (`bridge_between_two_places_derived`).
 * **T2, `carrier_at_place`** (BRIDGE_PROOF Part C; its section 8, T2). At every moment, for every
@@ -60,8 +63,10 @@ The author (2 December 2026, msg_1096): "Both using the same logic."
   and the three conclusions of B2 at `v` (the split, with the clock rate `√F = 1/Γ` of the
   observer on the platform in the carrier's time; `h v = Γ² v`; `h w = w` across). With a path
   at the moment, `√F = exp(W/C²)` (CB-L1). No free path, no work step and no still arrangement
-  are used. `carrier_any_start` (added by LEAN-6E after REV-10) is T2 for a carrier that passes `p`
-  with any energy factor `γ_P`: it covers every `f_q ≤ γ_P f_p`, so places with `f_q > f_p` too.
+  are used. `carrier_any_start` (added by LEAN-6E after REV-10) states T2's energy factor and
+  rulers for a carrier that passes `p` with any energy factor `γ_P` (not the split, `√F` or the
+  path): it covers every `f_q ≤ γ_P f_p`, so places with `f_q > f_p` too. The split, `√F` and the
+  path for every `γ_P`: `carrier_any_start_split` (added after the review REV-12, at the end).
 * **M-6, `torques_sum_zero` and `angular_momentum_conserved`.** For every number of bodies and
   every amount `B` of their places that is differentiable and unchanged by every common rotation of
   the places about every point, with the force on each body minus `C²` times the derivative of `B`
@@ -208,7 +213,7 @@ theorem free_amount_constant_from_conservation (C : ℝ) (f : E → ℝ) (g : E 
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 /-- **T1 with the class written in the hypotheses** (REV-10, R10-07; added by LEAN-6E, 3 December
-2026). For every real normed space `E` of places, every clock rate `f` of the place alone, every
+2026). For every type `E` of places, every clock rate `f` of the place alone, every
 path `x` of a probe with energy factor `γ`, every set `I` of the path's parameter containing `a`,
 every complete amount `M t μ` of the closed system at the point `t` of the path with the probe of
 rest amount `μ`, every split of it into the probe's part `Probe t μ` and every other entry
@@ -557,9 +562,13 @@ its speed:
 * the energy factor: `γ ≥ 1` and `γ² F = 1`, `F = 1 − |u|²/C²` (SR-1's `gam_sq`);
 * its clock (SR-L8, `moving_clock`): while the platform's clock reads `τ`, P's clock reads `τ/γ`;
   so P's clock rate in A's units is `f_P = fx/γ`, with `0 < f_P ≤ fx`;
-* the amount its law holds (axiom A3, item 3, and CB-L1's `lengthOf_between`, the bridge's step
-  (ii)): every `m_P` with `f_P · m_P = 𝓜` is `m_P = γ · mx`, and the length of the amount it
-  reads is `γ` times the platform's;
+* the amount its law holds (axiom A3, item 3, read for P with its clock rate `f_P = fx/γ` as the
+  factor that converts its reading into A's units: DEFINITION; that factor is the one for an amount
+  at rest with the platform, which P reads at `γ` times the platform's reading: special relativity
+  at a place, IMPORT CS-P11, reduced; for an energy at rest with P the factor is its energy factor
+  `γ · fx`, not a conjunct here; and CB-L1's `lengthOf_between`, the bridge's step (ii)): every
+  `m_P` with `f_P · m_P = 𝓜` is `m_P = γ · mx`, and the length of the amount it reads is `γ`
+  times the platform's;
 * its rulers (B2, `faller_split_place` at `−u`, read with the platform as the observer that keeps
   the clock `τ`: the observers at fixed `ξ` move at `u` relative to it, so they are P's family;
   `F` and `h` are the same at `u` and `−u`): the split of the step,
@@ -568,7 +577,7 @@ its speed:
   along `u` reads `γ` times on P's rods); and the rulers across it unchanged (`h w = w` for
   `w ⟂ u`);
 * `f_P = fx` exactly when `u = 0`;
-* **msg_606, the f · dr that produces P's motion**: for every arrangement every part of which is
+* **The f · dr that produces P's motion (the author's hint of 25 November 2026)**: for every arrangement every part of which is
   still (as in T1) with clock rate `f₀`, `f₀ = fx` at P's place, and every path `y` from `y(a)`
   to P's place `y(b)` with the clock step (DERIVED from A3.1 and A3.2: CLOCKSTEP, CS-H;
   `clockStep_from_conservation`, `Proofs\General\Clock.lean`), a positive
@@ -796,8 +805,10 @@ every velocity `v` of the carrier passing the observer on the platform at `q` wi
 * the rulers along the relative motion `h v = (γ_P f_p/f_q)² v`, and across it `h w = w` (B2,
   `faller_split_place`).
 
-`carrier_at_place` is the instance `γ_P = 1`; this form covers `f_q > f_p` (every `γ_P` with
-`γ_P f_p ≥ f_q`). Labels: the reading of the carrier's energy and of its rods is special
+At `γ_P = 1`, with `f_p` and `f_q` the clock rates at `p` and `q` at the moment `T`, its four
+conjuncts are conjuncts 1, 2, 4 and 5 of `carrier_at_place`; `carrier_at_place` is the instance
+`γ_P = 1` of this form and `carrier_any_start_split`. This form covers `f_q > f_p` (every `γ_P`
+with `γ_P f_p ≥ f_q`). Labels: the reading of the carrier's energy and of its rods is special
 relativity at a place (IMPORT CS-P11, reduced by SR-L18 and SR-L19 to their anchors) with A3.2
 (DEFINITION); `hq`, `hγ`, `hqp` mathematics; the mathematics is B2's. Class: every space of
 places, every value of the clock rate at `p` and at `q` with `f_q ≤ γ_P f_p`, every starting
@@ -890,7 +901,7 @@ mathematics), and every forces `F`:
   outside the closed surface acts; the same reading as MV-4's common shift): the class;
 * `hF`: the force on each body is minus `C²` times the derivative of `B` at its place,
   `⟪F_i, w⟫ = −C² ∂B/∂x_i (w)` for every direction `w`: IMPORT (forces as the derivative of an
-  amount, the author's msg_925, as in MV-4).
+  amount, the author's words of 30 November 2026, as in MV-4).
 
 Then for every point `o` and every pair of directions `a`, `b`:
 `Σ_i (⟪a, P_i − o⟫⟪b, F_i⟫ − ⟪b, P_i − o⟫⟪a, F_i⟫) = 0`, the `(a, b)` component of
@@ -955,9 +966,9 @@ amount `B(T, ·)` of the places at `T` with its derivative `B′(T)` at the plac
 mathematics):
 
 * `hrot`: at every moment, `B(T, ·)` is unchanged by every common rotation of the places about every
-  point (as in M-6 (i)): the class;
+  point (as in M-6 (i)): the class (the amount at the moment `T`: STUB-D5-2, as in M-6 (i));
 * `hF`: the force on each body is minus `C²` times the derivative of `B(T, ·)` at its place: IMPORT
-  (msg_925, as in MV-4);
+  (the author's words of 30 November 2026, as in MV-4);
 * `hx`: the places have the velocities `v_i`: mathematics;
 * `hp`: `dp_i/dT = F_i`: IMPORT (A4);
 * `hpv`: each momentum is along its body's velocity, `p_i = μ v_i` for some number `μ` at each
@@ -1039,3 +1050,94 @@ end Proofs.General.Motion
 #print axioms Proofs.General.Motion.rotAbout_dist
 #print axioms Proofs.General.Motion.torques_sum_zero
 #print axioms Proofs.General.Motion.angular_momentum_conserved
+
+/-! ## Added 4 December 2026 (REV-12, R12-44): T2 for every starting energy factor, whole
+
+Added at the end of the file, so that no line above moves. `carrier_any_start` states T2's energy
+factor and rulers for a carrier that passes `p` with any energy factor `γ_P`; the statement below
+states the conjuncts of `carrier_at_place` that it leaves out, for every `γ_P`. Its physics proof is
+`BRIDGE_PROOF.md`, Part C and its section 8, T2.
+-/
+
+namespace Proofs.General.Motion
+
+open Proofs.FieldEquations
+open Proofs.KnownFalse.HiddenStaticConstant
+open Proofs.General.CausalBoundary
+open Proofs.General.Scale
+open Proofs.SR.FromConservation
+
+section ReadsAnyStart
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **T2 for every starting energy factor: the split, `√F` and the path** (REV-12, R12-44).
+
+For every real inner-product space `E` of places, every setting `S`, every clock rate `f` of
+moments and places, every moment `T`, every places `p` and `q`, every starting energy factor
+`γ_P > 0` with `0 < f(T, q) ≤ γ_P f(T, p)` (`hq`, `hγ`, `hqp`: mathematics) and every velocity `v`
+of the carrier passing the observer on the platform at `q` with
+`|v|² = C²(1 − (f(T, q)/(γ_P f(T, p)))²)` (`hv`; every direction):
+
+* the split of the step at `v` (B2, `faller_split_place`), in which the clock rate of the observer
+  on the platform at `q` in the carrier's time is `√F`;
+* `√F = f(T, q)/(γ_P f(T, p))`;
+* along every path at the moment `T` from `p` to `q` with the clock step at that moment (DERIVED
+  from A3.1 and A3.2: `clockStep_from_conservation`, `Proofs\General\Clock.lean`), a positive clock
+  rate and a continuous integrand (mathematics): `γ_P · √F = exp(W/C²)`, `W/C²` the integral of
+  f · dr from `p` to `q` at that moment (CB-L1, `length_between_observers`, with the amount `𝓜/f`
+  of A3.3).
+
+At `γ_P = 1` these are conjuncts 3, 6 and 7 of `carrier_at_place`, so `carrier_at_place` is the
+instance `γ_P = 1` of `carrier_any_start` and this statement. Labels: the reading of the carrier's
+clock and rods is special relativity at a place (IMPORT CS-P11, reduced by SR-L18 and SR-L19 to
+their anchors) with A3.2 (DEFINITION); the mathematics is B2's. Class: every space of places, every
+moment, every clock rate, every starting energy factor, every direction, every path at the moment;
+no body, centre, number of bodies, chosen clock or region is named. Which of Einstein's objects it
+tests: none. Gate: G1 Document 6, 3.3 (ii) (a carrier passing `p` with any energy factor); G2 not
+`carrier_any_start` (it leaves these conjuncts out); G3 GENERAL; G4 to G6 pass; G7 optional
+(R12-44: needed only where a page cites T2 for every starting energy factor); G8 N; G9
+`BRIDGE_PROOF.md`, Part C. -/
+theorem carrier_any_start_split (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (p q : E) (γP : ℝ)
+    (hq : 0 < f (T, q)) (hγ : 0 < γP) (hqp : f (T, q) ≤ γP * f (T, p)) (v : E)
+    (hv : ‖v‖ ^ 2 = S.c ^ 2 * (1 - (f (T, q) / (γP * f (T, p))) ^ 2)) :
+    (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ - τ • v‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c v * (τ + inner ℝ v ξ / (S.c ^ 2 * fallerF S.c v)) ^ 2) +
+          inner ℝ ξ (fallerH S.c v ξ)) ∧
+      Real.sqrt (fallerF S.c v) = f (T, q) / (γP * f (T, p)) ∧
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x' : ℝ → E) (a b : ℝ), x a = p → x b = q →
+        (∀ s ∈ Set.uIcc a b, HasDerivAt x (x' s) s) →
+        (∀ s ∈ Set.uIcc a b,
+          HasFDerivAt (fun y => f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+        (∀ s ∈ Set.uIcc a b, 0 < f (T, x s)) →
+        ContinuousOn (fun s => g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+        γP * Real.sqrt (fallerF S.c v) =
+          Real.exp (∫ s in a..b, g (T, x s) (x' s) / (S.c ^ 2 * f (T, x s))) := by
+  have hC : S.c ≠ 0 := S.hc.ne'
+  obtain ⟨hF, -, -, -⟩ := carrier_any_start S (f (T, p)) (f (T, q)) γP hq hγ hqp v hv
+  have hp : 0 < γP * f (T, p) := lt_of_lt_of_le hq hqp
+  have hfp : 0 < f (T, p) := by
+    by_contra h
+    push Not at h
+    have : γP * f (T, p) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hγ.le h
+    linarith
+  have hr : 0 < f (T, q) / (γP * f (T, p)) := div_pos hq hp
+  have hFne : fallerF S.c v ≠ 0 := by rw [hF]; positivity
+  have hsqrt : Real.sqrt (fallerF S.c v) = f (T, q) / (γP * f (T, p)) := by
+    rw [hF, Real.sqrt_sq hr.le]
+  obtain ⟨hsplit, -, -⟩ := faller_split_place hC v hFne
+  refine ⟨hsplit, hsqrt, ?_⟩
+  intro g x x' a b hxa hxb hx hstep hpos hk
+  have hcb := length_between_observers S f (fun r => S.M / f r) g {r | 0 < f r}
+    (fun r hr => by
+      have : f r ≠ 0 := ne_of_gt hr
+      field_simp) T x x' a b (hpos a Set.left_mem_uIcc) (hpos b Set.right_mem_uIcc) hx hstep
+    hpos hk
+  rw [← hcb.1, hxa, hxb, hsqrt]
+  field_simp
+
+end ReadsAnyStart
+
+end Proofs.General.Motion
+
+#print axioms Proofs.General.Motion.carrier_any_start_split

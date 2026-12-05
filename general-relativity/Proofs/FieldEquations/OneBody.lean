@@ -6,6 +6,7 @@ import Proofs.HiddenStaticConstant.AgreementIsNotConfirmation
 import Proofs.HiddenStaticConstant.CountFromConservation
 import Proofs.HiddenStaticConstant.CountPower
 import Proofs.HiddenStaticConstant.InverseSquare
+import Proofs.General.Base
 
 /-!
 # FIELD-1 · OneBody: one body at rest, outside `L`
@@ -14,7 +15,8 @@ Module `Proofs.FieldEquations.OneBody` (FIELD-1, piece 1). Imports Mathlib, PROO
 `Proofs.ConservationDoesNotImplyEinstein` (the standard coordinate definitions of the curvature
 of a metric: `pd`, `christoffel`, `riemann`, `ricci`), PROOF-2's `Basic`, `FunctionPutBack` and
 `AgreementIsNotConfirmation`, and PROOF-3's `CountFromConservation`, `CountPower` and
-`InverseSquare`.
+`InverseSquare`; and the general file `Proofs.General.Base`, which holds OB-2 (moved there with its
+name on 4 December 2026, LO-17).
 
 Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`. Its last
 section prints the axioms of every theorem.
@@ -35,8 +37,8 @@ The draft *Curved Space from f · dr*, v5.1, section 13, "Einstein's equations, 
    (`dℓ = B dr`): `ricci_round` gives every component of `R_μν` in the draft's own curvatures
    `C_r`, `C_θ`, `K_rθ`, `K_θφ` (section 13, "One round body, line by line"). This is mathematics:
    no field equation is used.
-2. The ruler from the two integrals of f · dr (section 10, step 3; CS-A19): `log_ratio_eq_integral`,
-   `same_work_same_ratio`, `ruler_from_two_integrals`, `clockStep_of_ruler`.
+2. The ruler from the two integrals of f · dr (section 10, step 3; CS-A19): `log_ratio_eq_integral`
+   (OB-2, now in `Proofs/General/Base.lean` with its name), `same_work_same_ratio`, `ruler_from_two_integrals`, `clockStep_of_ruler`.
 3. The clock, through the update at every step: `law_from_premise1` (the inverse square, PROOF-3's
    `inverse_square_law`), `oneBody_clock` (with PROOF-3's `update_yields_countCloses`),
    `oneBody_power_update` (with PROOF-3's `update_power_forces_one` and `power_law_clock`),
@@ -354,21 +356,6 @@ theorem ricci_round (c : ℝ) {N N' N'' B B' B'' : ℝ → ℝ} {r₀ : ℝ}
     linear_combination (-(B (x 1) ^ 3 * N (x 1))) * Real.sin_sq_add_cos_sq (x 2)
 
 /-! ## 2. The ruler, from the two integrals of f · dr (section 10, step 3; CS-A19) -/
-
-/-- **OB-2.** Step 1: the work on the current mass. If a body's mass-energy `m` gains at each step
-the share `k` of itself (`dm = m k ds`: gravity, or a force in empty space, does work on the mass
-as it is at that moment, and `dm = dW/c²`), then `ln(m_b/m_a) = ∫_a^b k`. -/
-theorem log_ratio_eq_integral (m k : ℝ → ℝ) (a b : ℝ)
-    (hm : ∀ s ∈ Set.uIcc a b, HasDerivAt m (m s * k s) s)
-    (hpos : ∀ s ∈ Set.uIcc a b, 0 < m s) (hk : ContinuousOn k (Set.uIcc a b)) :
-    Real.log (m b / m a) = ∫ s in a..b, k s := by
-  have hd : ∀ s ∈ Set.uIcc a b, HasDerivAt (fun s => Real.log (m s)) (k s) s := by
-    intro s hs
-    have := (hm s hs).log (hpos s hs).ne'
-    convert this using 1
-    field_simp [(hpos s hs).ne']
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hk.intervalIntegrable,
-    Real.log_div (hpos b Set.right_mem_uIcc).ne' (hpos a Set.left_mem_uIcc).ne']
 
 /-- **OB-3.** The two integrals of f · dr are equal: the fall toward the body and the push in empty
 space, with the same work per unit of the current mass-energy at each step and the same start,

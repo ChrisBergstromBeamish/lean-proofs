@@ -1,13 +1,12 @@
 import Mathlib
 import Proofs.General.Motion
-import Proofs.FieldEquations.Moving
 
 /-!
 # Circumstance (ii): under the conservation laws every change acts at once
 
-Module `Proofs.General.AtOnce` (LEAN-ATONCE, Document 5, 3 December 2026). Imports Mathlib,
-`Proofs.General.Motion` (M-6 (i) `torques_sum_zero`, `momentAB`, `rotAbout`) and
-`Proofs.FieldEquations.Moving` (MV-4 `forces_sum_zero`). No existing file is changed. The derivation
+Module `Proofs.General.AtOnce` (LEAN-ATONCE, Document 5, 3 December 2026). Imports Mathlib and
+`Proofs.General.Motion` (M-6 (i) `torques_sum_zero`, `momentAB`, `rotAbout`). No existing file is
+changed. The derivation
 is `doc5\derive\ATONCE_GENERAL.md` (DERIVE-ATONCE, corrected by ATONCE-FIX after its independent
 check CHECK-ATONCE); the targets are its section 5, as `reviews\ATONCE-FIX_HANDBACK.md` section 2
 states them. The physics proof of each theorem is the result of the derivation's section 3 that the
@@ -30,8 +29,9 @@ The author (3 December 2026, msg_1198): "Every lean proof must prove that it is 
 * **`energy_rate_eq_mismatch_power`, L2 (the energy line).** For every law of what acts, the rate of
   the amount of energy held by the bodies with the potential-energy entry is the power of the
   mismatch, `Σ_a w_a · v_a`, with `w_a` what acts on part `a` minus what the present arrangement
-  gives it. The momentum line and the turning line of L2 are `forces_sum_zero` and
-  `torques_sum_zero`, on file and called (in the lemma of Theorem B2), not rewritten.
+  gives it. The momentum line and the turning line of L2 are `shift_identity` (the argument of
+  MV-4, `forces_sum_zero`, written in every real inner-product space of places) and
+  `torques_sum_zero`, called (in the lemma of Theorem B2), not rewritten.
 * **`at_once_from_energy`, Theorem A and Corollary A1.** If the amount of energy is the same at
   every moment, what acts on the parts of a body just after a change of that body that its earlier
   state does not fix does no work along every possible outcome; where the outcomes span every
@@ -58,7 +58,7 @@ The author (3 December 2026, msg_1198): "Every lean proof must prove that it is 
 
 ## The class
 
-Every number `n` of parts (`Fin n`, as `forces_sum_zero` and `torques_sum_zero` are), grouped into
+Every number `n` of parts (`Fin n`, as `shift_identity` and `torques_sum_zero` are), grouped into
 bodies of any shape and any number of parts (every set of parts, every grouping `g`); every real
 inner-product space `E` of places (Theorem S: every metric space; Theorem B′: every real normed
 space); every potential-energy entry `𝒰` with the derivatives each statement names; every law of
@@ -206,10 +206,12 @@ Class: GENERAL (every `n`, every `E`, every law, every motion). Stronger than th
 the instance `s = univ` (checked by the `example` below, word for word as the target states it).
 Consequence (the derivation's L2): under the at-once law every mismatch is zero and the amount is
 the same at every moment; under any other law the amount changes at exactly this rate. The momentum
-and turning lines of L2 are `forces_sum_zero` and `torques_sum_zero` (on file). Which of Einstein's
+and turning lines of L2 are `shift_identity` (the argument of MV-4, written in every real
+inner-product space of places; the momentum line whole is `momentum_rate_eq_mismatch_sum`,
+`Proofs/General/AtOnceCycles.lean`) and `torques_sum_zero`. Which of Einstein's
 objects it tests: none; it is an identity. Gate: G1 L2 (Document 5, Q3; Document 3, result 3); G2
 the energy line and the mismatch form are new; G3 GENERAL; G4 no place singled out; G5 the circle of
-AT_ONCE_v0.5 is an instance; G6 pass; G7 needed by targets 2 and 3 (the form of their rates); G8 N.
+AT_ONCE is an instance; G6 pass; G7 needed by targets 2 and 3 (the form of their rates); G8 N.
 -/
 theorem energy_rate_eq_mismatch_power {n : ℕ} (x v F : Fin n → ℝ → E) (ε : Fin n → ℝ → ℝ)
     (𝒰 : (Fin n → E) → ℝ) (𝒰' : ℝ → (Fin n → E) →L[ℝ] ℝ) (T : ℝ) (s : Set ℝ)
@@ -256,7 +258,7 @@ section TheoremS
 /-- **Theorem S: the circumstance implies no motion. His implication, proved as he wrote it**
 (`doc5\derive\ATONCE_GENERAL.md` section 3, Theorem S; target 6).
 
-The author (3 December 2026, msg_1249): "Yes, which implies nothing can change (their can be no motion). But, let's prove it."
+The author (3 December 2026): "Yes, which implies nothing can change (their can be no motion). But, let's prove it."
 
 For every type `ι` of parts, every metric space `P` of places (every real normed space is one),
 every `C > 0`, every motion `x` and every light-time `τ`: if the places are continuous, distinct
@@ -272,7 +274,7 @@ used):
 * `hτ`, `τ_ab(T) > 0` and `C τ_ab(T) = |x_a(T) − x_b(T − τ_ab(T))|` (D5's light-time): DEFINITION.
 * `hcirc`, (CL), the circumstance: at every moment `T`, every two distinct parts `a`, `b` are at
   their places of `T` at every moment `s` with `T − τ_ab(T) ≤ s ≤ T`: the antecedent of the
-  implication (the session's words, with his yes, msg_1249; this mathematical form is the
+  implication (the session's words, with his yes of 3 December 2026; this mathematical form is the
   session's).
 
 Route: the shorter one the hand-back names. On (CL) the light-time at every moment is the distance
@@ -289,7 +291,7 @@ motion); stronger than the target in its space of places (every metric space). W
 objects it tests: none; it is mathematics about the circumstance itself. It does not say that the
 conservation laws under a delay exclude motion: they do not ((B3) (c) of the derivation); what they
 exclude under a delay is coupling (Theorem B2, `delayed_law_leaves_no_potential_coupling`). Gate: G1
-his implication of msg_1249 (Document 3, result 3, and CE-3; Document 5); G2 none on file; G3
+his implication of 3 December 2026 (Document 3, result 3, and CE-3; Document 5); G2 none on file; G3
 GENERAL; G4 pass; G5 pass; G6 stronger than the first version (no proof there); G7 needed; G8 N. -/
 theorem circumstance_implies_no_motion {ι : Type*} {P : Type*} [MetricSpace P] (C : ℝ)
     (hC : 0 < C) (x : ι → ℝ → P) (τ : ι → ι → ℝ → ℝ)
@@ -465,7 +467,7 @@ Hypotheses and labels (each a HYPOTHESIS of this theorem):
   Without it: the mismatch is shown only to do no work at every velocity list a change can produce;
   a part on which it does no work is not fixed by the energy (section 10, row H3).
 * `hE`, the rate of the amount of energy is zero just after `T` in `H` and in every `H′`: A3.1
-  (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints RL-586, msg_611), H2
+  (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints: the author's words of 7 November 2026 and his conditional yes), H2
   (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED). Without H1 the conclusion is false: an entry given
   to the clocks and rulers can take up the rate (section 10, row H1).
 * `hspan` (second conjunct only), H4, full span (HYPOTHESIS; supplied by special relativity at a
@@ -775,43 +777,29 @@ theorem exists_unit_perp_two [FiniteDimensional ℝ E] (h3 : 3 ≤ Module.finran
     exact Submodule.subset_span (by simp)
 
 /-- A step of the lemma, its step 1 for the shift: `Σ_c 𝒰′(Pi.single c w) = 0` for every direction
-`w`, from `𝒰` unchanged by a common shift. It CALLS `forces_sum_zero` (MV-4,
-`Proofs\FieldEquations\Moving.lean`), which is stated on the coordinate space `E3`, on the slice of
-the arrangement along `w` (a coordinate of `E3` for each part): a transitive argument, in which that
-coordinate is used only because `forces_sum_zero` is stated on `E3`. So the shift identity holds in
-every real inner-product space of places. -/
+`w`, from `𝒰` unchanged by a common shift. The derivative of `𝒰` along the common shift is zero,
+and the shift is the sum of its parts (the argument of MV-4, written here in every real
+inner-product space of places; it calls no file that is not general). -/
 theorem shift_identity {n : ℕ} (𝒰 : (Fin n → E) → ℝ) (y : Fin n → E)
     (𝒰' : (Fin n → E) →L[ℝ] ℝ) (hU : HasFDerivAt 𝒰 𝒰' y)
     (hshift : ∀ (u : E) (t : ℝ), 𝒰 (y + t • fun _ => u) = 𝒰 y) (w : E) :
     ∑ c, 𝒰' (Pi.single c w) = 0 := by
-  let Lw : (Fin n → E3) →L[ℝ] (Fin n → E) :=
-    ContinuousLinearMap.pi fun i =>
-      (((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) (0 : Fin 3)).comp
-        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => E3) i)).smulRight w)
-  have hL : ∀ q : Fin n → E3, Lw q = fun i => q i 0 • w := fun q => rfl
-  let B : (Fin n → E3) → ℝ := fun q => 𝒰 (y + Lw q)
-  have hB : HasFDerivAt B (𝒰'.comp Lw) 0 := by
-    have h1 : HasFDerivAt (fun q => y + Lw q) Lw 0 := Lw.hasFDerivAt.const_add y
-    have h2 : HasFDerivAt 𝒰 𝒰' (y + Lw 0) := by simpa using hU
-    exact h2.comp 0 h1
-  have hBs : ∀ (u : E3) (t : ℝ), B (0 + t • fun _ => u) = B 0 := by
-    intro u t
-    have e1 : Lw (0 + t • fun _ => u) = (t * u 0) • fun _ => w := by
-      funext i
-      simp [hL]
-    simp only [B, e1, map_zero, add_zero]
-    exact hshift w (t * u 0)
-  have h := forces_sum_zero 1 B 0 (𝒰'.comp Lw) hB hBs (Pi.single 0 1)
-  have he : ∀ c, Lw (Pi.single c (Pi.single 0 1)) = Pi.single c w := by
-    intro c
-    funext i
-    by_cases hic : i = c
-    · subst hic
-      simp [hL]
-    · simp [hL, hic]
-  simp only [ContinuousLinearMap.comp_apply, he, one_pow, one_mul, Finset.sum_neg_distrib,
-    neg_eq_zero] at h
-  exact h
+  have hline : HasDerivAt (fun t : ℝ => 𝒰 (y + t • fun _ => w)) (𝒰' fun _ => w) 0 := by
+    have hlin : HasDerivAt (fun t : ℝ => y + t • fun _ : Fin n => w) (fun _ => w) 0 := by
+      have := ((hasDerivAt_id' (0 : ℝ)).smul_const (fun _ : Fin n => w)).const_add y
+      simpa using this
+    have hU0 : HasFDerivAt 𝒰 𝒰' (y + (0 : ℝ) • fun _ => w) := by simpa using hU
+    exact hU0.comp_hasDerivAt 0 hlin
+  have hconst : HasDerivAt (fun t : ℝ => 𝒰 (y + t • fun _ => w)) 0 0 := by
+    have : (fun t : ℝ => 𝒰 (y + t • fun _ => w)) = fun _ => 𝒰 y := funext fun t => hshift w t
+    rw [this]
+    exact hasDerivAt_const 0 (𝒰 y)
+  have h0 : 𝒰' (fun _ => w) = 0 := hline.unique hconst
+  have hsplit : (fun _ : Fin n => w) = ∑ i, Pi.single i w := by
+    funext j
+    simp [Finset.sum_apply, Pi.single_apply]
+  rw [hsplit, map_sum] at h0
+  exact h0
 
 /-- A step of the lemma, its step 1 for the turn: `Σ_c 𝒰′(Pi.single c (A_{e,e'} y_c)) = 0` for every
 pair of directions, from `𝒰` unchanged by a common turn. It CALLS `torques_sum_zero` (M-6 (i),
@@ -1113,7 +1101,7 @@ which does no work, keeps the amount of energy while these statements on `𝒰` 
 section 3.7, correction 4).
 
 Hypotheses and labels: `hU`, two continuous derivatives (D2, H2); `hshift`, `hrot`, unchanged by a
-common shift and a common turn (D2: DEFINITION of a closed system, as in `forces_sum_zero` and
+common shift and a common turn (D2: DEFINITION of a closed system, as in `shift_identity` and
 `torques_sum_zero`); `𝒪` open (the regularity and the invariances near each arrangement), and
 connected for the last claim of (3) only (DEFINITION of the domain); the vanishing second
 derivatives: in Theorem B2 they come from (i) (between a body and every other body) and from (i)
@@ -1129,8 +1117,8 @@ set serves only the regularity and the invariances, and connectedness serves onl
 `a`, `b` of different groups, `𝒰 = c (x_a − x_b)` has `H = 0` and a nonzero push). Step 5 holds with
 three or more and uses the symmetry of the second derivative (two continuous derivatives): the
 bracket `A_{p,q} = A_{r,q} A_{p,r} − A_{p,r} A_{r,q}`, for a unit `r` perpendicular to `p` and `q`,
-is `turnGen_bracket`. Step 1 calls `forces_sum_zero` (`shift_identity`) and `torques_sum_zero`
-(`turn_identity`).
+is `turnGen_bracket`. Step 1 calls `shift_identity` (the argument of MV-4, `forces_sum_zero`,
+written in every real inner-product space of places) and `torques_sum_zero` (`turn_identity`).
 
 Class: GENERAL (every `n`, every grouping, every `𝒰` of the class, every open set; the numbers of
 distance coordinates as each conjunct names). Stronger than the target of the hand-back (which asked
@@ -1277,8 +1265,8 @@ Hypotheses and labels:
   every moment of the window (D5 with U: U DEFINITION); in (ii) the same `Φ_a` in `α` and `β u` (R
   with 𝔇: its inputs are histories before `T₀`) and, for the second change of `l` at `T`, what acts
   just after `T` unchanged (`hsame`: for `l`'s parts R gives V0, for the other parts 𝔇 gives it).
-* the rates zero: A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints RL-586,
-  msg_611), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED).
+* the rates zero: A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints: the
+  author's words of 7 November 2026 and his conditional yes), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED).
 * the outcome sets and their spans: COL (the Collapse, able to act in any body at any moment) with
   H4, full spans (HYPOTHESIS; supplied by SA-5 for every body whose momentum in the named time is
   not zero, in the exact instances of CHECK-ATONCE k2): the span of `Sl` holds every list on `L`
@@ -1588,11 +1576,11 @@ Hypotheses and labels:
 * `hp`, `dp_a/dT = F_a` on the window: A4 (IMPORT).
 * `hPα`, `hPβ`, the total momentum the same at every moment in each history (the change keeps the
   momentum): A3.4's conservation clause (DEFINITION) with HOLD-P (HYPOTHESIS: the bodies and light
-  hold all the momentum; the session's form; hint msg_611, conditional), H5 and COL.
+  hold all the momentum; the session's form; hint: the author's conditional yes), H5 and COL.
 * `hbefore`, the histories are the same at some moment before the change: D7 (DEFINITION).
 * `hout`, the parts outside `l` have the same momenta in both on the window: Lemma W (D5 with U).
 * `hI` (in (d) only): the forces among the parts of `l` add to zero at every moment (the premise I
-  of AT_ONCE_v0.5: UNTRACED).
+  of AT_ONCE: UNTRACED).
 * in (b): `hΦ`, a derivative of `(T, y) ↦ Φ_a(T, y)` at `(T₀, x_a(T₀))`, jointly in the moment and
   the place (a derivative in `T` included; `momentum_b_diffY` gives (b) under `DiffY`, with none);
   the places do not jump and the outcome `u` changes the
@@ -1619,8 +1607,9 @@ not an instance of (d); references that cite it for the general statement go to 
 (c), and its evaluation at a chosen arrangement is a worked example.
 
 The converse, at once: under the at-once law the forces add to zero at every moment and the total
-momentum is the same at every moment (`forces_sum_zero`, `momentum_conserved`, on file; not
-restated). Which of Einstein's objects it tests: the premise of a front at the speed of light,
+momentum is the same at every moment (`shift_identity`, with what acts given by the arrangement at the moment; and
+`momentum_rate_eq_mismatch_sum` (iii), with `momentum_same_on_interval` between changes, in
+`Proofs/General/AtOnceCycles.lean`; not restated). Which of Einstein's objects it tests: the premise of a front at the speed of light,
 together with HOLD-P (his (8) and (8a) give the pattern of clocks and rulers momentum `t^λ_σ` of its
 own); not his test, his one fixed number, or a solution of his equations. Class: GENERAL with R
 (every `n`, every `L` (`L`: the set of the parts of `l`, not the length L; there is
@@ -1808,7 +1797,7 @@ used):
   `b` another part): DEFINITION; `τ_ab(T) > 0` and `C τ_ab(T) = |x_a(T) − x_b(T − τ_ab(T))|` at
   every moment (D5's light-time): DEFINITION; and (CL) for `a` and `b`: at every moment `T`, both
   are at their places of `T` at every moment `s` with `T − τ_ab(T) ≤ s ≤ T`, the antecedent of the
-  implication (the session's words, with his yes, msg_1249; this mathematical form is the
+  implication (the session's words, with his yes of 3 December 2026; this mathematical form is the
   session's).
 
 Route: that of `circumstance_implies_no_motion`, whose argument uses one other part for each part.
@@ -1822,7 +1811,7 @@ GENERAL (every type of parts in which every part has a partner, every metric spa
 continuous motion); stronger than `circumstance_implies_no_motion`. Which of Einstein's objects it
 tests: none; it is mathematics about the circumstance itself. It does not say that the conservation
 laws under a delay exclude motion ((B3) (c) of the derivation). Gate: G1 his implication of
-msg_1249 (Document 3, result 3, and CE-3; Document 5), at the strength its proof gives; G2
+3 December 2026 (Document 3, result 3, and CE-3; Document 5), at the strength its proof gives; G2
 `circumstance_implies_no_motion` does not give it (it asks more), and is its instance; G3 GENERAL;
 G4 pass (no place singled out); G5 pass (it answers no objection); G6 stronger than
 `circumstance_implies_no_motion`; G7 needed: without it the implication is proved only with (CL)
@@ -2036,9 +2025,9 @@ Hypotheses and labels (as in (b)):
   window: the class 𝔇, the premise under test).
 * `hp`, `dp_a/dT = F_a` on the window: A4 (IMPORT).
 * `hPα`, `hPβ`, the total momentum the same at every moment in each history: A3.4's conservation
-  clause (DEFINITION) with HOLD-P (HYPOTHESIS; the session's form; hint msg_611, conditional), H5
+  clause (DEFINITION) with HOLD-P (HYPOTHESIS; the session's form; hint: the author's conditional yes), H5
   and COL.
-* `hbefore`, the histories the same at a moment before the change: D7 (DEFINITION).
+* `hbefore`, the momenta equal in both histories at some moment `T₁` (any moment): D7 (DEFINITION).
 * `hout`, the parts outside `l` with the same momenta in both on the window: Lemma W (D5 with U).
 * `hΦ`, `DiffY`: R's regularity, with no derivative in the moment (HYPOTHESIS, UNTRACED with R).
 * `hplace`, `hxα`, `hxβ`, the places do not jump and the outcome `u` changes the velocities: D7
@@ -2123,8 +2112,8 @@ Hypotheses and labels (as in (ii)):
   on the other parts only after the light-time), through Lemma W: the same `Φ_a` in `α` and `β u` (R
   with 𝔇: its inputs are histories before `T₀`) and, for the second change of `l` at `T`, what acts
   just after `T` unchanged (`hsame`: for `l`'s parts R gives V0, for the other parts 𝔇 gives it).
-* the rates zero: A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints RL-586,
-  msg_611), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED).
+* the rates zero: A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; the session's form; hints: the
+  author's words of 7 November 2026 and his conditional yes), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED).
 * the outcome sets and their spans: COL with H4, full spans (HYPOTHESIS): the span of `Sl` holds
   every list on `L` (`L`: the set of the parts of `l`, not the length L; there is
   no difference between inside and outside L); at every moment of the window, the spans of the
@@ -2302,3 +2291,214 @@ end Proofs.General.AtOnce
 #print axioms Proofs.General.AtOnce.diffY_along
 #print axioms Proofs.General.AtOnce.momentum_b_diffY
 #print axioms Proofs.General.AtOnce.noPotentialCoupling_ii_diffY
+
+/-! ## 7. Added 4 December 2026: the rigid-turning line (Document 3, 3.3 (iii))
+
+Added at the end of the file, so that no line above moves. The claim:
+`rigid_turning_energy_rate_eq_turning_rate`. For every arrangement turning rigidly about any point
+`o` at a moment, the rate of the amount of energy (L2) is the rate of the angular momentum about `o`
+read along the turning: `dE/dT = ω·d𝒥_o/dT` with three distance coordinates
+(`rigid_turning_line_three`), and the same with the turning given by any skew map `A` for any number
+of distance coordinates. The physics proof is the derivation's L2 (`ATONCE_GENERAL.md`, section 3,
+L2, its line on rigid turning). Which of Einstein's objects it tests: none; it is an identity of the
+lines of energy and turning, for every law of what acts. -/
+
+namespace Proofs.General.AtOnce
+
+open Proofs.General.Motion
+
+section RigidTurning
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- **The rigid-turning line: for every arrangement turning rigidly about any point, under every law
+of what acts, the rate of the amount of energy is the rate of the angular momentum about that point
+read along the turning.**
+
+For every real complete inner-product space `E` of places (three distance coordinates are one
+instance; every number of distance coordinates is covered), every number `n` of parts with places
+`x_a`, velocities `v_a`, momenta `p_a`, what acts `F_a` (any law: `F` is arbitrary) and own energies
+`ε_a`, every potential-energy entry `𝒰` with its derivative `𝒰′` at the arrangement `x(T)`, every
+moment `T`, every point `o` and every skew map `A` (`⟪A y, z⟫ = −⟪y, A z⟫`), with the hypotheses
+
+* `hU`: `𝒰` is one function of the places of all the parts at the moment, with its derivative
+  there: H2 (HYPOTHESIS; as in L2);
+* `hwork`, `dε_a/dT = F_a · v_a`, and `hp`, `dp_a/dT = F_a`: A4 (IMPORT);
+* `hx`, the places have the velocities `v`: mathematics;
+* `hpv`, each momentum is along its part's velocity at `T`: UNTRACED (premise V, as in M-6 (ii),
+  `angular_momentum_conserved`);
+* `hrot`, `𝒰` is unchanged by the common turn `y ↦ o + exp(tA)(y − o)` of the places about `o`:
+  the class (as in M-6 (i), `torques_sum_zero`);
+* `hrigid`, the arrangement turns rigidly about `o` at `T`, `v_a = A(x_a − o)` for every part: the
+  arrangements the statement is about (every rigid turning, about every point, at every rate);
+
+then (i) `d/dT (Σ_a ε_a + 𝒰) = Σ_a (F_a · v_a + 𝒰′(Pi.single a v_a))` (L2, `Σ_a ŵ_a · v_a` with `ŵ_a`
+what acts on part `a` minus what the present arrangement gives it); (ii) the same number is the rate
+of `𝒥_A = Σ_a ⟪A(x_a − o), p_a⟫`, the angular momentum about `o` read along `A`; (iii) that number is
+`Σ_a ⟪A(x_a − o), F_a⟫`, the moment about `o` of what acts, read along `A`. So `dE/dT = d𝒥_A/dT`.
+With three distance coordinates and `A = ω ×`, `𝒥_A = ω · 𝒥_o` and `dE/dT = ω · d𝒥_o/dT`
+(`rigid_turning_line_three`).
+
+Class (G3): every space of places, every number of parts, every law of what acts, every potential
+entry with the turning property, every point, every skew map, every moment. GENERAL. No body, centre,
+number of bodies, chosen clock, power or special place is in a hypothesis. Which of Einstein's
+objects it tests: none; it is an identity. The amount of energy here is `Σ_a ε_a + 𝒰`, the parts'
+own energies and the potential entry: the whole amount between changes, with no light taken up or
+sent out, where only the bodies and light hold energy (H1, HYPOTHESIS); the identity itself does not
+use H1. The premise of general relativity it touches: that a change acts on other bodies only after
+the time light takes, with the clocks and rulers given an entry of their own (his `t^λ_σ`, (8) and
+(8a), 25 November 1915, p. 846) to hold what the bodies lose. In rigid turning, under every law, the
+bodies' energy changes at `ω` times the rate of their angular momentum along `ω`; so, if the amount of
+energy and the angular momentum are both the same at every moment, whatever takes up what the bodies
+lose takes up energy at `ω` times the rate at which it takes up angular momentum along `ω`.
+Gate: G1 Document 3, 3.3 (iii) (the rigid-turning line);
+G2 not given by L2 alone (`energy_rate_eq_mismatch_power` has no turning line) nor by M-6 (its
+`angular_momentum_conserved` needs what acts to be the derivative of one amount; here every law is
+covered); G3 GENERAL; G4 pass (the point `o` is every point); G5 pass; G6 it weakens nothing on file;
+G7 needed: without it 3.3 (iii) of Document 3 has no Lean statement; G8 N (one new general proof);
+G9 its physics proof is the derivation's L2 (`ATONCE_GENERAL.md`, section 3), no new physics proof.
+-/
+theorem rigid_turning_energy_rate_eq_turning_rate {n : ℕ} (x v p F : Fin n → ℝ → E)
+    (ε : Fin n → ℝ → ℝ) (𝒰 : (Fin n → E) → ℝ) (𝒰' : (Fin n → E) →L[ℝ] ℝ) (T : ℝ)
+    (hU : HasFDerivAt 𝒰 𝒰' (fun a => x a T))
+    (hwork : ∀ a, HasDerivAt (ε a) (inner ℝ (F a T) (v a T)) T)
+    (hx : ∀ a, HasDerivAt (x a) (v a T) T)
+    (hp : ∀ a, HasDerivAt (p a) (F a T) T)
+    (hpv : ∀ a, ∃ μ : ℝ, p a T = μ • v a T)
+    (A : E →L[ℝ] E) (hA : ∀ y z : E, inner ℝ (A y) z = -inner ℝ y (A z)) (o : E)
+    (hrot : ∀ t : ℝ, 𝒰 (fun a => rotAbout A t o (x a T)) = 𝒰 (fun a => x a T))
+    (hrigid : ∀ a, v a T = A (x a T - o)) :
+    HasDerivAt (fun T => ∑ a, ε a T + 𝒰 (fun a => x a T))
+      (∑ a, (inner ℝ (F a T) (v a T) + 𝒰' (Pi.single a (v a T)))) T ∧
+    HasDerivAt (fun T => ∑ a, inner ℝ (A (x a T - o)) (p a T))
+      (∑ a, (inner ℝ (F a T) (v a T) + 𝒰' (Pi.single a (v a T)))) T ∧
+    ∑ a, (inner ℝ (F a T) (v a T) + 𝒰' (Pi.single a (v a T))) =
+      ∑ a, inner ℝ (A (x a T - o)) (F a T) := by
+  -- the energy line, L2
+  have hE := hasDerivWithinAt_univ.1 (energy_rate_eq_mismatch_power x v F ε 𝒰 (fun _ => 𝒰') T
+    Set.univ hU (fun a => (hwork a).hasDerivWithinAt) (fun a => (hx a).hasDerivWithinAt))
+  -- the potential entry does not change along the common turn about o
+  have hcurve :
+      HasDerivAt (fun t : ℝ => fun a => rotAbout A t o (x a T)) (fun a => A (x a T - o)) 0 := by
+    rw [hasDerivAt_pi]
+    intro a
+    have h1 := (hasDerivAt_exp_smul_const (𝕂 := ℝ) A (0 : ℝ)).clm_apply
+      (hasDerivAt_const (0 : ℝ) (x a T - o))
+    have h2 := h1.const_add o
+    refine h2.congr_deriv ?_
+    simp
+  have hP0 : (fun a => rotAbout A 0 o (x a T)) = fun a => x a T := by
+    funext a
+    simp [rotAbout]
+  have hcomp : HasDerivAt (fun t : ℝ => 𝒰 (fun a => rotAbout A t o (x a T)))
+      (𝒰' (fun a => A (x a T - o))) 0 := by
+    have hU0 : HasFDerivAt 𝒰 𝒰' ((fun t : ℝ => fun a => rotAbout A t o (x a T)) 0) := by
+      simpa only [hP0] using hU
+    exact hU0.comp_hasDerivAt 0 hcurve
+  have hconst : HasDerivAt (fun t : ℝ => 𝒰 (fun a => rotAbout A t o (x a T))) 0 0 := by
+    have : (fun t : ℝ => 𝒰 (fun a => rotAbout A t o (x a T))) = fun _ => 𝒰 (fun a => x a T) :=
+      funext fun t => hrot t
+    rw [this]
+    exact hasDerivAt_const 0 _
+  have h0 : 𝒰' (fun a => A (x a T - o)) = 0 := hcomp.unique hconst
+  have hsplit : (fun a => A (x a T - o)) = ∑ a, Pi.single a (A (x a T - o)) := by
+    funext j
+    simp [Finset.sum_apply, Pi.single_apply]
+  rw [hsplit, map_sum] at h0
+  have hrate : ∑ a, (inner ℝ (F a T) (v a T) + 𝒰' (Pi.single a (v a T))) =
+      ∑ a, inner ℝ (A (x a T - o)) (F a T) := by
+    simp only [hrigid]
+    rw [Finset.sum_add_distrib, h0, add_zero]
+    exact Finset.sum_congr rfl fun a _ => real_inner_comm _ _
+  -- the turning line read along A
+  have hself : ∀ q : E, inner ℝ (A q) q = 0 := by
+    intro q
+    have h1 := hA q q
+    have h2 : inner ℝ q (A q) = inner ℝ (A q) q := real_inner_comm _ _
+    linarith
+  have hJ : ∀ a, HasDerivAt (fun T => inner ℝ (A (x a T - o)) (p a T))
+      (inner ℝ (A (x a T - o)) (F a T)) T := by
+    intro a
+    have hAx : HasDerivAt (fun T => A (x a T - o)) (A (v a T)) T :=
+      A.hasFDerivAt.comp_hasDerivAt T ((hx a).sub_const o)
+    have h := hAx.inner ℝ (hp a)
+    refine h.congr_deriv ?_
+    obtain ⟨μ, hμ⟩ := hpv a
+    rw [hμ, real_inner_smul_right, hself, mul_zero, add_zero]
+  have hJsum : HasDerivAt (fun T => ∑ a, inner ℝ (A (x a T - o)) (p a T))
+      (∑ a, inner ℝ (A (x a T - o)) (F a T)) T := by
+    have := HasDerivAt.sum (u := Finset.univ) fun a _ => hJ a
+    convert this using 1
+    funext t
+    simp [Finset.sum_apply]
+  refine ⟨hE, ?_, hrate⟩
+  rw [hrate]
+  exact hJsum
+
+end RigidTurning
+
+/-- A step (mathematics), the reading of `rigid_turning_energy_rate_eq_turning_rate` with three
+distance coordinates and `A = ω ×` (the specific case of one time coordinate and three distance
+coordinates that the author allows): for every number of parts, every point `o`, every `ω` and all
+vectors `x_a`, `ŵ_a`, `p_a`: `Σ_a ŵ_a · (ω × (x_a − o)) = ω · Σ_a (x_a − o) × ŵ_a`, and
+`Σ_a (ω × (x_a − o)) · p_a = ω · Σ_a (x_a − o) × p_a`, the angular momentum about `o` read along
+`ω`. By the triple product. It is (ii) and (iii) of `rigid_turning_energy_rate_eq_turning_rate`
+with `A = ω ×`, by substitution through `crossE_inner_skew`. -/
+theorem rigid_turning_line_three {n : ℕ} (ω o : Fin 3 → ℝ) (x w p : Fin n → Fin 3 → ℝ) :
+    ∑ a, w a ⬝ᵥ crossProduct ω (x a - o) = ω ⬝ᵥ ∑ a, crossProduct (x a - o) (w a) ∧
+    ∑ a, crossProduct ω (x a - o) ⬝ᵥ p a = ω ⬝ᵥ ∑ a, crossProduct (x a - o) (p a) := by
+  constructor
+  · rw [dotProduct_sum]
+    exact Finset.sum_congr rfl fun a _ => triple_product_permutation (w a) ω (x a - o)
+  · rw [dotProduct_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [dotProduct_comm]
+    exact triple_product_permutation (p a) ω (x a - o)
+
+/-- `ω ×` as a continuous linear map of the Euclidean space of three distance coordinates (the
+specific case the author allows). A definition. -/
+noncomputable def crossE (ω : Fin 3 → ℝ) :
+    EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun y => WithLp.toLp 2 (crossProduct ω (WithLp.ofLp y))
+      map_add' := by intro y z; simp [map_add]
+      map_smul' := by intro c y; simp [map_smul] }
+
+theorem crossE_apply (ω : Fin 3 → ℝ) (y : EuclideanSpace ℝ (Fin 3)) :
+    WithLp.ofLp (crossE ω y) = crossProduct ω (WithLp.ofLp y) := rfl
+
+/-- **`ω ×` is a skew map, and it reads the angular momentum along `ω`** (mathematics): for every
+`ω` and all `y`, `z` of the Euclidean space of three distance coordinates,
+`⟪ω × y, z⟫ = ω · (y × z)` and `⟪ω × y, z⟫ = −⟪y, ω × z⟫`. So `A = ω ×` meets `hA` of
+`rigid_turning_energy_rate_eq_turning_rate`, and that theorem's (ii) and (iii) with `A = ω ×` are
+`rigid_turning_line_three` by substitution: `dE/dT = ω · d𝒥_o/dT`. Mathematics.
+
+Class (G3): every `ω`, `y`, `z` in three distance coordinates, the specific case of one time
+coordinate and three distance coordinates the author allows (the general statement, every skew map
+in every space of places, is `rigid_turning_energy_rate_eq_turning_rate`). Which of Einstein's
+objects it tests: none; it is an identity. The premise of general relativity it bears on is that of
+`rigid_turning_energy_rate_eq_turning_rate`. Gate: G1 Document 3, 3.3 (iii) (the rigid-turning line
+in three distance coordinates); G2 not on file; G3 GENERAL (every `ω`; three distance coordinates,
+the allowed case); G4 pass; G5 pass; G6 it weakens nothing on file; G7 needed for the substitution
+`A = ω ×`; G8 one step. -/
+theorem crossE_inner_skew (ω : Fin 3 → ℝ) (y z : EuclideanSpace ℝ (Fin 3)) :
+    inner ℝ (crossE ω y) z = ω ⬝ᵥ crossProduct (WithLp.ofLp y) (WithLp.ofLp z) ∧
+      inner ℝ (crossE ω y) z = -inner ℝ y (crossE ω z) := by
+  have h1 : inner ℝ (crossE ω y) z = ω ⬝ᵥ crossProduct (WithLp.ofLp y) (WithLp.ofLp z) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, crossE_apply]
+    simp only [star_trivial]
+    exact triple_product_permutation _ _ _
+  have h2 : inner ℝ y (crossE ω z) = ω ⬝ᵥ crossProduct (WithLp.ofLp z) (WithLp.ofLp y) := by
+    rw [real_inner_comm]
+    rw [EuclideanSpace.inner_eq_star_dotProduct, crossE_apply]
+    simp only [star_trivial]
+    exact triple_product_permutation _ _ _
+  refine ⟨h1, ?_⟩
+  rw [h1, h2, ← cross_anticomm, dotProduct_neg]
+
+end Proofs.General.AtOnce
+
+#print axioms Proofs.General.AtOnce.rigid_turning_energy_rate_eq_turning_rate
+#print axioms Proofs.General.AtOnce.rigid_turning_line_three
+#print axioms Proofs.General.AtOnce.crossE_apply
+#print axioms Proofs.General.AtOnce.crossE_inner_skew

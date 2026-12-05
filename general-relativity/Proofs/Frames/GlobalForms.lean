@@ -38,7 +38,7 @@ the force stretched by `1 / f`, the rulers across it unchanged):
 * GL-6 `global_forms_iff_no_force` (the headline): on a stretch where the clock reads `1` at one
   place, both global forms hold at every place of the stretch exactly when no force acts there.
 
-**Scope (rule 9, in so many words).** Textbook special relativity is set where no force acts: its
+**Scope (no watering down, in so many words).** Textbook special relativity is set where no force acts: its
 global forms hold there, and nothing here says otherwise. What is proved is that the global forms
 fail wherever a force acts, while the local forms hold there; carrying the global forms to such a
 place is the smuggling. General relativity's own local clause states the local forms only.
@@ -110,8 +110,13 @@ theorem global_frame_fails_near_body (S : Setting) (r : ℝ) (hr : S.L < r) :
     rwa [Real.sqrt_one] at h
   exact ⟨h1.ne, h1⟩
 
-/-- GL-5. On a stretch of places, with premise 3's clock step `f' = g / c ²` (`c ≠ 0`), the clock
-rate is the same at every place exactly when no force acts there. -/
+/-- GL-5. Along a path (a real parameter `s`, as in `same_clock_iff_fdr_integral_zero`), with the
+clock step `f' = g / c²` on an open stretch `(a, b)` (`c ≠ 0`; DERIVED from A3.1 and A3.2,
+`clockStep_from_conservation`, with `g` the clock rate times the work reading along the path): the
+clock rate is the same at every point of the stretch exactly when `g` is zero there. In one
+distance coordinate no force acts there; in more, the force has no component along the path there
+(no force at all on an open set: `zero_work_zero_force_nd`, every direction). No positivity of `f`
+and no continuity of `g` is used. -/
 theorem same_clock_iff_no_force (f g : ℝ → ℝ) (c a b : ℝ) (hc : c ≠ 0)
     (hstep : ∀ x ∈ Ioo a b, HasDerivAt f (g x / c ^ 2) x) :
     (∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, f x = f y) ↔ ∀ x ∈ Ioo a b, g x = 0 := by

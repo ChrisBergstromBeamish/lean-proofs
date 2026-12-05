@@ -1,11 +1,12 @@
 import Mathlib
-import Proofs.FieldEquations.OneBody
+import Proofs.General.Base
 
 /-!
 # Two clocks run at the same rate only where the integral of f · dr between them is zero
 
 Module `Proofs.FieldEquations.SameClock` (3 December 2026). Imports Mathlib and
-`Proofs.FieldEquations.OneBody`.
+`Proofs.General.Base` (until 4 December 2026 `Proofs.FieldEquations.OneBody`, from which OB-2 moved
+there with its name, LO-17; this module now imports no file that is not general).
 
 Certified module: no `sorry`, no `admit`, no axiom declaration, no `native_decide`. Its last
 section prints the axioms of every theorem.
@@ -22,18 +23,24 @@ enters):
   `∫ g / (c² f) dr`, which with `g = f·w` is `∫ w dr / c²` (the reading `∫ g dℓ / c²` with
   `dℓ = dr / f` is the ruler condition, not derived and not needed by any statement here);
 * `same_clock_iff_fdr_integral_zero`: the two clocks run at the same rate exactly when that
-  integral is zero.
+  integral is zero;
+* `tendsto_fdr_integral_atTop`, `clock_one_iff_fdr_integral_to_infinity_zero` (added after the
+  review REV-6): with `f → 1` as the path's parameter goes to `+∞` (DEFINITION: the units of the
+  observer at infinite distance), the integral of f · dr from `a` out to infinite distance tends to
+  `− ln f(a)`, and `f(a) = 1` exactly when it tends to 0.
 
-Both are instances of OB-2, `log_ratio_eq_integral` (`OneBody.lean`).
+The first two are instances of OB-2, `log_ratio_eq_integral` (`Proofs/General/Base.lean`); the last two follow
+from the first. Along any path of any arrangement, in any real normed space of places:
+`clock_eq_exp_neg_fdr_integral_path` (`Proofs/AnyClock.lean`), which calls them.
 
 Premises: the clock step (DERIVED from A3.1 and A3.2, `clockStep_from_conservation`; no ruler is
 needed); a positive clock rate on the path; the integrand continuous on the path. Nothing of
 general relativity is a premise.
 
-What the module does not show: the limit at infinite distance. For the clocks of the laws that hold
-`𝓜/Nⁿ`, the clock rate is below 1 at every place of its region; 1 is its limit as `r → ∞`
-(`powClock_lt_one` in `Proofs/GRConservationLong.lean`; `powClock_admissible` in
-`Proofs/HiddenStaticConstant/CountPower.lean`).
+What the module does not derive: the limit 1 at infinite distance (`hfar`, DEFINITION: the units of
+the observer at infinite distance). For every clock with `g > 0` along a path out to infinite
+distance, `f < 1` at every place of the path (`clock_lt_one_of_g_pos`, `Proofs/AnyClock.lean`);
+along any path in any arrangement, `clock_eq_exp_neg_fdr_integral_path` (the same file).
 -/
 
 open Real
@@ -89,9 +96,10 @@ section AtInfiniteDistance
 
 open Filter Topology
 
-/-- With the clock step `f' = g / c²`, `f > 0` and `g / (c² f)` continuous from the place `a`
-outward, and the clock rate tending to 1 as `r → ∞`: the integral of f · dr from `a` out to `b`
-tends to `− ln f(a)` as `b → ∞`. -/
+/-- With the clock step `f' = g / c²` (DERIVED from A3.1 and A3.2), `f > 0` and `g / (c² f)`
+continuous from `a` outward, and `f → 1` as the path's parameter goes to `+∞` (DEFINITION: the
+units of the observer at infinite distance): the integral of f · dr from `a` out to `b` tends to
+`− ln f(a)` as `b → ∞`. -/
 theorem tendsto_fdr_integral_atTop (f g : ℝ → ℝ) (c a : ℝ)
     (hstep : ∀ s, a ≤ s → HasDerivAt f (g s / c ^ 2) s)
     (hpos : ∀ s, a ≤ s → 0 < f s)
@@ -113,8 +121,8 @@ theorem tendsto_fdr_integral_atTop (f g : ℝ → ℝ) (c a : ℝ)
     (fun s hs => hpos s (hsub hs)) (hk.mono hsub)
 
 /-- The author's sentence of 3 December 2026 as one theorem. With the same hypotheses: the clock
-at the place `a` runs at the far observer's rate, `f(a) = 1`, exactly when the integral of f · dr
-from `a` out to infinite distance is zero. -/
+at the place `a` runs at the rate of the observer at infinite distance, `f(a) = 1`, exactly when
+the integral of f · dr from `a` out to infinite distance is zero. -/
 theorem clock_one_iff_fdr_integral_to_infinity_zero (f g : ℝ → ℝ) (c a : ℝ)
     (hstep : ∀ s, a ≤ s → HasDerivAt f (g s / c ^ 2) s)
     (hpos : ∀ s, a ≤ s → 0 < f s)

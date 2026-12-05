@@ -404,9 +404,9 @@ theorem cycle_legs_along_path (C : ℝ) (hC : C ≠ 0) (f : E → ℝ) (g : E �
 the integral of f · dr is not zero; the variable 𝓜/f runs none** (CE_I Lemma 0, Theorem CE-I-F,
 Theorem CE-I-C (i), M3, M4; its section 5).
 
-The author (3 December 2026, msg_1246): "Then, provide a worked example of a counter example for each situation above that shows how Einstiens field equations would break conservation laws."
+The author (3 December 2026): "Then, provide a worked example of a counter example for each situation above that shows how Einstiens field equations would break conservation laws."
 
-The author (3 December 2026, msg_1189): "The counter example has to be a general case. But, you can add an none load bearing illustrative, toy examples and toy calculation of a simple counter example that illustrated the generatic counter-example."
+The author (3 December 2026): "The counter example has to be a general case. But, you can add an none load bearing illustrative, toy examples and toy calculation of a simple counter example that illustrated the generatic counter-example."
 
 For every real inner-product space `E` of places, every setting `S`, every clock rate `f` of the
 place (a still arrangement) and every index type `ι` of stores or observers:
@@ -1592,7 +1592,7 @@ open scoped Classical in
 platform is kept by observers in relative motion exactly when nothing is exchanged** (CE_I M1, M2,
 M1.4, M1.5; its section 5).
 
-The author (3 December 2026, msg_1248): "This would violate the f dot dr requirement of all frames of all objects in the frame of reference that we're calculating."
+The author (3 December 2026): "This would violate the f dot dr requirement of all frames of all objects in the frame of reference that we're calculating."
 
 For any finite number of bodies before (`ι`) and after (`ι'`) an exchange of any form, every
 `κ = 1/C² > 0`, every unit of momentum `χ ≠ 0` (U-MOM's `χ = κ` is an instance), every fixed
@@ -1639,7 +1639,7 @@ most `K − 1`.
 Labels: `κ` (C the unit of speed, registry 3.2); `χ` a unit (U-MOM); `h`, `h'` the object tested
 (comparison side), quantified and never assumed; `hE` and the momentum balance on `S`: A3.1 and
 A3.4 kept on the platform `S`, for the fixed numbers; the velocities read at `V` (`velIn`,
-`boostVel`): SA-5, IMPORT reduced to SR-1's anchors (HINT msg_609; O-MERGE OBSERVED); **A3-M with
+`boostVel`): SA-5, IMPORT reduced to SR-1's anchors (the author's hint; O-MERGE OBSERVED); **A3-M with
 the fixed numbers (`hA3M` on a line and in every direction): UNTRACED, gap D-2**, a hypothesis of
 the momentum conjuncts; (c) and the variable's conjuncts sit under it and use it only at `V = 0`
 (`ce_l3_without_A3M` states them without it); `h = E₀ γ(w)`: the fixed numbers fixed in S's

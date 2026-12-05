@@ -138,7 +138,9 @@ nonzero gradient there (`expClock_mem`), general relativity's test passes, and t
 conserved on the moments and places of `V`. `t2_member_linear`: for every nonzero continuous
 linear `ℓ` on the places and every nonempty open `V`, the clock rate `exp ∘ ℓ` with flat rulers is
 such a member, with a nonzero gradient at every place; such `ℓ` exist (`exists_clm_ne_zero`).
-These carry only that T2's class is not empty.
+`t2_members_with_force` holds for every still arrangement of T2's class with a force somewhere
+(every positive clock rate is `exp ∘ ln f`); `t2_member_linear` with `exists_clm_ne_zero` carries
+that this class is not empty on every nonempty open set.
 
 ## Premises, with their labels
 
@@ -542,8 +544,12 @@ are differentiable at every point of `U` and whose covariant divergence is zero 
 
 T1 is its instance `S = c·g⁻¹` (`shiftedSource_eq_sourceWith`; the divergence of `c·g⁻¹` is zero
 by `covDiv_c_metricInv`). Labels: `IsC3MetricOn`, `sourceWith` DEFINITION; the differentiability
-of `S` mathematics; `κ ≠ 0` and `Λ` comparison side; Einstein's equations IMPORT, comparison side,
-in the conclusion only. -/
+of `S` mathematics; the symmetry of `S` and its zero covariant divergence: the class of source
+terms that, added to `G/κ`, pass general relativity's test, comparison side; `κ ≠ 0` and `Λ`
+comparison side; Einstein's equations IMPORT, comparison side, in the conclusion only. The premise
+of general relativity it bears on: that ∇_μT^{μν} = 0 with the contracted Bianchi identity gives
+his equations; the two divergence statements leave every symmetric source term of zero divergence,
+and his equations hold only where `κ·S = Λ·g⁻¹`. -/
 theorem every_divergence_free_source {κ : ℝ} (hκ : κ ≠ 0) (Λ : ℝ) {U : Set X4}
     {g S : X4 → Mat} (H : IsC3MetricOn U g)
     (hSd : ∀ x ∈ U, ∀ a b, DifferentiableAt ℝ (fun y => S y a b) x)
@@ -1309,7 +1315,11 @@ ruler `h` of T2's class on `V` (three continuous derivatives, symmetric, positiv
 `∇φ ≠ 0` at some place of `V`: the clock rate `f = exp ∘ φ` meets every hypothesis of T2 on `V`,
 `∇f ≠ 0` at a place of `V`, general relativity's test passes on the coordinates whose place lies in
 `V`, and the amount held as one fixed number in every observer's law is not conserved on the
-moments and places of `V`. Members only: this carries only that T2's class is not empty. -/
+moments and places of `V`. Every clock rate positive on `V` with three continuous derivatives there
+is `exp ∘ φ` with `φ = ln ∘ f` (with `∇ ln f ≠ 0` exactly where `∇f ≠ 0`), so this statement holds
+for every still arrangement of T2's class with a force somewhere in `V`; T2 itself carries its two
+conclusions for every member of its class. With `t2_member_linear` and `exists_clm_ne_zero`, the
+class is not empty on every nonempty open set. -/
 theorem t2_members_with_force (S : Setting) {κ : ℝ} (hκ : κ ≠ 0) {V : Set E3} (hV : IsOpen V)
     {φ : E3 → ℝ} (hφ : ContDiffOn ℝ 3 φ V) {h : E3 → Matrix (Fin 3) (Fin 3) ℝ}
     (hh : ∀ i j, ContDiffOn ℝ 3 (fun y => h y i j) V) (hpos : ∀ y ∈ V, (h y).PosDef)
