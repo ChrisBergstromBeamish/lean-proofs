@@ -72,3 +72,16 @@ import Proofs.Math.B10_LevelSet
 import Proofs.Math.GL2_Curves
 import Proofs.Math.GL1_Fourier
 import Proofs.Math.GL3_Periodic
+import Proofs.General.CircumstancesInertia
+import Proofs.General.ChangeOfFrame
+import Proofs.General.ScaleRods
+import Proofs.General.AtOnceGeneral
+import Proofs.General.AtOnceN
+import Proofs.General.BeyondStretch
+import Proofs.General.CausalBoundaryJoin
+import Proofs.General.MeetingClass
+import Proofs.General.RainbowEdge
+import Proofs.General.RulersAllCarriers
+import Proofs.General.EdgeClock
+import Proofs.General.ClockExists
+import Proofs.General.Span
