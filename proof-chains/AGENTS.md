@@ -1,0 +1,11 @@
+# Working in the 16D proof project
+
+Read the [proof map](README.md), [repository requirements](../REQUIREMENTS.md), [rules](RULES.md), [premises and deductions](PREMISES.md) and [contributor workflow](CONTRIBUTING.md) first. If the full physics workspace is available, complete its common boot and use the assigned case and step. A public checkout alone can reproduce the Lean build. Report any unavailable source or review that limits a physical claim.
+
+1. State the requested conclusion, domain, observable, scope, sources and caller. Recover prior results before designing a new proof.
+2. Preserve the approved question in Claims. Confirm scoped checks, pseudocode and approval before implementation. Treat unverified facts as open. Separate model assumptions from deductions.
+3. Check the complete joint 16D state in frame K inside the causal boundary. Derive the readout and identify the measure. Trace the constraints used by each step. Include F0 when an active force is involved.
+4. Put the public theorem in Chains and its supporting results in Helpers. Link each new file from the map or a folder index. Register modules, types and axiom checks. Build from this folder with `lake build ProofChains`.
+5. Report the declaration names, exact scope, checks, independent review, new premises and remaining gaps separately. Respect all pauses. Publish only when authorized. Keep the PR open for review unless asked to merge.
+
+The particle 1 result assumes a directional trial. A change to the number of admitted outcomes needs separate justification before identifying this trial with the physical wave.

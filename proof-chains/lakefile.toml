@@ -1,0 +1,26 @@
+name = "proof_chains"
+version = "0.1.0"
+defaultTargets = ["ProofChains"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "ProofChains"
+roots = [
+  "ProofChains",
+  "Shared.FrameDomain",
+  "Chains.FrameGravity",
+  "Chains.ParticleExterior",
+  "Claims.CombinedRequest",
+  "Claims.TransportRequest",
+  "Claims.VolumeRequest",
+  "Claims.ParticleRequest",
+  "Claims.ExteriorRequest",
+  "Helpers.ParticleAngular",
+  "Helpers.FrameTransport",
+  "Helpers.FrameVolume",
+  "Checks.Overlap"
+]

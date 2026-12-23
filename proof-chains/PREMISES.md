@@ -1,0 +1,26 @@
+# Model premises
+
+[Proof map](README.md) · [Calculation rules](RULES.md) · [Adding a proof](CONTRIBUTING.md)
+
+To add one, say **“Make this a model premise. [Statement.] Apply it to [scope].”** Look for an existing equivalent and check the deductions below. Record the stable project ID, source, scope and affected steps. Distinguish an explicit assumption from a fact established in Lean.
+
+| ID | Scope and content | Source and use |
+|---|---|---|
+| ROOT.GEOMETRY | Each participant has a 16D state with linked internal returns. | [Geometry](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/616462df67e04b53b227ff9124e43bfa3a653740/docs/lean-proofs/lean/GeometryPremise.lean) and [shared definitions](Shared/FrameDomain.lean) |
+| ROOT.GRANULARITY | Standing-wave survival and the applicable whole-packet restrictions govern the permitted states. | [Standing waves and packets](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#s3). Admission is supplied here. |
+| ROOT.COLLAPSE | A5 sets the timing. One complete admitted configuration is selected. | [Collapse](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/616462df67e04b53b227ff9124e43bfa3a653740/docs/lean-proofs/lean/CollapsePremise.lean) and [C268](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#C268) |
+| PATHS.ALL | The model admits paths in all sixteen directions. | [Path premise](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/616462df67e04b53b227ff9124e43bfa3a653740/docs/lean-proofs/lean/AllPossiblePaths.lean). Check its role in the earlier wave chain. |
+| COLLAPSE.EQUAL_OUTCOMES | In the finite description each distinct permitted elementary outcome has equal chance. A region containing n of N outcomes gets n/N when N is positive. | Author clarification, 23 December 2026. Applies to both preparations in the outcome comparison. |
+| GRAVITY.OUTCOME_COUNT | Extra physical space allows more outcomes to put particle 1 in a region. Evaluate n and N separately in the presence and absence of particle 2. The regional probability increases only if n/N increases. | Author clarification, 23 December 2026. Source branch only. No proportionality constant or force follows. |
+
+**Other inputs.** Check [F0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#F0) as a separate premise for active force responses. Check the stationary clock step and calibrated platform product in [TransportRequest](Claims/TransportRequest.lean) separately from closed-system energy conservation. The volume rule in [CombinedRequest](Claims/CombinedRequest.lean) and trial odds in [ParticleRequest](Claims/ParticleRequest.lean) are supplied inputs. Neither chain derives its law from the two outcome premises.
+
+## Direct consequences
+
+Assign each result the parent's permanent ID followed by `.DC.` and the next unused two-digit number, starting with `01`. Group by parent, list every contributing premise and preserve old IDs. Record the scope, deduction and check. Search for the parent followed by `.DC.` and inspect dependencies under other parents.
+
+### ROOT.COLLAPSE.DC.01
+
+**Granularity removes whole outcomes.** For ROOT.COLLAPSE and ROOT.GRANULARITY, keep the same finite partition of complete joint 16D outcomes in K inside the causal boundary. Preserve relative chances among the survivors. Under [C202](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#C202) let s be their original total probability. For s positive, conserving unit total requires a common multiplier 1/s. Survivors get pᵢ/s and excluded outcomes get zero.
+
+With COLLAPSE.EQUAL_OUTCOMES, retaining M of N outcomes gives s = M/N. Each survivor gets 1/M. At s = 0 no selection is possible. Recompute shares if interference changes relative chances. Energy conservation tests each candidate separately. See [N2b in the collapse source](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/616462df67e04b53b227ff9124e43bfa3a653740/docs/lean-proofs/lean/CollapsePremise.lean). The [common-scale test](Checks/Overlap.lean) keeps the original set fixed.
