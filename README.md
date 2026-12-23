@@ -7,6 +7,9 @@ Proofs checked by computer, one folder for each project. Each folder is a Lean 4
 | Project | Folder | What it holds |
 |---|---|---|
 | General relativity | [general-relativity](general-relativity) | The proofs behind the documents on general relativity and the conservation laws |
+| 16D proof chains | [proof-chains](proof-chains/README.md) | Frame update and overlap, the conditional particle 1 calculation and a separate normalization check |
+
+**Start with the [proof map](proof-chains/README.md).** It links each claim to its Lean theorem, helpers, assumptions and remaining questions. Follow the [contributor guide](proof-chains/CONTRIBUTING.md) to add a proof. Agents start at [AGENTS.md](proof-chains/AGENTS.md).
 
 
 ## The requirements of the proofs
@@ -15,7 +18,7 @@ Every result here is carried by mathematics in the general sense, and so is ever
 
 ## Physics proofs
 
-Each Lean proof has a physics proof: the same derivation, written the way a physicist would write it. The physics proofs are in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), in the same folders, under the same names.
+For the general relativity project, each Lean proof has a physics proof: the same derivation, written the way a physicist would write it. The physics proofs are in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), in the same folders, under the same names.
 
 **A physics proof is NOT load bearing.** The Lean proof carries the result. The physics proof is there so that people and AI assistants can follow the logic and the physics. Where the two differ, the Lean proof leads.
 
@@ -26,11 +29,11 @@ lean-proofs/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation
 physics-proofs/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.md
 ```
 
-Each folder of Lean files has a README that links every file to its physics proofs.
+For the 16D project the [chain index](proof-chains/Chains/README.md) gives the physical interpretation and limits of each theorem.
 
 ## Check it yourself
 
-Every certified theorem rests only on Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no added axiom. GitHub rebuilds a project from a clean machine on every change to it. To rebuild one on your own machine:
+Every certified theorem rests only on Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no added axiom. The existing GitHub workflow covers general relativity. Use the [local build and axiom checks](proof-chains/README.md#verify-the-chains) for the 16D project. To rebuild general relativity locally, run the following commands.
 
 ```sh
 cd general-relativity
