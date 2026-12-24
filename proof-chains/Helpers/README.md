@@ -4,6 +4,7 @@
 
 | Export | Claim | Caller |
 |---|---|---|
+| [RegionalWave.localEnergy](Density.lean) · characterize positive local energy for the external lift | [DensityRequest](../Claims/DensityRequest.lean) | [RegionalWave.regionalAmount](../Chains/Regional.lean) |
 | [Tagged.isolate](Isolate.lean) · normalize the outstanding contribution for one draw | [IsolateRequest](../Claims/IsolateRequest.lean) | [Tagged.position](../Chains/TaggedPosition.lean) |
 | [LocalReadout.recover](Recovery.lean) · prove exactly when complete energy profiles identify the marked position | [RecoveryRequest](../Claims/RecoveryRequest.lean) | [LocalReadout.exchange](../Chains/LocalExchange.lean) |
 | [ClosedSurface.regroup](Regroup.lean) · general finite allocations using A3 N12a_i | [RegroupRequest](../Claims/RegroupRequest.lean) | [ClosedSurface.exchanges](../Chains/ClosedSurface.lean) |
