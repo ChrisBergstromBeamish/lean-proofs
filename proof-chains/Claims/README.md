@@ -4,6 +4,10 @@
 
 | Claim | Inputs | Implementation |
 |---|---|---|
+| [RegroupRequest](RegroupRequest.lean) | General finite allocation of complete signed entries in a joint 16D state | [Regroup](../Helpers/Regroup.lean) |
+| [ExchangeRequest](ExchangeRequest.lean) | General finite histories, per-step balance and a separate endpoint rule for surface readings | [ClosedSurface](../Chains/ClosedSurface.lean) |
+| [DivisionRequest](DivisionRequest.lean) | Arbitrary subdivisions of finite, equally likely joint outcomes after admission | [Division](../Helpers/Division.lean) |
+| [SourceRequest](SourceRequest.lean) | Every finite source subset with its own permitted law and one common control | [SourceInduction](../Chains/SourceInduction.lean) |
 | [TransportRequest](TransportRequest.lean) | Positive clock, clock step, integrable scaled work and calibration | [FrameTransport](../Helpers/FrameTransport.lean) |
 | [VolumeRequest](VolumeRequest.lean) | Joint probability law, measurable projections and absolute continuity in a common σ-finite measure | [FrameVolume](../Helpers/FrameVolume.lean) |
 | [CombinedRequest](CombinedRequest.lean) | Both sets of conditions at the destination amount | [FrameGravity](../Chains/FrameGravity.lean) |
