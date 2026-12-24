@@ -7,7 +7,7 @@ Proofs checked by computer, one folder for each project. Each folder is a Lean 4
 | Project | Folder | What it holds |
 |---|---|---|
 | General relativity | [general-relativity](general-relativity) | The proofs behind the documents on general relativity and the conservation laws |
-| 16D proof chains | [proof-chains](proof-chains/README.md) | Frame update and overlap, the conditional particle 1 calculation and a separate normalization check |
+| 16D proof chains | [proof-chains](proof-chains/README.md) | [General closed-surface conservation for any finite exchange history](proof-chains/Chains/README.md#general-closed-surface-conservation), finite source induction, frame update and a two-packet trial |
 
 **Start with the [proof map](proof-chains/README.md).** It links each claim to its Lean theorem, helpers, assumptions and remaining questions. Follow the [contributor guide](proof-chains/CONTRIBUTING.md) to add a proof. Agents start at [AGENTS.md](proof-chains/AGENTS.md).
 
