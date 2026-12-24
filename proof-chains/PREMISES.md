@@ -13,6 +13,12 @@ To add one, say **“Make this a model premise. [Statement.] Apply it to [scope]
 | COLLAPSE.EQUAL_OUTCOMES | In the finite description each distinct permitted elementary outcome has equal chance. A region containing n of N outcomes gets n/N when N is positive. | Author clarification, 23 December 2026. Applies to both preparations in the outcome comparison. |
 | GRAVITY.OUTCOME_COUNT | Extra physical space allows more outcomes to put particle 1 in a region. Evaluate n and N separately in the presence and absence of particle 2. The regional probability increases only if n/N increases. | Author clarification, 23 December 2026. Source branch only. No proportionality constant or force follows. |
 
+## Local positions from regional accounting
+
+The [tagged position proof](Chains/TaggedPosition.lean) uses A3 N4b to solve for one outstanding entry. N12a(iii) allows allocation of a whole entry to one piece. For this application check that particle 1 has a nonzero contribution at its selected event on each draw and that all remaining contributions and net transfers are independently known on each region. This is a condition on the application. It does not postulate a universal point model for a wave.
+
+Use COLLAPSE.EQUAL_OUTCOMES on the admitted pool and normalize each residual using its own whole-slice amount. A3 N20a supplies dependence on the present arrangement. N20b leaves its detailed content and the map unspecified. See the [energy-only test](Helpers/Recovery.lean) when the entry data are unavailable.
+
 ## General closed-surface result
 
 [ClosedSurface.exchanges](Chains/ClosedSurface.lean) separates two inputs.

@@ -9,3 +9,11 @@ Read the [proof map](README.md), [repository requirements](../REQUIREMENTS.md), 
 5. Report the declaration names, exact scope, checks, independent review, new premises and remaining gaps separately. Respect all pauses. Publish only when authorized. Keep the PR open for review unless asked to merge.
 
 Use [the general exchange proof](Chains/ClosedSurface.lean) for a surface total. For particle 1 use [the general finite source criterion](Chains/SourceInduction.lean) to check isolated addition. The two-packet exterior result assumes a directional trial. A change to the number of admitted outcomes needs separate justification before identifying this trial with the physical wave.
+
+## Before reviewing the local response
+
+Read [the regional argument and its limits](Chains/README.md#recovering-particle-1-from-complete-regional-balances). State what is available on each complete candidate. Keep the joint domain fixed when a query region changes.
+
+- For a nonzero contribution placed at one event with independently supplied other entries and transfers, use [Tagged.position](Chains/TaggedPosition.lean). Normalize within each draw. The amount may vary.
+- For total readings alone, [LocalReadout.recover](Helpers/Recovery.lean) is the exact identification test for all conditional selections. [LocalReadout.exchange](Chains/LocalExchange.lean) tests a change of labels at fixed total readings.
+- Distinguish an error in a Lean implication, a difference in the meaning of a reading, and missing physical evidence for a hypothesis. Cite the exact hypothesis. Check which other entries and transfers can be determined without knowing the sought position.

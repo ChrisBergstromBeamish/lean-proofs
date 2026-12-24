@@ -30,5 +30,13 @@ roots = [
   "Chains.ClosedSurface",
   "Helpers.Division",
   "Helpers.Regroup",
+  "Claims.RecoveryRequest",
+  "Helpers.Recovery",
+  "Claims.LocalExchangeRequest",
+  "Chains.LocalExchange",
+  "Claims.IsolateRequest",
+  "Helpers.Isolate",
+  "Claims.PositionRequest",
+  "Chains.TaggedPosition",
   "Checks.Overlap"
 ]

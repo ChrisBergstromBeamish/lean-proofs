@@ -2,6 +2,8 @@ import Chains.FrameGravity
 import Chains.ParticleExterior
 import Chains.ClosedSurface
 import Chains.SourceInduction
+import Chains.TaggedPosition
+import Chains.LocalExchange
 import Checks.Overlap
 import Lean
 
@@ -21,13 +23,19 @@ example : Division.sourceRequest := Division.sources
 example : ClosedSurface.regroupRequest := ClosedSurface.regroup
 example : ClosedSurface.exchangeRequest := ClosedSurface.exchanges
 
+example : Tagged.isolateRequest := Tagged.isolate
+example : Tagged.positionRequest := Tagged.position
+example : LocalReadout.recoveryRequest := LocalReadout.recover
+example : LocalReadout.exchangeRequest := LocalReadout.exchange
+
 open Lean in
 run_cmd do
   let allowed := [`propext, `Classical.choice, `Quot.sound]
   for name in [``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
                ``Probe.angular, ``Probe.exterior, ``Division.partition, ``Division.sources,
                ``Premise.Conservation.N12a_i, ``ClosedSurface.regroup,
-               ``ClosedSurface.exchanges, ``Overlap.commonFactor_odds,
+               ``ClosedSurface.exchanges, ``Tagged.isolate, ``Tagged.position,
+               ``LocalReadout.recover, ``LocalReadout.exchange, ``Overlap.commonFactor_odds,
                ``Overlap.commonFactor_centre] do
     let axs ← Lean.collectAxioms name
     for ax in axs do
