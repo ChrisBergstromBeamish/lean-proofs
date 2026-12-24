@@ -4,12 +4,15 @@ import Chains.ClosedSurface
 import Chains.SourceInduction
 import Chains.TaggedPosition
 import Chains.LocalExchange
+import Chains.Regional
+import Chains.PacketSupport
 import Checks.Overlap
+import Checks.Prediction
 import Lean
 
 /-!
 Public entry points. Check the reviewed statements and the transitive axioms
-of the main results, helper steps and separate common-scale regression.
+of the main results, helper steps and separate normalization and prediction checks.
 -/
 
 example : CombinedRequest.request := FrameGravity.updatedOverlap
@@ -28,15 +31,20 @@ example : Tagged.positionRequest := Tagged.position
 example : LocalReadout.recoveryRequest := LocalReadout.recover
 example : LocalReadout.exchangeRequest := LocalReadout.exchange
 
+example : RegionalWave.densityRequest := RegionalWave.localEnergy
+example : RegionalWave.regionalRequest := RegionalWave.regionalAmount
+example : PacketPlacement.supportRequest := PacketPlacement.energySupport
+
 open Lean in
 run_cmd do
   let allowed := [`propext, `Classical.choice, `Quot.sound]
-  for name in [``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
+  for name in [``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
+               ``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
                ``Probe.angular, ``Probe.exterior, ``Division.partition, ``Division.sources,
                ``Premise.Conservation.N12a_i, ``ClosedSurface.regroup,
                ``ClosedSurface.exchanges, ``Tagged.isolate, ``Tagged.position,
                ``LocalReadout.recover, ``LocalReadout.exchange, ``Overlap.commonFactor_odds,
-               ``Overlap.commonFactor_centre] do
+               ``Overlap.commonFactor_centre, ``Prediction.untested] do
     let axs ← Lean.collectAxioms name
     for ax in axs do
       unless allowed.contains ax do

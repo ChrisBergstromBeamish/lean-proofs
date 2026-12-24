@@ -1,5 +1,7 @@
 # 16D proof chains
 
+**Bare waves.** [Where the wave contributes energy](Chains/BareWave.md) and [what a future observation could change](Chains/BareWave.md#what-a-future-observation-could-change). The free-wave calculation identifies a class of dark sources. Whether it covers all dark sources is a separate claim. [What can a record alone guarantee?](Checks/Prediction.lean)
+
 **General result.** [Closed-surface conservation](Chains/README.md#general-closed-surface-conservation) holds for every finite history satisfying the energy balances. Participants, signed interaction energies and subdivisions may all change. The statement about the total gravitational reading uses the calibrated rule at the two stationary endpoints.
 
 **Particle 1.** [Recover the local probabilities and centre](Chains/README.md#recovering-particle-1-from-complete-regional-balances) when the independently known regional balances leave one nonzero contribution at particle 1’s event per draw. With only total readings, apply the [exact identification test](Chains/README.md#when-regional-energy-determines-the-local-response).
@@ -8,6 +10,8 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 
 | Question | Claim | Main proof | Helpers |
 |---|---|---|---|
+| Where does a bare free wave contribute positive energy? | [Regional claim](Claims/RegionalRequest.lean) | [RegionalWave.regionalAmount](Chains/Regional.lean) | [Local energy](Helpers/Density.lean) and [density claim](Claims/DensityRequest.lean) |
+| Which modes carry positive energy after coherent projection? | [Spectral claim](Claims/SupportRequest.lean) | [PacketPlacement.energySupport](Chains/PacketSupport.lean) | Integrability and the positive support criterion in Mathlib |
 | **General** · When does complete regional accounting recover the local distribution and centre? | [Position claim](Claims/PositionRequest.lean) | [Tagged.position](Chains/TaggedPosition.lean) | [Isolate](Helpers/Isolate.lean) |
 | **General** · Can all regional energy readings identify a particular participant? | [Exchange test](Claims/LocalExchangeRequest.lean) | [LocalReadout.exchange](Chains/LocalExchange.lean) | [Recovery criterion](Helpers/Recovery.lean) |
 | **General** · Does a closed surface retain its total through arbitrary finite exchanges? | [Exchange claim](Claims/ExchangeRequest.lean) | [ClosedSurface.exchanges](Chains/ClosedSurface.lean) | [Regroup](Helpers/Regroup.lean) |
@@ -26,7 +30,7 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 | [Claims](Claims/README.md) | Independent statements and definitions. |
 | [Shared](Shared/README.md) | Finite domain, joint states and internal returns used across the project. |
 | [Checks](Checks/README.md) | Mathematical regressions kept separate from the physical chains. |
-| [ProofChains.lean](ProofChains.lean) | Checks thirteen statements and audits the axioms of sixteen declarations across the six chains and regression test. |
+| [ProofChains.lean](ProofChains.lean) | Checks sixteen statements and audits the axioms of twenty declarations across the eight chains and two independent checks. |
 | [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml), [lake-manifest.json](lake-manifest.json) | Compiler, build targets and exact dependency revisions. |
 
 ## Verify the chains

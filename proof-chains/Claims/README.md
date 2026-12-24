@@ -4,6 +4,9 @@
 
 | Claim | Inputs | Implementation |
 |---|---|---|
+| [DensityRequest](DensityRequest.lean) | Time, spatial and internal derivatives on one tagged joint state | [Density](../Helpers/Density.lean) |
+| [RegionalRequest](RegionalRequest.lean) | Measurable region, integrable free density and signed energy totals | [Regional](../Chains/Regional.lean) |
+| [SupportRequest](SupportRequest.lean) | Coherent mode projections, nonnegative rates and integrable spectral energy | [PacketSupport](../Chains/PacketSupport.lean) |
 | [IsolateRequest](IsolateRequest.lean) | One outstanding nonzero contribution assigned to a single event | [Isolate](../Helpers/Isolate.lean) |
 | [PositionRequest](PositionRequest.lean) | Regional balances for every joint outcome and a finite set covering the possible locations | [TaggedPosition](../Chains/TaggedPosition.lean) |
 | [RecoveryRequest](RecoveryRequest.lean) | Exact condition for all regional energy data to determine a tagged position law | [Recovery](../Helpers/Recovery.lean) |

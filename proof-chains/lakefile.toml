@@ -38,5 +38,12 @@ roots = [
   "Helpers.Isolate",
   "Claims.PositionRequest",
   "Chains.TaggedPosition",
-  "Checks.Overlap"
+  "Claims.DensityRequest",
+  "Claims.RegionalRequest",
+  "Claims.SupportRequest",
+  "Helpers.Density",
+  "Chains.Regional",
+  "Chains.PacketSupport",
+  "Checks.Overlap",
+  "Checks.Prediction"
 ]
