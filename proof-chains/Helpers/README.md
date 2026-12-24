@@ -4,6 +4,8 @@
 
 | Export | Claim | Caller |
 |---|---|---|
+| [ClosedSurface.regroup](Regroup.lean) · general finite allocations using A3 N12a_i | [RegroupRequest](../Claims/RegroupRequest.lean) | [ClosedSurface.exchanges](../Chains/ClosedSurface.lean) |
+| [Division.partition](Division.lean) · general subdivisions of the same finite outcome law | [DivisionRequest](../Claims/DivisionRequest.lean) | [Division.sources](../Chains/SourceInduction.lean) |
 | [FrameTransport.update](FrameTransport.lean) | [TransportRequest](../Claims/TransportRequest.lean) | [FrameGravity.updatedOverlap](../Chains/FrameGravity.lean) |
 | [FrameVolume.overlap](FrameVolume.lean) | [VolumeRequest](../Claims/VolumeRequest.lean) | [FrameGravity.updatedOverlap](../Chains/FrameGravity.lean) |
 | [Probe.angular](ParticleAngular.lean) | [ParticleRequest](../Claims/ParticleRequest.lean) | [Probe.exterior](../Chains/ParticleExterior.lean) |
