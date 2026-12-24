@@ -1,0 +1,22 @@
+name: Check 16D proof chains
+on:
+  pull_request:
+    paths:
+      - 'proof-chains/**'
+      - '.github/workflows/proof-chains.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: proof-chains
+          build-args: ProofChains
+          use-mathlib-cache: true

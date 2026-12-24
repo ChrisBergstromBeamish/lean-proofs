@@ -13,6 +13,46 @@ To add one, say **“Make this a model premise. [Statement.] Apply it to [scope]
 | COLLAPSE.EQUAL_OUTCOMES | In the finite description each distinct permitted elementary outcome has equal chance. A region containing n of N outcomes gets n/N when N is positive. | Author clarification, 23 December 2026. Applies to both preparations in the outcome comparison. |
 | GRAVITY.OUTCOME_COUNT | Extra physical space allows more outcomes to put particle 1 in a region. Evaluate n and N separately in the presence and absence of particle 2. The regional probability increases only if n/N increases. | Author clarification, 23 December 2026. Source branch only. No proportionality constant or force follows. |
 
+## Our Geometry
+
+[Statements](Claims/FoundationsRequest.lean) · [Implications](Chains/Foundations.lean) · [Axiom and type checks](ProofChains.lean)
+
+Use one observer K, a bounded region inside K’s causal boundary and the [joint 16D domain](Shared/FrameDomain.lean). Boundedness alone does not locate the boundary. The [numerical constraints](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html) apply throughout. Each implication below is reusable separately.
+
+### OG.1 · Geometry
+
+**ROOT.GEOMETRY.** Each event in M₃,₁ carries the product of charge U(1), spin SU(2) and color SU(3), with the two linked returns identifying equivalent points. Supply local charts compatible with both returns. [GeometryPremise](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/d8b91a288de941295e67e54445cbde57320f2744/docs/lean-proofs/lean/GeometryPremise.lean) proves N9d_card and states Statement_N6a as a proposition.
+
+**ROOT.GEOMETRY.DC.01.** For traceless skew-Hermitian generators take n−1 independent imaginary diagonal entries and two real numbers per upper entry. `dimensions` counts these slots. It gives 3 and 8, then 12 with the circle and 16 with the event. It does not construct the chart or select a physical geometry.
+
+### OG.2 · Conjugate partner
+
+**MODE.CONJUGATE.** Use a [free internal pair](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html#energy-bound) on the quotient. Identify reflected circulation with the partner in this model. Charge requires a common calibration q = κL (C053, κ = k e/(3ℏ) for integer winding calibration k). Neutral particles require other labels.
+
+**MODE.CONJUGATE.DC.01.** `conjugate` proves reflection is an involution preserving the given energy and reversing circulation and its calibrated charge. Multiplication by i preserves circulation. No extra dimension follows.
+
+### OG.3 · Conservation
+
+**A3.1–5.** Count each signed energy entry once in K. At rest E in K equals f times local E. The whole gravitational reading satisfies f m / γ = 𝓜 in common units by a separate premise. Forces depend on the current arrangement and sum to zero for a closed system. [F0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#F0) specifies zero delay. Charge and signed baryon number balance through collapse. For the [complete account](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html#s4) also impose momentum and total angular momentum, spin plus orbital. Check each candidate, even at zero weight, at every matched time including apparatus and transfers.
+
+**A3.DC.01.** `reading` solves the conversion. `balance` isolates a missing entry for all five totals and compares branches with the same outflow. `impulse` sums momentum updates with zero net impulse. Torque needs a separate test. [ClosedSurface.exchanges](Chains/ClosedSurface.lean) composes successive energy balances. See [FrameTransport.update](Helpers/FrameTransport.lean) for stationary transport conditions. Balance alone supplies neither interaction energy nor an individual path.
+
+### OG.4 · All paths
+
+**PATHS.ALL.** Include every permitted history to a complete endpoint. The [controlled slit data](https://doi.org/10.1088/1367-2630/15/3/033018), figures 2–3, show an interference pattern built from individual arrivals. Every path and its amplitude are model inputs.
+
+**PATHS.ALL.DC.01.** [D01.LC1_1.all_paths](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/d8b91a288de941295e67e54445cbde57320f2744/docs/all-possible-paths/lean/D01_LC1_1_PathAmplitudes.lean) expands finite propagation. `paths` derives the cross term for disjoint route families leading to the same record, applying physical weight once. Include recoil and apparatus. Add weights across orthogonal records and normalize with a positive total.
+
+### OG.5 · Standing and survival
+
+**RETURN.COHERENT.** For a scalar charge harmonic with spin and color constant the linked returns require 3 ∣ n. Use the free dispersion with wave speed C, circumference L and frequency C/λ. C007 supplies one example of direction exchange with equal action, common nonzero frequency, phase one and no leakage. Let one return swap the opposite directions. Average the two contributions coherently with equal weights.
+
+**RETURN.COHERENT.DC.01.** `harmonic` finds the smallest positive index 3 and gives 3C/L. `survival` selects the symmetric part under the supplied swap, `exchange` checks limits of that selection, and `nodes` proves the fixed node at π/6 and a nonzero antinode at phase zero. A pure travelling pair can close under the identity return, as the [travelling counterexample](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/d8b91a288de941295e67e54445cbde57320f2744/docs/all-possible-paths/lean/D01_LC1_5_StandingSurvival.lean) demonstrates. The selected pair has no claim to one definite charge. No spontaneous reversal, free particle or multi-space spectrum is inferred.
+
+### Scope of checks
+
+CALC-01–04 and 13 set the domain and common units. CALC-05 applies to modes, 06–07 to prior packet and action checks, 08 to each candidate, 09–11 to admission, normalization and one complete draw. CALC-12 applies to active forces and 14 to frame changes. No new force or frame change is computed here.
+
 ## Bare-wave energy
 
 The [regional calculation](Chains/BareWave.md) uses the existing free quadratic dynamics D1 in the static T03 product geometry. Under A3.1 each energy entry counts once, A3.2 converts it to common units and A3.3 assigns the complete amount to the gravity law. The gravity identification is a model premise separate from conservation of the total. The stationary box interpretation requires regional placement and the box law in their own domain.

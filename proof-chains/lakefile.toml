@@ -12,6 +12,8 @@ name = "ProofChains"
 roots = [
   "ProofChains",
   "Shared.FrameDomain",
+  "Claims.FoundationsRequest",
+  "Chains.Foundations",
   "Chains.FrameGravity",
   "Chains.ParticleExterior",
   "Claims.CombinedRequest",

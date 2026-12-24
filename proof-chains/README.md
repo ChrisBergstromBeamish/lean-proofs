@@ -1,5 +1,7 @@
 # 16D proof chains
 
+**Start with Our Geometry.** [Five premises and their limits](PREMISES.md#our-geometry) · [Independent statements](Claims/FoundationsRequest.lean) · [Ten implications](Chains/Foundations.lean). Import `Chains.Foundations` to reuse them. The build checks their types and transitive axioms.
+
 **Bare waves.** [Where the wave contributes energy](Chains/BareWave.md) and [what a future observation could change](Chains/BareWave.md#what-a-future-observation-could-change). The free-wave calculation identifies a class of dark sources. Whether it covers all dark sources is a separate claim. [What can a record alone guarantee?](Checks/Prediction.lean)
 
 **General result.** [Closed-surface conservation](Chains/README.md#general-closed-surface-conservation) holds for every finite history satisfying the energy balances. Participants, signed interaction energies and subdivisions may all change. The statement about the total gravitational reading uses the calibrated rule at the two stationary endpoints.
