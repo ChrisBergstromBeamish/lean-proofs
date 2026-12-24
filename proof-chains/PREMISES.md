@@ -13,6 +13,12 @@ To add one, say **“Make this a model premise. [Statement.] Apply it to [scope]
 | COLLAPSE.EQUAL_OUTCOMES | In the finite description each distinct permitted elementary outcome has equal chance. A region containing n of N outcomes gets n/N when N is positive. | Author clarification, 23 December 2026. Applies to both preparations in the outcome comparison. |
 | GRAVITY.OUTCOME_COUNT | Extra physical space allows more outcomes to put particle 1 in a region. Evaluate n and N separately in the presence and absence of particle 2. The regional probability increases only if n/N increases. | Author clarification, 23 December 2026. Source branch only. No proportionality constant or force follows. |
 
+## Bare-wave energy
+
+The [regional calculation](Chains/BareWave.md) uses the existing free quadratic dynamics D1 in the static T03 product geometry. Under A3.1 each energy entry counts once, A3.2 converts it to common units and A3.3 assigns the complete amount to the gravity law. The gravity identification is a model premise separate from conservation of the total. The stationary box interpretation requires regional placement and the box law in their own domain.
+
+Here a bare wave has only an external spacetime profile and affects collapse only through curvature. This is a scope definition for this result. Empty attached matter alone is a broader test. See [what follows from this choice](Chains/BareWave.md#what-a-future-observation-could-change).
+
 ## Local positions from regional accounting
 
 The [tagged position proof](Chains/TaggedPosition.lean) uses A3 N4b to solve for one outstanding entry. N12a(iii) allows allocation of a whole entry to one piece. For this application check that particle 1 has a nonzero contribution at its selected event on each draw and that all remaining contributions and net transfers are independently known on each region. This is a condition on the application. It does not postulate a universal point model for a wave.
