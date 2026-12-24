@@ -22,5 +22,13 @@ roots = [
   "Helpers.ParticleAngular",
   "Helpers.FrameTransport",
   "Helpers.FrameVolume",
+  "Claims.DivisionRequest",
+  "Claims.SourceRequest",
+  "Claims.RegroupRequest",
+  "Claims.ExchangeRequest",
+  "Chains.SourceInduction",
+  "Chains.ClosedSurface",
+  "Helpers.Division",
+  "Helpers.Regroup",
   "Checks.Overlap"
 ]

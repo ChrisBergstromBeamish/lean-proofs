@@ -8,4 +8,4 @@ Read the [proof map](README.md), [repository requirements](../REQUIREMENTS.md), 
 4. Put the public theorem in Chains and its supporting results in Helpers. Link each new file from the map or a folder index. Register modules, types and axiom checks. Build from this folder with `lake build ProofChains`.
 5. Report the declaration names, exact scope, checks, independent review, new premises and remaining gaps separately. Respect all pauses. Publish only when authorized. Keep the PR open for review unless asked to merge.
 
-The particle 1 result assumes a directional trial. A change to the number of admitted outcomes needs separate justification before identifying this trial with the physical wave.
+Use [the general exchange proof](Chains/ClosedSurface.lean) for a surface total. For particle 1 use [the general finite source criterion](Chains/SourceInduction.lean) to check isolated addition. The two-packet exterior result assumes a directional trial. A change to the number of admitted outcomes needs separate justification before identifying this trial with the physical wave.

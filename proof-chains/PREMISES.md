@@ -13,7 +13,16 @@ To add one, say **“Make this a model premise. [Statement.] Apply it to [scope]
 | COLLAPSE.EQUAL_OUTCOMES | In the finite description each distinct permitted elementary outcome has equal chance. A region containing n of N outcomes gets n/N when N is positive. | Author clarification, 23 December 2026. Applies to both preparations in the outcome comparison. |
 | GRAVITY.OUTCOME_COUNT | Extra physical space allows more outcomes to put particle 1 in a region. Evaluate n and N separately in the presence and absence of particle 2. The regional probability increases only if n/N increases. | Author clarification, 23 December 2026. Source branch only. No proportionality constant or force follows. |
 
-**Other inputs.** Check [F0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#F0) as a separate premise for active force responses. Check the stationary clock step and calibrated platform product in [TransportRequest](Claims/TransportRequest.lean) separately from closed-system energy conservation. The volume rule in [CombinedRequest](Claims/CombinedRequest.lean) and trial odds in [ParticleRequest](Claims/ParticleRequest.lean) are supplied inputs. Neither chain derives its law from the two outcome premises.
+## General closed-surface result
+
+[ClosedSurface.exchanges](Chains/ClosedSurface.lean) separates two inputs.
+
+- **A3.1** requires complete energy conservation for a closed system. In the regional balance an outward transfer has positive sign. Include each interaction once even when it is shared. The physical placement of energy inside the surface is supplied.
+- **A3.3 as used in OBL-CF2 §4.2(c)** identifies the converted gravitational reading of the stationary surface with its enclosed amount in K. The first conclusion in [the claim](Claims/ExchangeRequest.lean) does not use this identification. The endpoint comparison uses it twice.
+
+The [proof guide](Chains/README.md#general-closed-surface-conservation) gives the induction and its limits. No law for a pointwise response is inferred from the total.
+
+**Other inputs.** Check [F0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#F0) as a separate premise for active force responses. Check the stationary clock step and calibrated platform product in [TransportRequest](Claims/TransportRequest.lean) separately from closed-system energy conservation. The volume rule in [CombinedRequest](Claims/CombinedRequest.lean) and trial odds in [ParticleRequest](Claims/ParticleRequest.lean) are supplied inputs. The two outcome premises alone do not supply either law.
 
 ## Direct consequences
 
