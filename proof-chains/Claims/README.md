@@ -4,6 +4,10 @@
 
 | Claim | Inputs | Implementation |
 |---|---|---|
+| [IsolateRequest](IsolateRequest.lean) | One outstanding nonzero contribution assigned to a single event | [Isolate](../Helpers/Isolate.lean) |
+| [PositionRequest](PositionRequest.lean) | Regional balances for every joint outcome and a finite set covering the possible locations | [TaggedPosition](../Chains/TaggedPosition.lean) |
+| [RecoveryRequest](RecoveryRequest.lean) | Exact condition for all regional energy data to determine a tagged position law | [Recovery](../Helpers/Recovery.lean) |
+| [LocalExchangeRequest](LocalExchangeRequest.lean) | Exchange any two tagged locations with a common remainder | [LocalExchange](../Chains/LocalExchange.lean) |
 | [RegroupRequest](RegroupRequest.lean) | General finite allocation of complete signed entries in a joint 16D state | [Regroup](../Helpers/Regroup.lean) |
 | [ExchangeRequest](ExchangeRequest.lean) | General finite histories, per-step balance and a separate endpoint rule for surface readings | [ClosedSurface](../Chains/ClosedSurface.lean) |
 | [DivisionRequest](DivisionRequest.lean) | Arbitrary subdivisions of finite, equally likely joint outcomes after admission | [Division](../Helpers/Division.lean) |
