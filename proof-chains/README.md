@@ -1,6 +1,6 @@
 # 16D proof chains
 
-**Start with Our Geometry.** [Five premises and their limits](PREMISES.md#our-geometry) · [Independent statements](Claims/FoundationsRequest.lean) · [Ten implications](Chains/Foundations.lean). Import `Chains.Foundations` to reuse them. The build checks their types and transitive axioms.
+**Start with Our Geometry.** [Five foundations and their limits](PREMISES.md#our-geometry) · [Independent statements](Claims/FoundationsRequest.lean) · [Eleven implications](Chains/Foundations.lean). Import `Chains.Foundations` to reuse them. The build checks their types and transitive axioms.
 
 **Bare waves.** [Where the wave contributes energy](Chains/BareWave.md) and [what a future observation could change](Chains/BareWave.md#what-a-future-observation-could-change). The free-wave calculation identifies a class of dark sources. Whether it covers all dark sources is a separate claim. [What can a record alone guarantee?](Checks/Prediction.lean)
 

@@ -46,6 +46,7 @@ example : Foundations.harmonicRequest := Foundations.harmonic
 example : Foundations.survivalRequest := Foundations.survival
 example : Foundations.nodesRequest := Foundations.nodes
 example : Foundations.exchangeRequest := Foundations.exchange
+example : Foundations.reversalRequest := Foundations.reversal
 
 open Lean in
 run_cmd do
@@ -53,7 +54,7 @@ run_cmd do
   for name in [``Foundations.dimensions, ``Foundations.conjugate, ``Foundations.balance,
                ``Foundations.reading, ``Foundations.impulse, ``Foundations.paths,
                ``Foundations.harmonic, ``Foundations.survival, ``Foundations.nodes,
-               ``Foundations.exchange,
+               ``Foundations.exchange, ``Foundations.reversal,
                ``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
                ``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
                ``Probe.angular, ``Probe.exterior, ``Division.partition, ``Division.sources,

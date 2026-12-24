@@ -79,4 +79,17 @@ theorem nodes : delta% nodesRequest := by
 theorem exchange : delta% exchangeRequest := by
   norm_num [swap, paired, Prod.ext_iff]
 
+theorem reversal : delta% reversalRequest := by
+  intro ι τ D S n incoming direction weight visits canSelect rule s hv hdir hw hsum
+  obtain ⟨fixed, _, cancel, _⟩ := survival (visits s)
+  constructor
+  · exact rule s hv hdir hw fixed (fun h => hsum (cancel.mp h))
+  · intro same
+    apply hv
+    funext j
+    have hj := congrFun (hdir.symm.trans same) j
+    change -(incoming j) = incoming j at hj
+    change incoming j = 0
+    linarith
+
 end Foundations
