@@ -1,0 +1,222 @@
+{
+  "entry": "DarkMatter.candidate",
+  "revision": "8891e45899a16efd6be64a9d021f2f3187538477",
+  "published": true,
+  "sources": {
+    "Chains/DarkMatter.lean": "56a230c60ff75712758646b9567e1239842bd15dbfa894106046c2c5144f0d9f",
+    "Chains/Receiver.lean": "6b9bf9c738878dca146ef362989451fcd7fec8fe5536dad4bbf96bb4e27b9b7c",
+    "Chains/Regional.lean": "ce82bc9ff4bd2328d457eac65e06ae7a39f620f599518ad1d5eed2a691fc55b8",
+    "Claims/DensityRequest.lean": "beb0a2ef33dee4880c07933b3426b3bae88cf4c1352dc82b7c67d9b12b19fc99",
+    "Claims/RegionalRequest.lean": "04fcdc624adf5e1640ea3f354418a9d74f25e8ca948a534450d30b086c71cf24",
+    "Helpers/Density.lean": "1917b56e05753bb7c6080fbdfbfa08e11179e3318e493c4f95f0b213783dba45",
+    "PREMISES.md": "14f39a2c354d9b17d40a9f3d3492e7deec022d4632a744ee4fd2c7a46318a9f8",
+    "ProofChains.lean": "357503ede42620b2fc44e12f1c01033efa72a1bf4c9c6bc1636e1c1b21144978",
+    "Shared/FrameDomain.lean": "279140d31cfca98c0337fd869955af1d21af0037e27482f3eee15bfb448188de",
+    "lake-manifest.json": "fe2ce1660398afcdf9bdcc9e50da2f98932e981c27231987af942ad9ac114419",
+    "lakefile.toml": "f3c809096eaebe1d06638dc546e957b8273d46a48a79845ebfea0b883a822a46",
+    "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
+  },
+  "functions": [
+    {
+      "name": "DarkMatter.candidate",
+      "deps": [
+        "RegionalWave.regionalAmount",
+        "DarkMatter.noObservation"
+      ],
+      "premise": "Use the same isolated profile q on both sides. Supply its rate and spatial derivatives, a positive clock and speed, a measurable window and an integrable free density.",
+      "inputs": "Catalogue, observer’s allowed states and measure, slot, C, f, derivative maps, region R and profile q.",
+      "pseudocode": "Use regionalAmount with the twelve internal derivatives and both auxiliary energy entries set to zero. Forward, keep membership in A and read off positive weight. Backward, combine positive weight with noObservation.",
+      "output": "q ∈ A ∖ B if and only if its nonzero rate or slope occupies positive physical weight inside R.",
+      "source": "Chains/DarkMatter.lean"
+    },
+    {
+      "name": "RegionalWave.localEnergy",
+      "deps": [],
+      "premise": "Use the free static law D1/T03 at one allowed state with C and f positive and all twelve internal derivatives zero.",
+      "inputs": "One tagged slot of the joint state, speed, clock, time rate and spatial and internal derivatives.",
+      "pseudocode": "Drop the internal zeros. Both remaining terms are nonnegative squares with positive factors. A nonzero rate or any nonzero slope makes one term positive.",
+      "output": "Density is nonnegative. It is positive exactly where the rate or at least one physical spatial slope is nonzero.",
+      "source": "Helpers/Density.lean"
+    },
+    {
+      "name": "RegionalWave.regionalAmount",
+      "deps": [
+        "RegionalWave.localEnergy"
+      ],
+      "premise": "Use the local hypotheses at every allowed state. The regional window W is measurable and the density is integrable on W.",
+      "inputs": "Joint physical measure μ, slot, C, f, derivatives, region R and signed energies B₀ and B₁ of the other entries.",
+      "pseudocode": "Use localEnergy to identify the support. Integrate on W, apply the positive integral criterion and divide by C². Cancel the same denominator in the total before and after.",
+      "output": "E/C² ≥ 0. It is positive exactly when the support in W has positive measure. Also (B₁ + E)/C² = B₀/C² exactly when B₁ − B₀ = −E. These energy labels are unrelated to set B.",
+      "source": "Chains/Regional.lean"
+    },
+    {
+      "name": "DM.source_required",
+      "deps": [
+        "DM.Trial.needs_internal",
+        "DM.project_ne_requires_variation"
+      ],
+      "premise": "The catalogue allows a direct observation and the source has no incident carrier.",
+      "inputs": "A catalogue, a source and evidence of a supported report in an allowed trial.",
+      "pseudocode": "Take the active route. With no incident carrier the first route reads a balanced projection, so its nonzero input requires internal variation. The second route already supplies temporary interference.",
+      "output": "At some event two internal readings differ, or the interference is confined to a bounded time interval and is nonzero somewhere. These alternatives give a necessary condition for observation.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DarkMatter.noObservation",
+      "deps": [
+        "DM.source_required"
+      ],
+      "premise": "The isolated source has no occupied internal component, second component or incident carrier.",
+      "inputs": "One catalogue and a profile q on spacetime.",
+      "pseudocode": "Assume a direct report and apply source_required. Equal internal readings contradict the first possibility. The zero second component makes the cross term vanish, contradicting the second.",
+      "output": "q ∉ B for this catalogue.",
+      "source": "Chains/DarkMatter.lean"
+    },
+    {
+      "name": "DM.Trial.needs_internal",
+      "deps": [
+        "DM.Trial.supported_iff",
+        "DM.Trial.activeA",
+        "DM.Route.a_required",
+        "DM.Trial.activeB",
+        "DM.Route.b_required"
+      ],
+      "premise": "A report for this outcome has positive odds.",
+      "inputs": "A trial, a source, an outcome and proof of support.",
+      "pseudocode": "Split the support test by route type. Choose a nonzero term in the corresponding sum and extract the factors it requires.",
+      "output": "The recorded label changes. Some permitted route has a nonzero link and receiver projection, with either nonzero input or nonzero temporary interference at the source event.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Trial.supported_iff",
+      "deps": [
+        "DM.odds_pos_iff",
+        "DM.Trial.carried_sum"
+      ],
+      "premise": "A report requires a ready receiver, a carried outcome and a changed label.",
+      "inputs": "A trial, a source and one outcome.",
+      "pseudocode": "Replace positive odds by admission and a nonzero total amplitude. Split the total into the two route sums. Check both directions using the condition that the sums do not cancel.",
+      "output": "A report has positive odds exactly when it passes the gate, at least one route sum is nonzero and the two sums do not cancel.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Trial.carried_sum",
+      "deps": [],
+      "premise": "The outcome is marked as carried.",
+      "inputs": "A trial, a source and a carried outcome.",
+      "pseudocode": "Use the carried branch of the amplitude definition. Distribute the finite sum over addition.",
+      "output": "The total amplitude equals the sum of the input and temporary interference contributions.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.odds_pos_iff",
+      "deps": [
+        "DM.weight_pos_iff",
+        "DM.weight_nonneg",
+        "DM.normalizer_pos"
+      ],
+      "premise": "Odds are the outcome weight divided by the sum of all weights. At zero total Lean assigns zero to this quotient.",
+      "inputs": "Outcome gates, route amplitudes and an outcome index.",
+      "pseudocode": "Positive odds exclude zero weight. Conversely, an admitted nonzero amplitude gives a positive numerator and a positive denominator.",
+      "output": "Odds are positive exactly when the outcome passes its gate and its summed amplitude is nonzero.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.weight_pos_iff",
+      "deps": [],
+      "premise": "An admitted outcome has weight equal to the squared norm of its summed amplitude. A rejected one has zero weight.",
+      "inputs": "Outcome gates, route amplitudes and an outcome index.",
+      "pseudocode": "Split on the gate. In the admitted case test when the squared norm is positive.",
+      "output": "Positive weight is equivalent to passing the gate with nonzero summed amplitude.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.weight_nonneg",
+      "deps": [],
+      "premise": "The gate selects either a squared norm or zero.",
+      "inputs": "Outcome gates, route amplitudes and an outcome index.",
+      "pseudocode": "Check each branch. A real square is nonnegative and the other branch is zero.",
+      "output": "Every outcome weight is nonnegative.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.normalizer_pos",
+      "deps": [
+        "DM.normalizer_pos_iff"
+      ],
+      "premise": "The specified outcome passes its gate and has nonzero summed amplitude.",
+      "inputs": "Outcome gates, route amplitudes and the specified outcome.",
+      "pseudocode": "Use this outcome as the witness in the test for a positive sum of weights.",
+      "output": "The denominator for the odds is positive.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.normalizer_pos_iff",
+      "deps": [
+        "DM.weight_nonneg",
+        "DM.weight_pos_iff"
+      ],
+      "premise": "The denominator sums the weights of a finite set of outcomes.",
+      "inputs": "Outcome gates and all route amplitudes.",
+      "pseudocode": "Use nonnegativity to reduce a positive sum to one positive term. Apply the test for positive weight.",
+      "output": "The denominator is positive exactly when some outcome passes its gate with nonzero summed amplitude.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Trial.activeA",
+      "deps": [],
+      "premise": "The input route test succeeds, including its nonzero sum condition.",
+      "inputs": "A trial, a source and an outcome passing the input route test.",
+      "pseudocode": "If every input term vanished, their finite sum would be zero.",
+      "output": "At least one input route has nonzero amplitude.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Route.a_required",
+      "deps": [],
+      "premise": "The input route has nonzero amplitude.",
+      "inputs": "A route, a source, a receiver mode and a receiver event.",
+      "pseudocode": "An unpermitted route returns zero. For a permitted route, a nonzero product requires every factor to be nonzero.",
+      "output": "The route has permission, a nonzero link, a nonzero receiver projection and a nonzero input.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Trial.activeB",
+      "deps": [],
+      "premise": "The temporary interference route test succeeds, including its nonzero sum condition.",
+      "inputs": "A trial, a source and an outcome passing the temporary interference route test.",
+      "pseudocode": "If every interference term vanished, their finite sum would be zero.",
+      "output": "At least one temporary interference route has nonzero amplitude.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.Route.b_required",
+      "deps": [],
+      "premise": "The temporary interference route has nonzero amplitude.",
+      "inputs": "A route, a source, a receiver mode and a receiver event.",
+      "pseudocode": "The route returns zero unless permitted and the interference is temporary. In the remaining case extract the nonzero factors of its product.",
+      "output": "The route has permission, a nonzero link and a nonzero receiver projection. The temporary interference is nonzero at the source event.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.project_ne_requires_variation",
+      "deps": [
+        "DM.project_lifted"
+      ],
+      "premise": "The analyser is balanced and the projection is nonzero at the chosen event.",
+      "inputs": "An internal sampling grid, an analyser profile, a wave and a spacetime event.",
+      "pseudocode": "Assume all internal readings agree there. Replace each sample by the value at one fixed internal point. The uniform projection vanishes, contradicting the nonzero projection.",
+      "output": "Two internal points give different wave values at the same event.",
+      "source": "Chains/Receiver.lean"
+    },
+    {
+      "name": "DM.project_lifted",
+      "deps": [],
+      "premise": "The weighted sum of the conjugated analyser samples is zero.",
+      "inputs": "An internal sampling grid, a balanced analyser profile, a spacetime wave and an event.",
+      "pseudocode": "Factor the common wave value out of the weighted sum. The remaining sum vanishes by balance.",
+      "output": "The projection of an internally uniform wave onto this analyser is zero.",
+      "source": "Chains/Receiver.lean"
+    }
+  ]
+}
