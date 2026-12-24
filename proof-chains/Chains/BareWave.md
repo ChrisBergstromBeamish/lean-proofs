@@ -1,8 +1,34 @@
-# Bare waves and the limits of the prediction
+# A dark matter candidate
 
-**A bare wave that varies in space or time contributes to the gravitational amount under the model’s free-wave law.** This gives one class of dark sources. It leaves open whether that class accounts for every dark source.
+An isolated wave in $M^{3,1}$ belongs to **A ∖ B** precisely when its motion or slope has positive physical weight in the chosen region. This statement uses the free static law and the specified catalogue of receivers.
 
-Here **bare** means a wave only in $M^{3,1}$ whose influence on collapse is limited to curvature. At fixed gravity it has no direct signal by definition. An empty internal matter state alone is a weaker condition. See the [light example and empty-state test](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c089--empty-internal-state-and-detection).
+- **A · Everything that contributes to gravity.** The model counts the wave’s own energy divided by $C^2$ toward gravity.
+- **B · Everything that can be observed.** Observation here means a possible direct record of the source with gravity held fixed.
+
+```mermaid
+flowchart TD
+ Q["One isolated profile q"] --> A["A · Everything that contributes to gravity."]
+ Q --> B["B · Everything that can be observed."]
+ A --> L["A₁ · Positive local energy"]
+ L -->|positive physical weight| R["A₂ · Positive E/C² in the region"]
+ B --> S["B₁ · Necessary routes for a record"]
+ S -->|neither route available| N["B₂ · No direct record"]
+ R -->|in A| D["q ∈ A ∖ B"]
+ N -->|outside B| D
+```
+
+## The Lean proof chain
+
+[DarkMatter.candidate](DarkMatter.lean#L46) takes a single spacetime profile q. The caller supplies its rate and physical slopes. The isolated source is uniform in charge, spin and color. It has no second component or incident carrier.
+
+| Set | First check | Second check |
+| --- | --- | --- |
+| A · Everything that contributes to gravity. | [A₁ · Local energy](../Helpers/Density.lean#L16) is positive where q changes in time or slopes in space. | [A₂ · Regional energy](Regional.lean#L19) is positive exactly when that part of the region has positive physical weight. |
+| B · Everything that can be observed. | [B₁ · A direct record](Receiver.lean#L354) without an incident carrier requires an internal difference or nonzero temporary interference. | [B₂ · Neither survives](DarkMatter.lean#L36) because every internal reading agrees and the second component is zero. |
+
+This proves exclusion from B within the catalogue. Applying it to every physical observation requires the catalogue to cover every relevant interaction. The stronger [curvature-only definition](../PREMISES.md#bare-wave-energy) gives silence by assumption. The catalogue argument instead tests the two specified routes. An empty internal matter state by itself leaves other possibilities open. See [the light example](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c089--empty-internal-state-and-detection).
+
+See the [matching derivation](../../derivations/dark-matter/README.md) for the exact Lean statements, inputs, premises, pseudocode, results and helper links.
 
 ## Where the energy goes
 
@@ -56,13 +82,13 @@ No common lower bound on frequency is required. This independent check does not 
 
 Two distinct questions are often conflated.
 
-**Does this explain every dark source?** Write $B$ for the admitted, varying bare waves above, $G$ for sources contributing to the gravitational amount, and $O$ for sources directly distinguishable at fixed gravity. Define $D=G\setminus O$. The calculation with A3 gives $B\subseteq G$. The curvature-only definition gives $B\cap O=\varnothing$. Hence
+**Does this explain every dark source?** Let $S$ be the admitted isolated profiles passing the positive-weight test. For the named observation and gravity rules, the theorem gives membership in $A\setminus B$ for every such profile. The broader physical identification depends on those rules. Write $D=A\setminus B$. Then
 
 $$
-B\subseteq D.
+S\subseteq D.
 $$
 
-For any set $U$ disjoint from $B$, both $D=B$ and $D=B\cup U$ satisfy this inclusion. If $U$ is nonempty, only the first gives equality. Thus the inclusion alone cannot establish that all dark sources are bare waves. This is a logical counterexample to the converse. It supplies no evidence for another physical source. To claim that an alternative fits actual observations, one must check those observations.
+For any set $U$ disjoint from $S$, both $D=S$ and $D=S\cup U$ satisfy this inclusion. If $U$ is nonempty, only the first gives equality. Thus the inclusion alone cannot establish that all dark sources are bare waves. This is a logical counterexample to the converse. It supplies no evidence for another physical source. To claim that an alternative fits actual observations, one must check those observations.
 
 **Can the observations so far guarantee all future predictions?** Let $H$ be a stated class of possible histories, $E$ the observed record and $H_E$ the nonempty set of histories in $H$ compatible with $E$. Let $P(h)$ mean that the next specified test agrees with the prediction, using a criterion fixed before the test. Then
 
@@ -85,7 +111,7 @@ A theory can rule out the second extension by its assumptions. Its prediction ma
 
 ## Scope and checks
 
-Lean checks the sign, support and compensation results for supplied inputs, and independently checks the unrestricted prediction theorem. The gravitational interpretation, the definition of bare waves and the set inclusion argument are stated separately. The result gives neither a time-dependent curvature law nor an estimate of the abundance of these waves.
+Lean checks sign, support, compensation and the A ∖ B membership test for the supplied inputs. The unrestricted prediction theorem is independent. The gravitational interpretation and completeness of the receiver catalogue remain physical assumptions. The result gives neither a time-dependent curvature law nor an estimate of the abundance of these waves.
 
 - **CALC-01–04, 13** apply to the common bounded slice, linked geometry, physical measure and reference units. The caller supplies physical derivative data and the measure. No additional frame change occurs.
 - **CALC-05–06, 08–09, 11** govern standing modes, coherent assembly, energy, admission and joint selection. See C029, C090, C097, C263, C265 and C268–270 in the [constraint review](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html). The proofs do not generate a physical preparation or a selection rule.

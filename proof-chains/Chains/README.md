@@ -4,6 +4,13 @@
 
 ## Bare waves and energy placement
 
+[DarkMatter.candidate](DarkMatter.lean#L46) tests the same isolated profile against two sets.
+
+- **A · Everything that contributes to gravity.**
+- **B · Everything that can be observed.**
+
+Observation means a possible direct record at fixed gravity. Follow the [four checks](BareWave.md) or the [derivation by declaration](../../derivations/dark-matter/README.md).
+
 [RegionalWave.regionalAmount](Regional.lean) identifies exactly where the static free-wave form contributes positive energy and when other signed changes compensate it. [PacketPlacement.energySupport](PacketSupport.lean) checks spectral support independently. Read [the derivation and limits of prediction](BareWave.md) for the source interpretation, scope and logical argument.
 
 ## Recovering particle 1 from complete regional balances

@@ -45,6 +45,8 @@ roots = [
   "Claims.SupportRequest",
   "Helpers.Density",
   "Chains.Regional",
+  "Chains.Receiver",
+  "Chains.DarkMatter",
   "Chains.PacketSupport",
   "Checks.Overlap",
   "Checks.Prediction"
