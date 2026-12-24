@@ -134,4 +134,30 @@ def exchangeRequest : Prop :=
   swap ((1 : ℂ), 0) ≠ (1, 0) ∧
   paired ((1 : ℂ), -1) = 0 ∧ paired ((1 : ℂ), 1) = (1, 1)
 
+/-- ROOT.COLLAPSE.REVERSAL (A5), supplied by the model. In this two-mode
+case the candidate has already passed the other joint tests, including
+conservation, compatibility and granularity. The vectors record directions
+in K on the directions being tested (one axis through all 16),
+separately from the internal amplitudes. A possible complete choice
+need not be the configuration actually drawn. -/
+def CollapseReversal {Ω : Type} {n : ℕ} (incoming : Fin n → ℝ)
+    (direction : Ω → Fin n → ℝ) (weight : Ω → ℝ)
+    (pattern : Ω → ℂ × ℂ) (canSelect : Ω → Prop) : Prop :=
+  ∀ s, incoming ≠ 0 → direction s = -incoming → 0 < weight s →
+    swap (pattern s) = pattern s → pattern s ≠ 0 → canSelect s
+
+/-- Apply the collapse premise to a proposed reversed configuration.
+The swap in paired is an internal return rule. It does not turn a
+spatial direction vector around. The caller supplies a candidate with
+that direction and a positive weight for the complete configuration. -/
+def reversalRequest : Prop :=
+  ∀ (ι : Type) (τ : ℝ) (D : Region) (S : Set (Joint ι τ D))
+    (n : ℕ) (incoming : Fin n → ℝ) (direction : Allowed S → Fin n → ℝ)
+    (weight : Allowed S → ℝ) (visits : Allowed S → ℂ × ℂ)
+    (canSelect : Allowed S → Prop),
+    CollapseReversal incoming direction weight (fun s => paired (visits s)) canSelect →
+    ∀ s, incoming ≠ 0 → direction s = -incoming → 0 < weight s →
+      (visits s).1 + (visits s).2 ≠ 0 →
+      canSelect s ∧ direction s ≠ incoming
+
 end Foundations
