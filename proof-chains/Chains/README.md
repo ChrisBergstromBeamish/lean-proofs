@@ -2,6 +2,10 @@
 
 [Proof map](../README.md) · [Repository requirements](../../REQUIREMENTS.md) · [Premises](../PREMISES.md)
 
+## Bare waves and energy placement
+
+[RegionalWave.regionalAmount](Regional.lean) identifies exactly where the static free-wave form contributes positive energy and when other signed changes compensate it. [PacketPlacement.energySupport](PacketSupport.lean) checks spectral support independently. Read [the derivation and limits of prediction](BareWave.md) for the source interpretation, scope and logical argument.
+
 ## Recovering particle 1 from complete regional balances
 
 **Proved for any finite nonempty pool of equally likely admitted outcomes satisfying the stated placement and accounting conditions.** The amount assigned to particle 1 may change between outcomes. The other participants may interact. The calculation keeps the complete 16D state of every participant in the same bounded slice $D$ inside the causal boundary in frame K.
