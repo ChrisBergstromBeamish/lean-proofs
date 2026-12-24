@@ -8,6 +8,7 @@ import Chains.Regional
 import Chains.PacketSupport
 import Checks.Overlap
 import Checks.Prediction
+import Chains.Foundations
 import Lean
 
 /-!
@@ -35,10 +36,25 @@ example : RegionalWave.densityRequest := RegionalWave.localEnergy
 example : RegionalWave.regionalRequest := RegionalWave.regionalAmount
 example : PacketPlacement.supportRequest := PacketPlacement.energySupport
 
+example : Foundations.dimensionRequest := Foundations.dimensions
+example : Foundations.conjugateRequest := Foundations.conjugate
+example : Foundations.balanceRequest := Foundations.balance
+example : Foundations.readingRequest := Foundations.reading
+example : Foundations.impulseRequest := Foundations.impulse
+example : Foundations.pathsRequest := Foundations.paths
+example : Foundations.harmonicRequest := Foundations.harmonic
+example : Foundations.survivalRequest := Foundations.survival
+example : Foundations.nodesRequest := Foundations.nodes
+example : Foundations.exchangeRequest := Foundations.exchange
+
 open Lean in
 run_cmd do
   let allowed := [`propext, `Classical.choice, `Quot.sound]
-  for name in [``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
+  for name in [``Foundations.dimensions, ``Foundations.conjugate, ``Foundations.balance,
+               ``Foundations.reading, ``Foundations.impulse, ``Foundations.paths,
+               ``Foundations.harmonic, ``Foundations.survival, ``Foundations.nodes,
+               ``Foundations.exchange,
+               ``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
                ``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
                ``Probe.angular, ``Probe.exterior, ``Division.partition, ``Division.sources,
                ``Premise.Conservation.N12a_i, ``ClosedSurface.regroup,
