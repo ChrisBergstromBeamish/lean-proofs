@@ -5,6 +5,7 @@ import Chains.SourceInduction
 import Chains.TaggedPosition
 import Chains.LocalExchange
 import Chains.Regional
+import Chains.DarkMatter
 import Chains.PacketSupport
 import Checks.Overlap
 import Checks.Prediction
@@ -54,6 +55,7 @@ run_cmd do
                ``Foundations.reading, ``Foundations.impulse, ``Foundations.paths,
                ``Foundations.harmonic, ``Foundations.survival, ``Foundations.nodes,
                ``Foundations.exchange,
+               ``DM.source_required, ``DarkMatter.noObservation, ``DarkMatter.candidate,
                ``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
                ``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,
                ``Probe.angular, ``Probe.exterior, ``Division.partition, ``Division.sources,
