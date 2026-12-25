@@ -24,19 +24,17 @@ Lean proves that a search starting at every positive scale succeeds exactly when
 
 Write $J(s)$ for the nonnegative dimensionless measurement on the region of radius $s$ about one fixed event. Its full definition is below. Fix arbitrary $B>0$ and $0<h,k<1$. The original claim at this event is
 
-$$
+```math
 P(B,h,k):\quad
-\forall\,0<r\le B\ \text{with }J(r)>0,\quad
-\exists\,0<s\le hr\quad J(s)\le kJ(r).
-$$
+\forall\,0 \lt r \le B\ \text{with }J(r)>0,\quad
+\exists\,0 \lt s \le hr\quad J(s)\le kJ(r).
+```
 
 A zero outer integral gives zero on every smaller region by nesting, so the positive-value guard loses nothing. Let each radius $s$ have its own positive unit sizes $L(s),T(s)$. Let $\widetilde J(s)$ denote the reading on that same physical region in those units. Lean checked the following equivalence.
 
-$$
-\boxed{P(B,h,k)\quad\Longleftrightarrow\quad
-\neg\exists\,a>0,\ \varepsilon>0\quad
-\forall\,0<s\le a,\ \widetilde J(s)\ge\varepsilon.}
-$$
+```math
+\boxed{P(B,h,k)\quad\Longleftrightarrow\quad \neg\exists\,a>0,\ \varepsilon>0\quad \forall\,0 \lt s \le a,\ \widetilde{J}(s)\ge\varepsilon.}
+```
 
 **Forward.** Suppose a positive lower bound exists. Unit conversion gives $\widetilde J(s)=J(s)$ for each region. Start at $d=\min(a,B)$. Every subsequent reading stays positive, so the drop rule can be repeated. After $n$ steps the reading is at most $k^nJ(d)$. A finite $n$ makes this less than $\varepsilon$, a contradiction.
 
@@ -56,30 +54,30 @@ The reason this settles the unit question generally is that every consistent cha
 
 ## Why even a separate ruler per radius cancels
 
-Use the fixed-observer comparison of [project 13.2, §§2.1, 6.4 and 9](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes.html#sec-6-4). The physical domain is a finite admitted interior region containing the tested cylinders. Use one observer $K$ and displacements from the same event. The coordinates are $(c_0t,x,\xi)$ with three external spatial directions and the linked $1+3+8$ internal directions. Their normalized static volume $\mu$ has total mass one. For the positive constant-density lift $(u,0_{12})$, both linked returns hold, $V_{\rm ext}=u$ independently of $\xi$ and $\int\rho_0 V_{\rm ext}\,d\mu/\int\rho_0\,d\mu=u$.
+Use the fixed-observer comparison of [project 13.2, §§2.1, 6.4 and 9](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes.html#sec-6-4). The physical domain is a finite admitted interior region containing the tested cylinders. Use one observer $K$ and displacements from the same event. The coordinates are $(c_0t,x,\xi)$ with three external spatial directions and the linked $1+3+8$ internal directions. Their normalized static volume $\mu$ has total mass one. For the positive constant-density lift $(u,0_{12})$, both linked returns hold, $V_{\rm ext}=u$ independently of $\xi$ and $\int\rho_0 V_{\rm ext}\thinspace d\mu/\int\rho_0\thinspace d\mu=u$.
 
 Let $V=V_{\rm ext}$, $\nu>0$ be the constant kinematic viscosity, and $Q_s=B_s(0)\times(-s^2/\nu,0)$. In this static product the external spatial measure is Euclidean. The constant time-coordinate conversion cancels in means. Write
 
-$$
+```math
 I(s)=\int_{Q_s}\int|V(t,x,\xi)|^3\,d\mu(\xi)\,d^3x\,dt,\qquad
 J(s)=\frac{I(s)}{\nu^2s^2}.
-$$
+```
 
 These are finite measurements. With $U(s)^3=I(s)/|Q_s|$, we have $J(s)=|B_1|(sU(s)/\nu)^3$. The original speed test takes $h=1/2,k=1/8$ in $P$. Substitution $x=sy$, $t=s^2\sigma/\nu$ has Jacobian $s^5/\nu$ and gives the fixed product integral used in Lean,
 
-$$
+```math
 J(s)=\int_{-1}^0\int_{B_1}\int
 \left|\frac{s}{\nu}V(s^2\sigma/\nu,sy,\xi)\right|^3
 \,d\mu(\xi)\,d^3y\,d\sigma .
-$$
+```
 
 On any one region let the new length and time units have sizes $L,T>0$. Then $s'=s/L$, $\nu'=T\nu/L^2$ and $V'(t',x',\xi)=(T/L)V(Tt',Lx',\xi)$. Accordingly,
 
-$$
+```math
 \widetilde J(s)=
 \frac{(T^2/L^6)\,I(s)}{(T\nu/L^2)^2(s/L)^2}
 =J(s).
-$$
+```
 
 The cancellation is pointwise. Nothing forces $L$ or $T$ to be the same on a different region. In particular choose $L(s)=s$ and $T(s)=s^2/\nu$. **Every radius now reads 1, every viscosity reads 1, and the entire list of $J$ values stays exactly as it was.** The transformed field still records which physical region was measured. Losing that information would change the problem.
 
