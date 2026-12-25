@@ -4,6 +4,8 @@
 
 | Claim | Inputs | Implementation |
 |---|---|---|
+| [RadiusUnits](RadiusUnits.lean) · [contract](radius-units-contract.json) | Product measure, velocity field, viscosity and positive units | [RadiusConversion](../Helpers/RadiusConversion.lean) |
+| [RadiusAudit](RadiusAudit.lean) · [contract](radius-audit-contract.json) | The same field, positive cap, two contractions and units chosen at each radius | [NavierStokesRadius](../Chains/NavierStokesRadius.lean) |
 | [DensityRequest](DensityRequest.lean) | Time, spatial and internal derivatives on one tagged joint state | [Density](../Helpers/Density.lean) |
 | [RegionalRequest](RegionalRequest.lean) | Measurable region, integrable free density and signed energy totals | [Regional](../Chains/Regional.lean) |
 | [SupportRequest](SupportRequest.lean) | Coherent mode projections, nonnegative rates and integrable spectral energy | [PacketSupport](../Chains/PacketSupport.lean) |
