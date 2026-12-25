@@ -16,6 +16,14 @@ import Lean
 /-!
 Public entry points. Check the reviewed statements and the transitive axioms
 of the main results, helper steps and separate normalization and prediction checks.
+
+My original thought was, why are we trying to prove Navier–Stokes?
+Why don't we just prove r?
+
+So, why don't we make the radius itself the unit of measurement?
+
+The simple idea and how we debugged it
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#the-simple-idea
 -/
 
 example : CombinedRequest.request := FrameGravity.updatedOverlap
