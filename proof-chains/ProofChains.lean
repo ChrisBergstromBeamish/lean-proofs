@@ -6,6 +6,7 @@ import Chains.TaggedPosition
 import Chains.LocalExchange
 import Chains.Regional
 import Chains.DarkMatter
+import Chains.NavierStokesRadius
 import Chains.PacketSupport
 import Checks.Overlap
 import Checks.Prediction
@@ -15,6 +16,14 @@ import Lean
 /-!
 Public entry points. Check the reviewed statements and the transitive axioms
 of the main results, helper steps and separate normalization and prediction checks.
+
+My original thought was, why are we trying to prove Navier–Stokes?
+Why don't we just prove r?
+
+So, why don't we make the radius itself the unit of measurement?
+
+The simple idea and how we debugged it
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#the-simple-idea
 -/
 
 example : CombinedRequest.request := FrameGravity.updatedOverlap
@@ -32,6 +41,9 @@ example : Tagged.isolateRequest := Tagged.isolate
 example : Tagged.positionRequest := Tagged.position
 example : LocalReadout.recoveryRequest := LocalReadout.recover
 example : LocalReadout.exchangeRequest := LocalReadout.exchange
+
+example : UnitsClaim.request := UnitsCore.units_and_search
+example : AuditClaim.request := AuditCore.full_reduction
 
 example : RegionalWave.densityRequest := RegionalWave.localEnergy
 example : RegionalWave.regionalRequest := RegionalWave.regionalAmount
@@ -55,6 +67,7 @@ run_cmd do
                ``Foundations.reading, ``Foundations.impulse, ``Foundations.paths,
                ``Foundations.harmonic, ``Foundations.survival, ``Foundations.nodes,
                ``Foundations.exchange,
+               ``UnitsCore.units_and_search, ``AuditCore.full_reduction,
                ``DM.source_required, ``DarkMatter.noObservation, ``DarkMatter.candidate,
                ``RegionalWave.localEnergy, ``RegionalWave.regionalAmount, ``PacketPlacement.energySupport,
                ``FrameGravity.updatedOverlap, ``FrameTransport.update, ``FrameVolume.overlap,

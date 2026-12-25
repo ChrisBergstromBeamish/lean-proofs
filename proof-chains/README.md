@@ -4,6 +4,67 @@
 
 **A dark matter candidate.** [A ∖ B and the four checks](Chains/BareWave.md) · [Main Lean theorem](Chains/DarkMatter.lean#L46) · [Derivation and all helpers](../derivations/dark-matter/README.md) · [Limits of prediction](Chains/BareWave.md#what-a-future-observation-could-change).
 
+**Navier–Stokes radius test.** [Changes of units and the remaining question](Chains/NavierStokesRadius.md) · [Lean equivalence](Chains/NavierStokesRadius.lean). Regularity remains open.
+
+So, why don't we make the radius itself the unit of measurement?
+
+<details>
+<summary>The simple idea and how we debugged it</summary>
+
+My original thought was, why are we trying to prove Navier–Stokes? Why don't we just prove $r$?
+
+What is the absolute value of $r$?
+
+If I tell you that the radius of a sphere is 1, how big is the sphere? You can't answer that question until I tell you what unit of measurement I'm using.
+
+So, why don't we make the radius itself the unit of measurement?
+
+Now, every radius is 1.
+
+I can take a smaller radius $R$, make that my new unit of measurement, and repeat the process indefinitely. I can make $R$ arbitrarily small.
+
+Let
+
+```math
+a=\frac{r}{R}
+```
+
+and consider what happens as $a\rightarrow\infty$.
+
+We can apply the same logic to time, velocity, viscosity and every other quantity that depends on our choice of units.
+
+The interesting question is what remains after we've removed all these arbitrary choices.
+
+Can the dimensionless measurement get arbitrarily close to zero as we examine smaller and smaller regions?
+
+That's the entire idea. We've reduced our original radius test to a single question that is independent of our choice of measurement units.
+
+Lean establishes that these two questions are mathematically equivalent. Whether every admissible flow satisfies the resulting condition remains open.
+
+**How we debugged it**
+
+We spent more time building our own [verifier](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector) than we did writing the Lean code for this proof.
+
+Why? Because I wanted to know if we'd proved what we set out to prove.
+
+My favorite example is how we “proved” that 3 is less than 2. Obviously, it isn't.
+
+[Here's what we actually did](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/343db0ee0fcd73c41ba626ad121d4707ddf6017d/domain_control.py#L73-L92). We asked Lean if every eligible number was **less than or equal to 2**. The eligible numbers were 0, 1, 2 and 3. Right away, you can see the problem. What about 3?
+
+We left the question exactly as it was written and changed the definition of “eligible” in another file. Now the only eligible numbers were 0 and 1.
+
+Lean accepted the proof. Our first verifier missed it too.
+
+So we taught our verifier to go back and ask a very simple question. **Does 3 still count?**
+
+Before the change, yes. After the change, no. [That's what our verifier caught](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/343db0ee0fcd73c41ba626ad121d4707ddf6017d/RELEASE_NOTES.md#L5-L28). The arithmetic was fine. We'd changed the question.
+
+For the radius proof, we saved the original questions and definitions separately. When we moved two definitions into a different file, our verifier flagged both of them. We checked that only their location had changed, updated the paths and ran the checks again. Both passed with zero errors and zero warnings.
+
+</details>
+
+[The simple idea](Chains/NavierStokesRadius.md#the-simple-idea) · [How we debugged it](Chains/NavierStokesRadius.md#how-we-debugged-it) · [Run the verifier](Chains/NavierStokesRadius.md#reproduce-the-review)
+
 **Writing a proof or derivation?** Follow the [derivation workflow](../derivations/README.md). Keep the same words and symbols from the question through the final theorem. Match each step to its Lean source.
 
 **General result.** [Closed-surface conservation](Chains/README.md#general-closed-surface-conservation) holds for every finite history satisfying the energy balances. Participants, signed interaction energies and subdivisions may all change. The statement about the total gravitational reading uses the calibrated rule at the two stationary endpoints.
@@ -14,6 +75,7 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 
 | Question | Claim | Main proof | Helpers |
 |---|---|---|---|
+| When does the dimensionless reading drop from every starting radius? | [Radius claim](Claims/RadiusAudit.lean) | [AuditCore.full_reduction](Chains/NavierStokesRadius.lean) | [Unit conversion](Helpers/RadiusConversion.lean) and [units claim](Claims/RadiusUnits.lean) |
 | Where does a bare free wave contribute positive energy? | [Regional claim](Claims/RegionalRequest.lean) | [RegionalWave.regionalAmount](Chains/Regional.lean) | [Local energy](Helpers/Density.lean) and [density claim](Claims/DensityRequest.lean) |
 | Which modes carry positive energy after coherent projection? | [Spectral claim](Claims/SupportRequest.lean) | [PacketPlacement.energySupport](Chains/PacketSupport.lean) | Integrability and the positive support criterion in Mathlib |
 | **General** · When does complete regional accounting recover the local distribution and centre? | [Position claim](Claims/PositionRequest.lean) | [Tagged.position](Chains/TaggedPosition.lean) | [Isolate](Helpers/Isolate.lean) |
@@ -34,7 +96,7 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 | [Claims](Claims/README.md) | Independent statements and definitions. |
 | [Shared](Shared/README.md) | Finite domain, joint states and internal returns used across the project. |
 | [Checks](Checks/README.md) | Mathematical regressions kept separate from the physical chains. |
-| [ProofChains.lean](ProofChains.lean) | Checks sixteen statements and audits the axioms of twenty declarations across the eight chains and two independent checks. |
+| [ProofChains.lean](ProofChains.lean) | Checks the registered statements and audits the transitive axioms of the chains, helpers and independent checks. |
 | [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml), [lake-manifest.json](lake-manifest.json) | Compiler, build targets and exact dependency revisions. |
 
 ## Verify the chains
