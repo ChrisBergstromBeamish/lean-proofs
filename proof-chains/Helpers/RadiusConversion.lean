@@ -5,6 +5,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Changing the ruler and clock
 
+My original thought was, why are we trying to prove Navier–Stokes?
+Why don't we just prove r?
+
+So, why don't we make the radius itself the unit of measurement?
+
+The simple idea and how we debugged it
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#the-simple-idea
+
 **Requires** UnitsClaim.J and UnitsClaim.change, Chains/NavierStokesRadius.md.
 Same observer K, centered coordinates, time, three external directions and
 the normalized linked internal space. Only positive choices of units.
