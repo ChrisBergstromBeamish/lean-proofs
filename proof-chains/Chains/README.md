@@ -13,6 +13,12 @@ Observation means a possible direct record at fixed gravity. Follow the [four ch
 
 [RegionalWave.regionalAmount](Regional.lean) identifies exactly where the static free-wave form contributes positive energy and when other signed changes compensate it. [PacketPlacement.energySupport](PacketSupport.lean) checks spectral support independently. Read [the derivation and limits of prediction](BareWave.md) for the source interpretation, scope and logical argument.
 
+## Navier–Stokes radius test
+
+[Read the argument](NavierStokesRadius.md) · [Lean proof](NavierStokesRadius.lean) · [Independent claim](../Claims/RadiusAudit.lean)
+
+Every radius can be assigned the numerical value 1. The dimensionless reading on each physical region survives that change. `AuditCore.full_reduction` proves exactly when the search succeeds from every starting radius. Whether every admissible flow satisfies that criterion remains open.
+
 ## Recovering particle 1 from complete regional balances
 
 **Proved for any finite nonempty pool of equally likely admitted outcomes satisfying the stated placement and accounting conditions.** The amount assigned to particle 1 may change between outcomes. The other participants may interact. The calculation keeps the complete 16D state of every participant in the same bounded slice $D$ inside the causal boundary in frame K.
