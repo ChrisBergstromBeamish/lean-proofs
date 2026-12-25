@@ -4,6 +4,8 @@
 
 **A dark matter candidate.** [A ∖ B and the four checks](Chains/BareWave.md) · [Main Lean theorem](Chains/DarkMatter.lean#L46) · [Derivation and all helpers](../derivations/dark-matter/README.md) · [Limits of prediction](Chains/BareWave.md#what-a-future-observation-could-change).
 
+**Navier–Stokes radius test.** [Changes of units and the remaining question](Chains/NavierStokesRadius.md) · [Lean equivalence](Chains/NavierStokesRadius.lean). Regularity remains open.
+
 **Writing a proof or derivation?** Follow the [derivation workflow](../derivations/README.md). Keep the same words and symbols from the question through the final theorem. Match each step to its Lean source.
 
 **General result.** [Closed-surface conservation](Chains/README.md#general-closed-surface-conservation) holds for every finite history satisfying the energy balances. Participants, signed interaction energies and subdivisions may all change. The statement about the total gravitational reading uses the calibrated rule at the two stationary endpoints.
@@ -14,6 +16,7 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 
 | Question | Claim | Main proof | Helpers |
 |---|---|---|---|
+| When does the dimensionless reading drop from every starting radius? | [Radius claim](Claims/RadiusAudit.lean) | [AuditCore.full_reduction](Chains/NavierStokesRadius.lean) | [Unit conversion](Helpers/RadiusConversion.lean) and [units claim](Claims/RadiusUnits.lean) |
 | Where does a bare free wave contribute positive energy? | [Regional claim](Claims/RegionalRequest.lean) | [RegionalWave.regionalAmount](Chains/Regional.lean) | [Local energy](Helpers/Density.lean) and [density claim](Claims/DensityRequest.lean) |
 | Which modes carry positive energy after coherent projection? | [Spectral claim](Claims/SupportRequest.lean) | [PacketPlacement.energySupport](Chains/PacketSupport.lean) | Integrability and the positive support criterion in Mathlib |
 | **General** · When does complete regional accounting recover the local distribution and centre? | [Position claim](Claims/PositionRequest.lean) | [Tagged.position](Chains/TaggedPosition.lean) | [Isolate](Helpers/Isolate.lean) |
@@ -34,7 +37,7 @@ Find your question below. Read the **claim** for the exact assumptions and concl
 | [Claims](Claims/README.md) | Independent statements and definitions. |
 | [Shared](Shared/README.md) | Finite domain, joint states and internal returns used across the project. |
 | [Checks](Checks/README.md) | Mathematical regressions kept separate from the physical chains. |
-| [ProofChains.lean](ProofChains.lean) | Checks sixteen statements and audits the axioms of twenty declarations across the eight chains and two independent checks. |
+| [ProofChains.lean](ProofChains.lean) | Checks the registered statements and audits the transitive axioms of the chains, helpers and independent checks. |
 | [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml), [lake-manifest.json](lake-manifest.json) | Compiler, build targets and exact dependency revisions. |
 
 ## Verify the chains

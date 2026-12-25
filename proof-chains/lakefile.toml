@@ -47,6 +47,10 @@ roots = [
   "Chains.Regional",
   "Chains.Receiver",
   "Chains.DarkMatter",
+  "Claims.RadiusUnits",
+  "Claims.RadiusAudit",
+  "Helpers.RadiusConversion",
+  "Chains.NavierStokesRadius",
   "Chains.PacketSupport",
   "Checks.Overlap",
   "Checks.Prediction"
