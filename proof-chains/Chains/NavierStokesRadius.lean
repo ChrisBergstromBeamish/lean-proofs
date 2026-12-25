@@ -5,6 +5,47 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 /-!
 # One test after every choice of units
 
+## The simple idea
+
+My original thought was, why are we trying to prove Navier–Stokes? Why don't we
+just prove r?
+
+What is the absolute value of r?
+
+If I tell you that the radius of a sphere is 1, how big is the sphere? You can't
+answer that question until I tell you what unit of measurement I'm using.
+
+So, why don't we make the radius itself the unit of measurement?
+
+Now, every radius is 1.
+
+I can take a smaller radius R, make that my new unit of measurement, and repeat
+the process indefinitely. I can make R arbitrarily small.
+
+Let
+
+a = r/R
+
+and consider what happens as a → ∞.
+
+We can apply the same logic to time, velocity, viscosity and every other quantity
+that depends on our choice of units.
+
+The interesting question is what remains after we've removed all these arbitrary
+choices.
+
+Can the dimensionless measurement get arbitrarily close to zero as we examine
+smaller and smaller regions?
+
+That's the entire idea. We've reduced our original radius test to a single
+question that is independent of our choice of measurement units.
+
+Lean establishes that these two questions are mathematically equivalent. Whether
+every admissible flow satisfies the resulting condition remains open.
+
+How we debugged it and how to run the verifier
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#how-we-debugged-it
+
 **Requires** The fixed product integral in UnitsClaim.J, and a positive
 ruler and clock for each physical radius. See NavierStokesRadius.md for the centered
 16D input, the physical domain, numerator, denominator and Jacobian.
