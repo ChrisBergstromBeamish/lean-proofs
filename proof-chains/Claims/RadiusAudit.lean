@@ -3,6 +3,14 @@ import Claims.RadiusUnits
 /-!
 # All starting radii under arbitrary choices of units
 
+My original thought was, why are we trying to prove Navier–Stokes?
+Why don't we just prove r?
+
+So, why don't we make the radius itself the unit of measurement?
+
+The simple idea and how we debugged it
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#the-simple-idea
+
 **Requires** Chains/NavierStokesRadius.md and the static product comparison of
 project 13.2 §§2.1 and 6.4. Fix observer K and the same event. The physical
 measurement uses integrable cubic density on nested interior cylinders,

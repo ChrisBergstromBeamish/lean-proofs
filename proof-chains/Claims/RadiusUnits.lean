@@ -4,6 +4,14 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # Unit changes for the cubic cylinder measurement
 
+My original thought was, why are we trying to prove Navier–Stokes?
+Why don't we just prove r?
+
+So, why don't we make the radius itself the unit of measurement?
+
+The simple idea and how we debugged it
+https://github.com/ChrisBergstromBeamish/lean-proofs/blob/navier-stokes-radius-audit/proof-chains/Chains/NavierStokesRadius.md#the-simple-idea
+
 **Requires** Chains/NavierStokesRadius.md. One observer K uses the static product
 in project 13.2 §§2.1 and 6.4. The external coordinates are displacements
 from the same event. The probability measure on F describes the linked
