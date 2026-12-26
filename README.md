@@ -8,6 +8,7 @@ Proofs checked by computer, one folder for each project. Each folder is a Lean 4
 |---|---|---|
 | General relativity | [general-relativity](general-relativity) | The proofs behind the documents on general relativity and the conservation laws |
 | 16D proof chains | [proof-chains](proof-chains/README.md) | [General closed-surface conservation for any finite exchange history](proof-chains/Chains/README.md#general-closed-surface-conservation), [bare-wave energy and the limits of prediction](proof-chains/Chains/BareWave.md), finite source induction, frame update and a two-packet trial |
+| Dark waves | [dark-return](dark-return/README.md) | [Interference of two routes, and the equal and opposite change in the rest of a closed system](dark-return/README.md#what-lean-proves), behind the article [When dark waves interfere](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/interference.html) |
 
 **Start with the [proof map](proof-chains/README.md).** It links each claim to its Lean theorem, helpers, assumptions and remaining questions. Follow the [contributor guide](proof-chains/CONTRIBUTING.md) to add a proof. Agents start at [AGENTS.md](proof-chains/AGENTS.md).
 
