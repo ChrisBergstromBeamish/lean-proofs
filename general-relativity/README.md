@@ -25,7 +25,7 @@ The two reports list, claim by claim, what is proved, what is blocked and by whi
 
 ## Added on 28 December 2026
 
-Seven files for the derivation pages of the site's Relativity section. 56 theorems. Each file builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. Independent review: to come. Most are specific statements about a round, still body or a worked example, written for the page named. The general theorems those pages also cite are listed below.
+Eight files for the derivation pages of the site's Relativity section. 66 theorems. Each file builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. Independent review: to come. Most are specific statements about a round, still body or a worked example, written for the page named. The general theorems those pages also cite are listed below.
 
 | Page | Lean | Theorems |
 |---|---|---|
@@ -36,6 +36,7 @@ Seven files for the derivation pages of the site's Relativity section. 56 theore
 | [General Relativity: Derivation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html), step 7 | `Proofs/Derivations/RoundBody.lean` | 4 |
 | [General Relativity: Derivation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html), steps 3 and 7 | `Proofs/Derivations/EveryReader.lean` | 8 |
 | [Moving Bodies](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html) | `Proofs/Derivations/MovingBodies.lean` | 13 |
+| [Deriving Relativity from the Schrödinger Wave Function](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html) | `Proofs/Derivations/WaveRelativity.lean` | 10 |
 
 ## Added on 3, 4, 5 and 7 December 2026
 
