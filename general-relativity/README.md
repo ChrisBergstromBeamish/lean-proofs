@@ -23,6 +23,17 @@ This folder holds the Lean 4 verification of the general-relativity work of *Phy
 
 The two reports list, claim by claim, what is proved, what is blocked and by which missing definition or computation, and what is not a mathematical claim.
 
+## Added on 28 December 2026
+
+Four files for the derivation pages of the site's Relativity section. 31 theorems. Each file builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. Independent review: to come. Most are specific statements about a round, still body or a worked example, written for the page named. The general theorems those pages also cite are listed below.
+
+| Page | Lean | Theorems |
+|---|---|---|
+| [The Test of Conservation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html) | `Proofs/Derivations/ConservationTest.lean` | 7 |
+| [Forces Have to be Instantaneous](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html) | `Proofs/Derivations/Instantaneous.lean` | 5 |
+| [Schwarzschild's Solution](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html) and [Two High-Redshift Observations](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html) | `Proofs/Derivations/SchwarzschildSolution.lean` | 7 |
+| [Calculating Events Outside the Causal Boundary](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html) and [What Comes After Infinity](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html) | `Proofs/Derivations/Crossing.lean` | 12 |
+
 ## Added on 3, 4, 5 and 7 December 2026
 
 Sixty-four Lean files written since version 1.0.0 of the first release, with 1475 theorems. Each builds, rests on the three standard axioms only and has been replayed in Lean's kernel checker. The physics proof of each is being written in the repository [physics-proofs](https://github.com/ChrisBergstromBeamish/physics-proofs), file by file.

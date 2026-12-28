@@ -85,3 +85,7 @@ import Proofs.General.RulersAllCarriers
 import Proofs.General.EdgeClock
 import Proofs.General.ClockExists
 import Proofs.General.Span
+import Proofs.Derivations.ConservationTest
+import Proofs.Derivations.Instantaneous
+import Proofs.Derivations.SchwarzschildSolution
+import Proofs.Derivations.Crossing
