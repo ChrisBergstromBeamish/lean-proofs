@@ -153,4 +153,15 @@ theorem same_law_for_every_reader (κ ρ p s β g : ℝ) (hg : g * (1 - β ^ 2) 
       κ / 2 * (g * (ρ + β ^ 2 * p) + g * (p + β ^ 2 * ρ) + 2 * s) := by
   linear_combination κ * s * hg
 
+/-- The same law in every direction. The motion makes an angle with `r`, with `n = cos²` of it. The
+curvatures inside the body are `½κ(ρ + p + 2s)` at rest, `½κ(ρ + p − 2s)` along `r` and `½κ(ρ − p)`
+across it. The push at rest along the motion is `P = n p + (1 − n) s`, and the other two add to
+`p + 2 s − P`. -/
+theorem same_law_in_every_direction (κ ρ p s n β g : ℝ) (hg : g * (1 - β ^ 2) = 1) :
+    g * (κ / 2 * (ρ + p + 2 * s) + β ^ 2 *
+        (n * (κ / 2 * (ρ + p - 2 * s)) + (1 - n) * (κ / 2 * (ρ - p)))) =
+      κ / 2 * (g * (ρ + β ^ 2 * (n * p + (1 - n) * s)) + g * ((n * p + (1 - n) * s) + β ^ 2 * ρ) +
+        (p + 2 * s - (n * p + (1 - n) * s))) := by
+  linear_combination κ / 2 * (p + 2 * s - (n * p + (1 - n) * s)) * hg
+
 end Proofs.Derivations.EveryReader
