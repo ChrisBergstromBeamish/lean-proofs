@@ -143,4 +143,14 @@ theorem balance_identity (κ ρ q b Y r p' ξ' : ℝ) (δ lam p ξ : ℝ → ℝ
   field_simp
   ring
 
+/-- Inside a round, still body the reader at rest finds the clock curvature
+`R₀₀ = ½ κ (ρ + p + 2 s)` and `Rₙₙ = ½ κ (ρ + p − 2 s)`, with `p` the push along `r` and `s` the push
+across it. A reader moving along `r` at speed `β` reads the energy `γ² (ρ + β² p)`, the push along
+`γ² (p + β² ρ)` and the push across `s`. Its clock curvature `γ² (R₀₀ + β² Rₙₙ)` is `½ κ` times the
+sum of the energy and the three pushes that it reads itself: the same law for every reader. -/
+theorem same_law_for_every_reader (κ ρ p s β g : ℝ) (hg : g * (1 - β ^ 2) = 1) :
+    g * (κ / 2 * (ρ + p + 2 * s) + β ^ 2 * (κ / 2 * (ρ + p - 2 * s))) =
+      κ / 2 * (g * (ρ + β ^ 2 * p) + g * (p + β ^ 2 * ρ) + 2 * s) := by
+  linear_combination κ * s * hg
+
 end Proofs.Derivations.EveryReader
