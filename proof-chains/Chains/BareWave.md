@@ -1,6 +1,6 @@
 # A dark matter candidate
 
-An isolated wave in $M^{3,1}$ belongs to **A ∖ B** precisely when its motion or slope has positive physical weight in the chosen region. This statement uses the free static law and the specified catalogue of receivers.
+An isolated wave in $M^{3,1}$ belongs to **A ∖ B** precisely when the part where it changes with time, slopes across space or is away from zero has positive physical weight in the chosen region. This statement uses the free static law with its rest constant and the specified catalogue of receivers.
 
 - **A · Everything that contributes to gravity.** The model counts the wave’s own energy divided by $C^2$ toward gravity.
 - **B · Everything that can be observed.** Observation here means a possible direct record of the source with gravity held fixed.
@@ -19,12 +19,12 @@ flowchart TD
 
 ## The Lean proof chain
 
-[DarkMatter.candidate](DarkMatter.lean#L46) takes a single spacetime profile q. The caller supplies its rate and physical slopes. The isolated source is uniform in charge, spin and color. It has no second component or incident carrier.
+[DarkMatter.candidate](DarkMatter.lean#L52) takes a single spacetime profile q. The caller supplies its rate and physical slopes. Its value is q itself at the event. The isolated source is uniform in charge, spin and color. It has no second component or incident carrier.
 
 | Set | First check | Second check |
 | --- | --- | --- |
-| A · Everything that contributes to gravity. | [A₁ · Local energy](../Helpers/Density.lean#L16) is positive where q changes in time or slopes in space. | [A₂ · Regional energy](Regional.lean#L19) is positive exactly when that part of the region has positive physical weight. |
-| B · Everything that can be observed. | [B₁ · A direct record](Receiver.lean#L354) without an incident carrier requires an internal difference or nonzero temporary interference. | [B₂ · Neither survives](DarkMatter.lean#L36) because every internal reading agrees and the second component is zero. |
+| A · Everything that contributes to gravity. | [A₁ · Local energy](../Helpers/Density.lean#L17) is positive where q changes in time, slopes in space or is away from zero. | [A₂ · Regional energy](Regional.lean#L19) is positive exactly when that part of the region has positive physical weight. |
+| B · Everything that can be observed. | [B₁ · A direct record](Receiver.lean#L354) without an incident carrier requires an internal difference or nonzero temporary interference. | [B₂ · Neither survives](DarkMatter.lean#L41) because every internal reading agrees and the second component is zero. |
 
 This proves exclusion from B within the catalogue. Applying it to every physical observation requires the catalogue to cover every relevant interaction. The stronger [curvature-only definition](../PREMISES.md#bare-wave-energy) gives silence by assumption. The catalogue argument instead tests the two specified routes. An empty internal matter state by itself leaves other possibilities open. See [the light example](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c089--empty-internal-state-and-detection).
 
@@ -34,23 +34,23 @@ See the [matching derivation](../../derivations/dark-matter/README.md) for the e
 
 Hold one time in observer $K$ inside a bounded region strictly within the causal boundary. Each participant in the [joint state](../Shared/FrameDomain.lean) has three spatial directions, time and twelve linked internal directions for charge, spin and colour. Combine coherent amplitudes before taking a squared magnitude. Absorb the positive constant inertia into the field normalization.
 
-The [D1 postulate](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html#D1) uses a quadratic free wave with no added potential. The local energy is the sum of the kinetic and gradient terms. In the [static T03 product geometry](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html#sec-5-1), the clock factor $f$ and speed $C$ are positive. The local time rate is $\partial_t q/f$. Converting the local energy to the reference units multiplies it by $f$, giving
+The [D1 postulate](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html#D1) uses a quadratic free wave with the rest constant $k_0^2=\frac1{4R_S^2}+\frac1{R_C^2}$ and no added potential. The local energy is the sum of the kinetic, gradient and rest terms. In the [static T03 product geometry](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html#sec-5-1), the clock factor $f$, the speed $C$ and the internal speed $v$ are positive. D1 has $v=C$. The local time rate is $\partial_t q/f$. Converting the local energy to the reference units multiplies it by $f$, giving
 
 $$
 e_K = \frac12\left(\frac{|\partial_t q|^2}{f}+
- f\left[C^2\|\nabla_h q\|_h^2+\sum_{a=1}^{12}|d_a q|^2\right]\right).
+ f\left[C^2\|\nabla_h q\|_h^2+\sum_{a=1}^{12}|d_a q|^2+v^2k_0^2|q|^2\right]\right).
 $$
 
-The three spatial components use physical orthonormal rulers. Each $d_a$ includes the internal speed and inverse length scale. The lift of the external wave is constant on the linked internal fibre, so every $d_a q$ vanishes. Even at a zero crossing, a changing wave can carry kinetic energy. A spatially uniform, stationary offset carries zero energy in this law.
+The three spatial components use physical orthonormal rulers. Each $d_a$ includes the internal speed and inverse length scale. The lift of the external wave is constant on the linked internal fibre, so every $d_a q$ vanishes. Even at a zero crossing, a changing wave can carry kinetic energy. A spatially uniform, stationary offset away from zero carries the rest term, $\frac12 f v^2k_0^2|q|^2$.
 
-1. [RegionalWave.localEnergy](../Helpers/Density.lean) proves that the remaining sum is nonnegative and is positive exactly where the time rate or a spatial derivative is nonzero. See the [density claim](../Claims/DensityRequest.lean).
+1. [RegionalWave.localEnergy](../Helpers/Density.lean) proves that the remaining sum is nonnegative and is positive exactly where the time rate, a spatial derivative or the wave itself is nonzero. See the [density claim](../Claims/DensityRequest.lean).
 2. [RegionalWave.regionalAmount](Regional.lean) pulls any region $R$ back to the joint configurations $W_R$ whose tagged event lies in $R$. Integrate the supplied density against the joint physical measure with curved volume and normalized fibre counted once. See the [regional claim](../Claims/RegionalRequest.lean).
 
 $$
 E_R=\int_{W_R} e_K\,d\mu,\qquad
 \frac{E_R}{C^2}>0
 \quad\Longleftrightarrow\quad
-\mu\left(W_R\cap\{\partial_t q\ne0\ \text{or}\ \nabla_h q\ne0\}\right)>0 .
+\mu\left(W_R\cap\{\partial_t q\ne0\ \text{or}\ \nabla_h q\ne0\ \text{or}\ q\ne0\}\right)>0 .
 $$
 
 The conclusion needs a measurable preimage and finite integrated energy. For a smooth wave on a connected open spatial region with full volume support, spatial variation gives a nonzero derivative on a neighbourhood. The measure test also covers discrete weights.

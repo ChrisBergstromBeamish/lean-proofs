@@ -4,7 +4,7 @@
 
 ## Bare waves and energy placement
 
-[DarkMatter.candidate](DarkMatter.lean#L46) tests the same isolated profile against two sets.
+[DarkMatter.candidate](DarkMatter.lean#L52) tests the same isolated profile against two sets.
 
 - **A · Everything that contributes to gravity.**
 - **B · Everything that can be observed.**

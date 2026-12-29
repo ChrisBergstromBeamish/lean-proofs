@@ -17,10 +17,12 @@ open FrameDomain MeasureTheory
 namespace RegionalWave
 
 theorem regionalAmount : delta% regionalRequest := by
-  intro ι τ D S mS μ i C f rate space inner R B₀ B₁ W e hC hf hi hW he E
-  have point := fun w => localEnergy ι τ D S i C f rate space inner w hC (hf w) (hi w)
+  intro ι τ D S mS μ i C v Rs Rc f value rate space inner R B₀ B₁ W e hC hv hRs hRc hf hi hW he E
+  have point := fun w => localEnergy ι τ D S i C v Rs Rc f value rate space inner w
+    hC hv hRs hRc (hf w) (hi w)
   have hn : 0 ≤ e := fun w => (point w).1
-  have hs : Function.support e = {w | rate w ≠ 0 ∨ ∃ j, space w j ≠ 0} := by
+  have hs : Function.support e =
+      {w | rate w ≠ 0 ∨ (∃ j, space w j ≠ 0) ∨ value w ≠ 0} := by
     ext w
     exact (hn w).lt_iff_ne'.symm.trans (point w).2
   have hc : 0 < C ^ 2 := sq_pos_iff.mpr hC.ne'

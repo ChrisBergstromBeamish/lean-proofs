@@ -2,7 +2,7 @@
 
 **Start with Our Geometry.** [Five premises and their limits](PREMISES.md#our-geometry) · [Independent statements](Claims/FoundationsRequest.lean) · [Ten implications](Chains/Foundations.lean). Import `Chains.Foundations` to reuse them. The build checks their types and transitive axioms.
 
-**A dark matter candidate.** [A ∖ B and the four checks](Chains/BareWave.md) · [Main Lean theorem](Chains/DarkMatter.lean#L46) · [Derivation and all helpers](../derivations/dark-matter/README.md) · [Limits of prediction](Chains/BareWave.md#what-a-future-observation-could-change).
+**A dark matter candidate.** [A ∖ B and the four checks](Chains/BareWave.md) · [Main Lean theorem](Chains/DarkMatter.lean#L52) · [Derivation and all helpers](../derivations/dark-matter/README.md) · [Limits of prediction](Chains/BareWave.md#what-a-future-observation-could-change).
 
 **Navier–Stokes radius test.** [Changes of units and the remaining question](Chains/NavierStokesRadius.md) · [Lean equivalence](Chains/NavierStokesRadius.lean). Regularity remains open.
 

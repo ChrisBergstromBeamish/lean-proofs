@@ -55,7 +55,7 @@ CALC-01–04 and 13 set the domain and common units. CALC-05 applies to modes, 0
 
 ## Bare-wave energy
 
-The [regional calculation](Chains/BareWave.md) uses the existing free quadratic dynamics D1 in the static T03 product geometry. Under A3.1 each energy entry counts once, A3.2 converts it to common units and A3.3 assigns the complete amount to the gravity law. The gravity identification is a model premise separate from conservation of the total. The stationary box interpretation requires regional placement and the box law in their own domain.
+The [regional calculation](Chains/BareWave.md) uses the existing free quadratic dynamics D1, with its rest constant $k_0^2=\frac1{4R_S^2}+\frac1{R_C^2}$, in the static T03 product geometry. Under A3.1 each energy entry counts once, A3.2 converts it to common units and A3.3 assigns the complete amount to the gravity law. The gravity identification is a model premise separate from conservation of the total. The stationary box interpretation requires regional placement and the box law in their own domain.
 
 Here a bare wave has only an external spacetime profile and affects collapse only through curvature. This is a scope definition for this result. Empty attached matter alone is a broader test. See [what follows from this choice](Chains/BareWave.md#what-a-future-observation-could-change).
 
