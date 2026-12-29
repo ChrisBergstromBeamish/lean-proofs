@@ -1,6 +1,6 @@
 # A dark matter candidate
 
-An isolated wave can belong to **A ∖ B**. Motion or spatial slope must occupy positive physical weight in the chosen region. The same wave gives no direct record in the chosen catalogue.
+An isolated wave can belong to **A ∖ B**. The part where it changes with time, slopes across space or is away from zero must occupy positive physical weight in the chosen region. The same wave gives no direct record in the chosen catalogue.
 
 ## Two sets, four checks
 
@@ -24,25 +24,25 @@ flowchart TD
 
 Use one observer K, one time and a region inside the causal boundary. Each admissible state retains the twelve internal directions. The profile is uniform in charge, spin and color. It has no other component and no incident carrier.
 
-The [free law and gravity premise](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/PREMISES.md#bare-wave-energy) give the interpretation of the calculation. The caller supplies the actual derivatives and joint physical measure. Lean accepts these data as inputs. It does not derive their physical accuracy, the completeness of the catalogue or the abundance of this candidate.
+The [free law and gravity premise](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/PREMISES.md#bare-wave-energy) give the interpretation of the calculation. The caller supplies the actual derivatives and joint physical measure. Lean accepts these data as inputs. It does not derive their physical accuracy, the completeness of the catalogue or the abundance of this candidate.
 
-For rate u, three physical slopes s and zero internal derivatives, e = (|u|²/f + f C² Σⱼ|sⱼ|²)/2. Integrate e over the allowed states placing the tagged slot in R. At a zero crossing with no spatial slope and |u|²/f = 4 J/m³ across 2 m³, E = 4 J. The normalized internal integral contributes a factor of one in this example. A stationary uniform profile instead gives E = 0.
+For rate u, three physical slopes s, value q and zero internal derivatives, e = (|u|²/f + f C² Σⱼ|sⱼ|² + f v²k₀²|q|²)/2, with the rest constant k₀² = 1/(4R_S²) + 1/R_C² and v the speed in the internal directions, equal to C in D1. Integrate e over the allowed states placing the tagged slot in R. At a zero crossing with no spatial slope and |u|²/f = 4 J/m³ across 2 m³, E = 4 J. The normalized internal integral contributes a factor of one in this example. A stationary uniform profile away from zero gives e = f v²k₀²|q|²/2.
 
 ## Checked declarations
 
-The [Lean revision](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/DarkMatter.lean) (8891e45899) fixes the types. Each entry pairs the declaration with the reasoning in [chain.json](chain.json). The two internal receiver route names in Lean both belong to the public B branch. “Uses” gives the direct project theorem calls.
+The [Lean revision](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/DarkMatter.lean) (ebf4440905) fixes the types. Each entry pairs the declaration with the reasoning in [chain.json](chain.json). The two internal receiver route names in Lean both belong to the public B branch. “Uses” gives the direct project theorem calls.
 
 <a id="darkmatter-candidate"></a>
 
-### Conclusion · [DarkMatter.candidate](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/DarkMatter.lean#L46)
+### Conclusion · [DarkMatter.candidate](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/DarkMatter.lean#L52)
 
-**Premise** · Use the same isolated profile q on both sides. Supply its rate and spatial derivatives, a positive clock and speed, a measurable window and an integrable free density.
+**Premise** · Use the same isolated profile q on both sides. Supply its rate and spatial derivatives, a positive clock, positive speeds and radii, a measurable window and an integrable free density.
 
-**Inputs** · Catalogue, observer’s allowed states and measure, slot, C, f, derivative maps, region R and profile q.
+**Inputs** · Catalogue, observer’s allowed states and measure, slot, C, v, R_S, R_C, f, derivative maps, region R and profile q.
 
 **Pseudocode** · Use regionalAmount with the twelve internal derivatives and both auxiliary energy entries set to zero. Forward, keep membership in A and read off positive weight. Backward, combine positive weight with noObservation.
 
-**Output** · q ∈ A ∖ B if and only if its nonzero rate or slope occupies positive physical weight inside R.
+**Output** · q ∈ A ∖ B if and only if the part where its rate, a slope or its value is nonzero occupies positive physical weight inside R.
 
 **Uses** · [RegionalWave.regionalAmount](#regionalwave-regionalamount), [DarkMatter.noObservation](#darkmatter-noobservation)
 
@@ -52,30 +52,33 @@ The [Lean revision](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/88
 theorem candidate {n : ℕ} {g : DM.Grid n} (cat : DM.Catalogue g)
     {ι : Type} {τ : ℝ} {D : Region} {S : Set (Joint ι τ D)}
     [MeasurableSpace (Allowed S)] (μ : Measure (Allowed S))
-    (i : ι) (C : ℝ) (f : Slice τ D → ℝ)
+    (i : ι) (C v Rs Rc : ℝ) (f : Slice τ D → ℝ)
     (rate : Profile → Allowed S → ℂ) (space : Profile → Allowed S → Fin 3 → ℂ)
     (R : Set (Slice τ D)) (q : Profile)
-    (hC : 0 < C) (hf : ∀ w : Allowed S, 0 < f (place i w))
+    (hC : 0 < C) (hv : 0 < v) (hRs : 0 < Rs) (hRc : 0 < Rc)
+    (hf : ∀ w : Allowed S, 0 < f (place i w))
     (hW : MeasurableSet {w : Allowed S | place i w ∈ R})
-    (he : IntegrableOn (RegionalWave.density i C f (rate q) (space q) (fun _ _ => 0))
+    (he : IntegrableOn (RegionalWave.density i C v Rs Rc f (value i q) (rate q) (space q)
+        (fun _ _ => 0))
       {w : Allowed S | place i w ∈ R} μ) :
-    q ∈ A μ i C f rate space R \ B cat ↔
-    0 < μ ({w | rate q w ≠ 0 ∨ ∃ j, space q w j ≠ 0} ∩ {w | place i w ∈ R})
+    q ∈ A μ i C v Rs Rc f rate space R \ B cat ↔
+    0 < μ ({w | rate q w ≠ 0 ∨ (∃ j, space q w j ≠ 0) ∨ q (place i w).val ≠ 0} ∩
+      {w | place i w ∈ R})
 ```
 
 </details>
 
 <a id="regionalwave-localenergy"></a>
 
-### A₁ · [RegionalWave.localEnergy](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Helpers/Density.lean#L16)
+### A₁ · [RegionalWave.localEnergy](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Helpers/Density.lean#L17)
 
-**Premise** · Use the free static law D1/T03 at one allowed state with C and f positive and all twelve internal derivatives zero.
+**Premise** · Use the free static law D1/T03 with its rest constant at one allowed state, with C, v, R_S, R_C and f positive and all twelve internal derivatives zero.
 
-**Inputs** · One tagged slot of the joint state, speed, clock, time rate and spatial and internal derivatives.
+**Inputs** · One tagged slot of the joint state, speeds, radii, clock, value, time rate and spatial and internal derivatives.
 
-**Pseudocode** · Drop the internal zeros. Both remaining terms are nonnegative squares with positive factors. A nonzero rate or any nonzero slope makes one term positive.
+**Pseudocode** · Drop the internal zeros. The rest constant is positive. All three remaining terms are nonnegative squares with positive factors. A nonzero rate, any nonzero slope or a nonzero value makes one term positive.
 
-**Output** · Density is nonnegative. It is positive exactly where the rate or at least one physical spatial slope is nonzero.
+**Output** · Density is nonnegative. It is positive exactly where the rate, at least one physical spatial slope or the value is nonzero.
 
 **Uses** · No further project theorem in this chain.
 
@@ -86,23 +89,23 @@ theorem localEnergy : delta% densityRequest
 
 def densityRequest : Prop :=
   ∀ (ι : Type) (τ : ℝ) (D : Region) (S : Set (Joint ι τ D))
-    (i : ι) (C : ℝ) (f : Slice τ D → ℝ) (rate : Allowed S → ℂ)
+    (i : ι) (C v Rs Rc : ℝ) (f : Slice τ D → ℝ) (value rate : Allowed S → ℂ)
     (space : Allowed S → Fin 3 → ℂ) (inner : Allowed S → Fin 12 → ℂ)
     (w : Allowed S),
-    0 < C → 0 < f (place i w) → (∀ a, inner w a = 0) →
-    let e := density i C f rate space inner w
-    0 ≤ e ∧ (0 < e ↔ rate w ≠ 0 ∨ ∃ j, space w j ≠ 0)
+    0 < C → 0 < v → 0 < Rs → 0 < Rc → 0 < f (place i w) → (∀ a, inner w a = 0) →
+    let e := density i C v Rs Rc f value rate space inner w
+    0 ≤ e ∧ (0 < e ↔ rate w ≠ 0 ∨ (∃ j, space w j ≠ 0) ∨ value w ≠ 0)
 ```
 
 </details>
 
 <a id="regionalwave-regionalamount"></a>
 
-### A₂ · [RegionalWave.regionalAmount](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Regional.lean#L19)
+### A₂ · [RegionalWave.regionalAmount](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Regional.lean#L19)
 
 **Premise** · Use the local hypotheses at every allowed state. The regional window W is measurable and the density is integrable on W.
 
-**Inputs** · Joint physical measure μ, slot, C, f, derivatives, region R and signed energies B₀ and B₁ of the other entries.
+**Inputs** · Joint physical measure μ, slot, C, v, R_S, R_C, f, value, derivatives, region R and signed energies B₀ and B₁ of the other entries.
 
 **Pseudocode** · Use localEnergy to identify the support. Integrate on W, apply the positive integral criterion and divide by C². Cancel the same denominator in the total before and after.
 
@@ -118,16 +121,17 @@ theorem regionalAmount : delta% regionalRequest
 def regionalRequest : Prop :=
   ∀ (ι : Type) (τ : ℝ) (D : Region) (S : Set (Joint ι τ D))
     [MeasurableSpace (Allowed S)] (μ : Measure (Allowed S))
-    (i : ι) (C : ℝ) (f : Slice τ D → ℝ) (rate : Allowed S → ℂ)
+    (i : ι) (C v Rs Rc : ℝ) (f : Slice τ D → ℝ) (value rate : Allowed S → ℂ)
     (space : Allowed S → Fin 3 → ℂ) (inner : Allowed S → Fin 12 → ℂ)
     (R : Set (Slice τ D)) (B₀ B₁ : ℝ),
     let W := {w : Allowed S | place i w ∈ R}
-    let e := density i C f rate space inner
-    0 < C → (∀ w : Allowed S, 0 < f (place i w)) →
+    let e := density i C v Rs Rc f value rate space inner
+    0 < C → 0 < v → 0 < Rs → 0 < Rc → (∀ w : Allowed S, 0 < f (place i w)) →
     (∀ w a, inner w a = 0) → MeasurableSet W → IntegrableOn e W μ →
     let E := ∫ w in W, e w ∂μ
     0 ≤ E / C ^ 2 ∧
-    (0 < E / C ^ 2 ↔ 0 < μ ({w | rate w ≠ 0 ∨ ∃ j, space w j ≠ 0} ∩ W)) ∧
+    (0 < E / C ^ 2 ↔
+      0 < μ ({w | rate w ≠ 0 ∨ (∃ j, space w j ≠ 0) ∨ value w ≠ 0} ∩ W)) ∧
     ((B₁ + E) / C ^ 2 = B₀ / C ^ 2 ↔ B₁ - B₀ = -E)
 ```
 
@@ -135,7 +139,7 @@ def regionalRequest : Prop :=
 
 <a id="dm-source-required"></a>
 
-### B₁ · [DM.source_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L354)
+### B₁ · [DM.source_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L354)
 
 **Premise** · The catalogue allows a direct observation and the source has no incident carrier.
 
@@ -162,7 +166,7 @@ theorem source_required {C : Catalogue g} {s : Source} (hd : Direct C s)
 
 <a id="darkmatter-noobservation"></a>
 
-### B₂ · [DarkMatter.noObservation](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/DarkMatter.lean#L36)
+### B₂ · [DarkMatter.noObservation](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/DarkMatter.lean#L41)
 
 **Premise** · The isolated source has no occupied internal component, second component or incident carrier.
 
@@ -185,7 +189,7 @@ theorem noObservation {n : ℕ} {g : DM.Grid n} (cat : DM.Catalogue g) (q : Prof
 
 <a id="dm-trial-needs-internal"></a>
 
-### B₁ helper · [DM.Trial.needs_internal](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L328)
+### B₁ helper · [DM.Trial.needs_internal](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L328)
 
 **Premise** · A report for this outcome has positive odds.
 
@@ -216,7 +220,7 @@ theorem needs_internal (h : T.supported s j) :
 
 <a id="dm-trial-supported-iff"></a>
 
-### B₁ helper · [DM.Trial.supported_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L301)
+### B₁ helper · [DM.Trial.supported_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L301)
 
 **Premise** · A report requires a ready receiver, a carried outcome and a changed label.
 
@@ -241,7 +245,7 @@ theorem supported_iff : T.supported s j ↔ T.testA s j ∨ T.testB s j
 
 <a id="dm-trial-carried-sum"></a>
 
-### B₁ helper · [DM.Trial.carried_sum](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L297)
+### B₁ helper · [DM.Trial.carried_sum](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L297)
 
 **Premise** · The outcome is marked as carried.
 
@@ -267,7 +271,7 @@ theorem carried_sum (h : T.carried j = true) :
 
 <a id="dm-odds-pos-iff"></a>
 
-### B₁ helper · [DM.odds_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L164)
+### B₁ helper · [DM.odds_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L164)
 
 **Premise** · Odds are the outcome weight divided by the sum of all weights. At zero total Lean assigns zero to this quotient.
 
@@ -292,7 +296,7 @@ theorem odds_pos_iff (j : Fin m) :
 
 <a id="dm-weight-pos-iff"></a>
 
-### B₁ helper · [DM.weight_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L150)
+### B₁ helper · [DM.weight_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L150)
 
 **Premise** · An admitted outcome has weight equal to the squared norm of its summed amplitude. A rejected one has zero weight.
 
@@ -317,7 +321,7 @@ theorem weight_pos_iff (j : Fin m) :
 
 <a id="dm-weight-nonneg"></a>
 
-### B₁ helper · [DM.weight_nonneg](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L144)
+### B₁ helper · [DM.weight_nonneg](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L144)
 
 **Premise** · The gate selects either a squared norm or zero.
 
@@ -341,7 +345,7 @@ theorem weight_nonneg (j : Fin m) : 0 ≤ weight g A j
 
 <a id="dm-normalizer-pos"></a>
 
-### B₁ helper · [DM.normalizer_pos](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L160)
+### B₁ helper · [DM.normalizer_pos](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L160)
 
 **Premise** · The specified outcome passes its gate and has nonzero summed amplitude.
 
@@ -366,7 +370,7 @@ theorem normalizer_pos (j : Fin m) (hp : Pass (g j)) (ha : (∑ i, A j i) ≠ 0)
 
 <a id="dm-normalizer-pos-iff"></a>
 
-### B₁ helper · [DM.normalizer_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L154)
+### B₁ helper · [DM.normalizer_pos_iff](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L154)
 
 **Premise** · The denominator sums the weights of a finite set of outcomes.
 
@@ -391,7 +395,7 @@ theorem normalizer_pos_iff :
 
 <a id="dm-trial-activea"></a>
 
-### B₁ helper · [DM.Trial.activeA](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L318)
+### B₁ helper · [DM.Trial.activeA](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L318)
 
 **Premise** · The input route test succeeds, including its nonzero sum condition.
 
@@ -417,7 +421,7 @@ theorem activeA (h : T.testA s j) :
 
 <a id="dm-route-a-required"></a>
 
-### B₁ helper · [DM.Route.a_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L238)
+### B₁ helper · [DM.Route.a_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L238)
 
 **Premise** · The input route has nonzero amplitude.
 
@@ -445,7 +449,7 @@ theorem Route.a_required (l : Route g) (s : Source) (Z : Mode g) (x : Base)
 
 <a id="dm-trial-activeb"></a>
 
-### B₁ helper · [DM.Trial.activeB](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L323)
+### B₁ helper · [DM.Trial.activeB](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L323)
 
 **Premise** · The temporary interference route test succeeds, including its nonzero sum condition.
 
@@ -471,7 +475,7 @@ theorem activeB (h : T.testB s j) :
 
 <a id="dm-route-b-required"></a>
 
-### B₁ helper · [DM.Route.b_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L249)
+### B₁ helper · [DM.Route.b_required](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L249)
 
 **Premise** · The temporary interference route has nonzero amplitude.
 
@@ -499,7 +503,7 @@ theorem Route.b_required (l : Route g) (s : Source) (Z : Mode g) (x : Base)
 
 <a id="dm-project-ne-requires-variation"></a>
 
-### B₁ helper · [DM.project_ne_requires_variation](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L60)
+### B₁ helper · [DM.project_ne_requires_variation](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L60)
 
 **Premise** · The analyser is balanced and the projection is nonzero at the chosen event.
 
@@ -523,7 +527,7 @@ theorem project_ne_requires_variation {n : ℕ} (g : Grid n) (y : Fibre → ℂ)
 
 <a id="dm-project-lifted"></a>
 
-### B₁ helper · [DM.project_lifted](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/8891e45899a16efd6be64a9d021f2f3187538477/proof-chains/Chains/Receiver.lean#L53)
+### B₁ helper · [DM.project_lifted](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/ebf4440905656882c54498e55331558678789a12/proof-chains/Chains/Receiver.lean#L53)
 
 **Premise** · The weighted sum of the conjugated analyser samples is zero.
 

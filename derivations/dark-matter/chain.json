@@ -1,19 +1,19 @@
 {
   "entry": "DarkMatter.candidate",
-  "revision": "8891e45899a16efd6be64a9d021f2f3187538477",
+  "revision": "ebf4440905656882c54498e55331558678789a12",
   "published": true,
   "sources": {
-    "Chains/DarkMatter.lean": "56a230c60ff75712758646b9567e1239842bd15dbfa894106046c2c5144f0d9f",
+    "Chains/DarkMatter.lean": "c8b9dff981eaea395a81bf96f3e7484123dc4f1eac86393d96e63ff4ad3ccabe",
     "Chains/Receiver.lean": "6b9bf9c738878dca146ef362989451fcd7fec8fe5536dad4bbf96bb4e27b9b7c",
-    "Chains/Regional.lean": "ce82bc9ff4bd2328d457eac65e06ae7a39f620f599518ad1d5eed2a691fc55b8",
-    "Claims/DensityRequest.lean": "beb0a2ef33dee4880c07933b3426b3bae88cf4c1352dc82b7c67d9b12b19fc99",
-    "Claims/RegionalRequest.lean": "04fcdc624adf5e1640ea3f354418a9d74f25e8ca948a534450d30b086c71cf24",
-    "Helpers/Density.lean": "1917b56e05753bb7c6080fbdfbfa08e11179e3318e493c4f95f0b213783dba45",
-    "PREMISES.md": "14f39a2c354d9b17d40a9f3d3492e7deec022d4632a744ee4fd2c7a46318a9f8",
-    "ProofChains.lean": "357503ede42620b2fc44e12f1c01033efa72a1bf4c9c6bc1636e1c1b21144978",
+    "Chains/Regional.lean": "ec726feb52d191d8bc11d5076b8f5123fd3f673386987b9349f87a3c54cf3b40",
+    "Claims/DensityRequest.lean": "a71fb0bc62d7b9727d6c1c55e8565ba83c2ad4445f648b8690551f347d16b146",
+    "Claims/RegionalRequest.lean": "9e1685c8f46b99bff6d3bf85be42676dabecc527b087222d23cdcae9216b4e5c",
+    "Helpers/Density.lean": "d2ad8a4c18b1a81802cd2af232be56998788b4b1ad80cf92e6dd28e8672c0395",
+    "PREMISES.md": "13c2b698282b79f82457e926dac22f05437466e1b2d4465738914a01707962e3",
+    "ProofChains.lean": "1bb083e035e35823c4ac65be556522630bd68f4b8b2343aaf8b70c892b8ce464",
     "Shared/FrameDomain.lean": "279140d31cfca98c0337fd869955af1d21af0037e27482f3eee15bfb448188de",
     "lake-manifest.json": "fe2ce1660398afcdf9bdcc9e50da2f98932e981c27231987af942ad9ac114419",
-    "lakefile.toml": "f3c809096eaebe1d06638dc546e957b8273d46a48a79845ebfea0b883a822a46",
+    "lakefile.toml": "81b28de83bb220df8d706aa6ca352ee4c05f4c92242bd3da5a429942533e32ac",
     "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7"
   },
   "functions": [
@@ -23,19 +23,19 @@
         "RegionalWave.regionalAmount",
         "DarkMatter.noObservation"
       ],
-      "premise": "Use the same isolated profile q on both sides. Supply its rate and spatial derivatives, a positive clock and speed, a measurable window and an integrable free density.",
-      "inputs": "Catalogue, observer’s allowed states and measure, slot, C, f, derivative maps, region R and profile q.",
+      "premise": "Use the same isolated profile q on both sides. Supply its rate and spatial derivatives, a positive clock, positive speeds and radii, a measurable window and an integrable free density.",
+      "inputs": "Catalogue, observer’s allowed states and measure, slot, C, v, R_S, R_C, f, derivative maps, region R and profile q.",
       "pseudocode": "Use regionalAmount with the twelve internal derivatives and both auxiliary energy entries set to zero. Forward, keep membership in A and read off positive weight. Backward, combine positive weight with noObservation.",
-      "output": "q ∈ A ∖ B if and only if its nonzero rate or slope occupies positive physical weight inside R.",
+      "output": "q ∈ A ∖ B if and only if the part where its rate, a slope or its value is nonzero occupies positive physical weight inside R.",
       "source": "Chains/DarkMatter.lean"
     },
     {
       "name": "RegionalWave.localEnergy",
       "deps": [],
-      "premise": "Use the free static law D1/T03 at one allowed state with C and f positive and all twelve internal derivatives zero.",
-      "inputs": "One tagged slot of the joint state, speed, clock, time rate and spatial and internal derivatives.",
-      "pseudocode": "Drop the internal zeros. Both remaining terms are nonnegative squares with positive factors. A nonzero rate or any nonzero slope makes one term positive.",
-      "output": "Density is nonnegative. It is positive exactly where the rate or at least one physical spatial slope is nonzero.",
+      "premise": "Use the free static law D1/T03 with its rest constant at one allowed state, with C, v, R_S, R_C and f positive and all twelve internal derivatives zero.",
+      "inputs": "One tagged slot of the joint state, speeds, radii, clock, value, time rate and spatial and internal derivatives.",
+      "pseudocode": "Drop the internal zeros. The rest constant is positive. All three remaining terms are nonnegative squares with positive factors. A nonzero rate, any nonzero slope or a nonzero value makes one term positive.",
+      "output": "Density is nonnegative. It is positive exactly where the rate, at least one physical spatial slope or the value is nonzero.",
       "source": "Helpers/Density.lean"
     },
     {
@@ -44,7 +44,7 @@
         "RegionalWave.localEnergy"
       ],
       "premise": "Use the local hypotheses at every allowed state. The regional window W is measurable and the density is integrable on W.",
-      "inputs": "Joint physical measure μ, slot, C, f, derivatives, region R and signed energies B₀ and B₁ of the other entries.",
+      "inputs": "Joint physical measure μ, slot, C, v, R_S, R_C, f, value, derivatives, region R and signed energies B₀ and B₁ of the other entries.",
       "pseudocode": "Use localEnergy to identify the support. Integrate on W, apply the positive integral criterion and divide by C². Cancel the same denominator in the total before and after.",
       "output": "E/C² ≥ 0. It is positive exactly when the support in W has positive measure. Also (B₁ + E)/C² = B₀/C² exactly when B₁ − B₀ = −E. These energy labels are unrelated to set B.",
       "source": "Chains/Regional.lean"

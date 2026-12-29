@@ -106,7 +106,7 @@ def contract(r):
 def render():
     parts = [
         '# A dark matter candidate',
-        'An isolated wave can belong to **A ∖ B**. Motion or spatial slope must occupy positive physical weight in the chosen region. The same wave gives no direct record in the chosen catalogue.',
+        'An isolated wave can belong to **A ∖ B**. The part where it changes with time, slopes across space or is away from zero must occupy positive physical weight in the chosen region. The same wave gives no direct record in the chosen catalogue.',
         '## Two sets, four checks',
         'A · **Everything that contributes to gravity.** The model counts this wave’s positive E/C² toward gravity. Read A₁ and A₂ in order.',
         'B · **Everything that can be observed.** Here observation means a possible direct record with gravity held fixed. Read B₁ and B₂ in order.',
@@ -114,7 +114,7 @@ def render():
         '## Premises and limits',
         'Use one observer K, one time and a region inside the causal boundary. Each admissible state retains the twelve internal directions. The profile is uniform in charge, spin and color. It has no other component and no incident carrier.',
         'The [free law and gravity premise](' + BASE + 'PREMISES.md#bare-wave-energy) give the interpretation of the calculation. The caller supplies the actual derivatives and joint physical measure. Lean accepts these data as inputs. It does not derive their physical accuracy, the completeness of the catalogue or the abundance of this candidate.',
-        'For rate u, three physical slopes s and zero internal derivatives, e = (|u|²/f + f C² Σⱼ|sⱼ|²)/2. Integrate e over the allowed states placing the tagged slot in R. At a zero crossing with no spatial slope and |u|²/f = 4 J/m³ across 2 m³, E = 4 J. The normalized internal integral contributes a factor of one in this example. A stationary uniform profile instead gives E = 0.',
+        'For rate u, three physical slopes s, value q and zero internal derivatives, e = (|u|²/f + f C² Σⱼ|sⱼ|² + f v²k₀²|q|²)/2, with the rest constant k₀² = 1/(4R_S²) + 1/R_C² and v the speed in the internal directions, equal to C in D1. Integrate e over the allowed states placing the tagged slot in R. At a zero crossing with no spatial slope and |u|²/f = 4 J/m³ across 2 m³, E = 4 J. The normalized internal integral contributes a factor of one in this example. A stationary uniform profile away from zero gives e = f v²k₀²|q|²/2.',
         '## Checked declarations',
         'The [Lean revision](' + BASE + 'Chains/DarkMatter.lean) (' + DATA['revision'][:10] + ') fixes the types. Each entry pairs the declaration with the reasoning in [chain.json](chain.json). The two internal receiver route names in Lean both belong to the public B branch. “Uses” gives the direct project theorem calls.',
     ]
