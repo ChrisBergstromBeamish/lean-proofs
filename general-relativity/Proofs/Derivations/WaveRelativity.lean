@@ -197,6 +197,107 @@ theorem pushes_add_the_pair_energy {ι V : Type*} [Fintype ι] [NormedAddCommGro
   rw [h3, ← h2, h1]
   ring
 
+/-! ### The volume is counted once -/
+
+/-- The chance of an outcome does not depend on how it is split into a share and a volume
+factor. If `P` is the wave squared with the volume in it, and `P i / w i` is the share without it,
+then the share times the volume, over the total, is `P` again. -/
+theorem volume_counted_once {ι : Type*} [Fintype ι] (P w : ι → ℝ) (hw : ∀ i, w i ≠ 0) (i : ι) :
+    P i / w i * w i / ∑ j, P j / w j * w j = P i / ∑ j, P j := by
+  simp only [div_mul_cancel₀ _ (hw _)]
+
+/-- Any finite number of centers `x + ε y i` with shares `π i`, mean `x`. The volume moves the
+mean of the chances by `δ`. Over `ε²` it tends to the spread times the slope of `ln w`. -/
+theorem offset_of_any_centers {ι : Type*} [Fintype ι] (π y : ι → ℝ) (h1 : ∑ i, π i = 1)
+    (h0 : ∑ i, π i * y i = 0) {w : ℝ → ℝ} {w' x : ℝ} (h : HasDerivAt w w' x) (hw : w x ≠ 0) :
+    Tendsto (fun ε => (∑ i, π i * w (x + ε * y i) * (ε * y i)) /
+      (∑ i, π i * w (x + ε * y i)) / ε ^ 2) (𝓝[≠] 0) (𝓝 ((∑ i, π i * y i ^ 2) * (w' / w x))) := by
+  have hi : ∀ i, HasDerivAt (fun ε => w (x + ε * y i)) (w' * y i) 0 := fun i => by
+    have h2 : HasDerivAt (fun ε : ℝ => x + ε * y i) (y i) 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (y i)).const_add x
+    have h3 : HasDerivAt w w' (x + 0 * y i) := by simpa using h
+    exact h3.comp (0 : ℝ) h2
+  have hN : HasDerivAt (fun ε => ∑ i, π i * y i * w (x + ε * y i))
+      (∑ i, π i * y i * (w' * y i)) 0 :=
+    HasDerivAt.fun_sum fun i _ => (hi i).const_mul (π i * y i)
+  have hD : Tendsto (fun ε => ∑ i, π i * w (x + ε * y i)) (𝓝[≠] 0) (𝓝 (w x)) := by
+    have : HasDerivAt (fun ε => ∑ i, π i * w (x + ε * y i)) (∑ i, π i * (w' * y i)) 0 :=
+      HasDerivAt.fun_sum fun i _ => (hi i).const_mul (π i)
+    have := this.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
+    simpa [← Finset.sum_mul, h1] using this
+  have hq := hN.tendsto_slope_zero.div hD hw
+  have e : (∑ i, π i * y i * (w' * y i)) / w x = (∑ i, π i * y i ^ 2) * (w' / w x) := by
+    rw [Finset.sum_mul, Finset.sum_div]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [e] at hq
+  refine hq.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have hε : ε ≠ 0 := hε
+  have hz : ∑ i, π i * y i * w (x + 0 * y i) = 0 := by
+    simp [← Finset.sum_mul, h0]
+  have hs : ∑ i, π i * w (x + ε * y i) * (ε * y i) = ε * ∑ i, π i * y i * w (x + ε * y i) := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  simp only [Pi.div_apply, zero_add, hz, sub_zero, smul_eq_mul]
+  rw [hs]
+  by_cases hd : ∑ i, π i * w (x + ε * y i) = 0
+  · simp [hd]
+  · field_simp
+
+/-- With `w = 1/f` the slope of `ln w` is minus that of `ln f`: the acceleration over `c²`.
+A volume factor used twice gives twice that. -/
+theorem volume_slope_is_the_acceleration {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x)
+    (h0 : f x ≠ 0) :
+    HasDerivAt (fun y => (f y)⁻¹) (-(f' / f x) * (f x)⁻¹) x ∧
+      HasDerivAt (fun y => (f y)⁻¹ ^ 2) (2 * -(f' / f x) * (f x)⁻¹ ^ 2) x := by
+  have h1 : HasDerivAt (fun y => (f y)⁻¹) (-(f' / f x) * (f x)⁻¹) x := by
+    refine (hf.fun_inv h0).congr_deriv ?_
+    field_simp
+  refine ⟨h1, (h1.fun_pow 2).congr_deriv ?_⟩
+  simp
+  ring
+
+/-! ### One source -/
+
+/-- The energy and the three pushes of a standing wave with rate `ω`, rest rate `Ω`, size `χ` and
+slope `s` along `r`. With `n = 2ωχ²/f` grains (`ħ = 1`) and `1 - u²/c² = f²Ω²/ω²` they add up
+to `ω n (1 + u²/c²)`. The slope drops out. -/
+theorem source_of_a_wave {f ω Ω χ s n β2 : ℝ} (hf : f ≠ 0) (hω : ω ≠ 0)
+    (hn : n = 2 * ω * χ ^ 2 / f) (hβ : 1 - β2 = f ^ 2 * Ω ^ 2 / ω ^ 2) :
+    f * ((ω ^ 2 * χ ^ 2 / f ^ 2 + s ^ 2 + Ω ^ 2 * χ ^ 2) +
+        (ω ^ 2 * χ ^ 2 / f ^ 2 + s ^ 2 - Ω ^ 2 * χ ^ 2) +
+        2 * (ω ^ 2 * χ ^ 2 / f ^ 2 - s ^ 2 - Ω ^ 2 * χ ^ 2)) = ω * n * (1 + β2) := by
+  have : β2 = 1 - f ^ 2 * Ω ^ 2 / ω ^ 2 := by linarith
+  rw [this, hn]
+  field_simp
+  ring
+
+/-- Inside a round, still body, from the set that conservation gives (10.2a, step 7): the flux
+`r² Y f'` grows by `½κ r² f (ρ + p + 2p⊥)/Y`. So the energy with the pushes is the one source,
+at every place. -/
+theorem one_source_at_every_place {κ r : ℝ} {b f Y p : ℝ → ℝ} {ρ q : ℝ} (hr : 0 < r)
+    (hY : ∀ x, 0 < x → 0 < Y x) (hYb : ∀ x, 0 < x → Y x ^ 2 = 1 - 2 * b x / x)
+    (hb : HasDerivAt b (κ * r ^ 2 * ρ / 2) r)
+    (hY' : HasDerivAt Y ((b r / r ^ 2 - κ * r * ρ / 2) / Y r) r)
+    (hf : HasDerivAt f (f r * (b r / r ^ 2 + κ * r * p r / 2) / Y r ^ 2) r)
+    (hp : HasDerivAt p (-(ρ + p r) * ((b r / r ^ 2 + κ * r * p r / 2) / Y r ^ 2) +
+      2 * (q - p r) / r) r) :
+    HasDerivAt (fun x => f x * (b x + κ * x ^ 3 * p x / 2) / Y x)
+      (κ * r ^ 2 * (f r * (ρ + p r + 2 * q)) / (2 * Y r)) r := by
+  have hy := (hY r hr).ne'
+  have hr' := hr.ne'
+  have h3 : HasDerivAt (fun x => κ * x ^ 3 * p x / 2)
+      ((κ * (3 * r ^ 2) * p r + κ * r ^ 3 * (-(ρ + p r) *
+        ((b r / r ^ 2 + κ * r * p r / 2) / Y r ^ 2) + 2 * (q - p r) / r)) / 2) r := by
+    have := (((hasDerivAt_pow 3 r).const_mul κ).mul hp).div_const 2
+    simpa using this
+  refine ((hf.mul (hb.add h3)).div hY' hy).congr_deriv ?_
+  have hYr := hYb r hr
+  have hbr : b r = r * (1 - Y r ^ 2) / 2 := by rw [hYr]; field_simp; ring
+  simp only [Pi.add_apply, Pi.mul_apply]
+  rw [hbr]
+  field_simp
+  ring
+
 /-! ### The internal directions and the textbook's equations -/
 
 /-- Einstein's equations for empty space with any constant `Λ` need one number for every
